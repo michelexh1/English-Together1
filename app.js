@@ -508,7 +508,7 @@ function loadVoices() {
   EN_LOCAL = VOICES.find(v => v.localService) || null; // funziona anche senza internet
 }
 if (window.speechSynthesis) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
-const voiceRate = () => +(localStorage.getItem('et_rate') || 1);
+localStorage.removeItem('et_rate'); // la velocità non si sceglie più nelle impostazioni: negli esercizi di ascolto c'è "🐢 Più lento"
 const voiceVol = () => +(localStorage.getItem('et_vol') || 1); // volume della voce e degli effetti dentro l'app (0.25–1)
 // le voci di Windows (Microsoft Hazel, David…) cambiano velocità solo a scatti: tra 0.8 e 1 non rallentano per niente.
 // Misurato: 0.7 → +12% di tempo, 0.5 → +40%, 0.3 → +75%. Per loro uso valori più bassi, così "lento" si sente davvero.
@@ -518,7 +518,7 @@ function effRate(r, v) {
   return r >= 0.85 ? 0.7 : r >= 0.72 ? 0.5 : r >= 0.6 ? 0.35 : 0.28;
 }
 function utter(s, rate) {
-  const mk = v => { const u = new SpeechSynthesisUtterance(s); u.lang = v?.lang || recLang(); if (v) u.voice = v; u.rate = effRate(rate * voiceRate(), v); u.pitch = 1; u.volume = voiceVol(); return u; };
+  const mk = v => { const u = new SpeechSynthesisUtterance(s); u.lang = v?.lang || recLang(); if (v) u.voice = v; u.rate = effRate(rate, v); u.pitch = 1; u.volume = voiceVol(); return u; };
   speechSynthesis.cancel();
   // Chrome (anche su Android) taglia le frasi lunghe dopo circa 15 secondi: i testi lunghi li legge una frase alla volta
   const parts = s.length > 180 ? (s.match(/[^.!?]+[.!?]+["”]?|[^.!?]+$/g) || [s]).map(x => x.trim()).filter(Boolean) : [s];
@@ -536,7 +536,6 @@ function speak(s) {
   if (!P || !P.voice || !window.speechSynthesis) return;
   utter(s, 1);
 }
-function setRate(r) { localStorage.setItem('et_rate', r); sayNow('Hello! This is how I sound.'); stay(); }
 function setVol(v) { localStorage.setItem('et_vol', v); sayNow('Hello! This is how I sound.'); stay(); }
 const SAY = [];
 let AC = null;
@@ -1104,6 +1103,7 @@ function startLesson(lv, i) {
       addXP(10 + stars * 5); confetti(); sfx('win');
     } else sfx('ko');
     if (passed) dailyMark('lesson');
+    if (passed && [7, 30, 100].includes(myStreak())) askSupport(t('{n} giorni di fila: bravissimo!', { n: myStreak() }));
     P.stats.games++; const before = P.level; checkUnlock(); checkBadges(); save(); quietSync();
     const nl = LESSONS[lv][i + 1];
     const up = P.level > before;
@@ -2420,6 +2420,7 @@ function startExam(lv) {
       <div class="row" style="justify-content:center;margin-top:20px">
         ${passed ? `<button class="btn primary" onclick="go('cert',${lv})">📜 ${t('Vedi l\'attestato')}</button>` : `<button class="btn primary" onclick="examIntro(${lv})">🔁 ${t('Riprova l\'esame')}</button>`}
         ${up ? `<button class="btn" onclick="openLevel(${P.level})">🗺️ ${t('Vai al livello {l}', { l: LEVELS[P.level].code })}</button>` : `<button class="btn ghost" onclick="openLevel(${lv})">${t('Torna al percorso')}</button>`}</div></div></div>`);
+    if (passed) askSupport(t('Complimenti per il livello {l}!', { l: L.code }));
   } });
 }
 function examTile(lv) {
@@ -3326,6 +3327,7 @@ VIEWS.profile = () => {
         <p class="muted" style="margin-top:8px">${t('Rifallo ogni tanto per vedere quanto sei migliorato.')}</p>` : `<p class="muted">${t('Scopri il tuo livello e su cosa lavorare.')}</p>`}</div>
     <div class="card"><h2>🎓 ${t('I miei attestati')}</h2>${certsRow(P, false)}</div>
     ${badgesCard(P.badges, true)}
+    ${supportOn() ? `<div class="card story-link" onclick="go('about')"><b>💕 ${t('La nostra storia')}</b> · ☕ ${t('Sostieni English Together')}<span class="muted"> ›</span></div>` : ''}
 `);
 };
 
@@ -3354,7 +3356,6 @@ VIEWS.settings = () => {
       ${VOICES.length ? `<div><b>🗣️ ${t('Voce inglese')}</b><p class="muted">${t('La voce segue l\'inglese che hai scelto in «Quale inglese»: britannica o americana.')}</p>
         <div class="row" style="margin-top:6px"><button class="btn" onclick="sayNow('Hello! This is how I sound. Nice to meet you.')">▶️ ${t('Prova')}</button></div></div>` : ''}
       ${VOICES.length ? `<div><b>🔉 ${t('Volume della voce')}</b><p class="muted">${t('Puoi anche usare i tasti del volume del telefono, ma premili mentre la voce sta parlando: così cambia il volume dei contenuti multimediali e non quello della suoneria.')}</p>${seg(['0.25', '0.5', '0.75', '1'], localStorage.getItem('et_vol') || '1', 'setVol', v => v === '0.25' ? '🔈 ' + t('Basso') : v === '0.5' ? t('Medio') : v === '0.75' ? t('Alto') : '🔊 ' + t('Massimo'))}</div>` : ''}
-      ${VOICES.length ? `<div><b>${t('Velocità della voce')}</b><br>${seg(['0.8', '0.9', '1', '1.1'], localStorage.getItem('et_rate') || '1', 'setRate', v => v === '0.8' ? '🐢 ' + t('Lenta') : v === '0.9' ? t('Calma') : v === '1' ? t('Normale') : '🐇 ' + t('Veloce'))}</div>` : ''}
     </div></div>
     <div class="card"><h2>📲 ${t('Condividi l\'app')}</h2><p class="muted">${t('Manda il link a chi vuole imparare l\'inglese con te: si apre dal telefono e si installa in un attimo.')}</p>
       <p dir="ltr" style="margin-top:6px"><b>${esc(appLink())}</b></p>
@@ -3375,7 +3376,7 @@ VIEWS.settings = () => {
   $('#svn').onclick = () => { const n = $('#nm').value.trim(); if (n) { P.name = n; save(); toast(t('Salvato')); stay(); } };
 
 };
-const APP_VERSION = '1.10.2', APP_DATE = '2026-12-13'; // aggiornati da build_telefono.py
+const APP_VERSION = '1.10.3', APP_DATE = '2026-12-15'; // aggiornati da build_telefono.py
 const versionLabel = () => `v${APP_VERSION} · ${new Date(APP_DATE + 'T12:00').toLocaleDateString(lang() === 'fa' ? 'fa-IR' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}`;
 const APP_URL = 'https://michelexh1.github.io/English-Together1/';
 const appLink = () => location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, '') : APP_URL;
@@ -3432,8 +3433,37 @@ VIEWS.about = () => {
     <p>${t('Non parlando bene l\'inglese, però, capirsi non era sempre facile.')}</p>
     <p>${t('Così hanno deciso di creare quest\'app: per migliorare la loro relazione e riuscire a capirsi senza traduttori.')}</p>
     <p><b>${t('Per questo English Together è gratis: è stata creata per due innamorati che volevano imparare una lingua comune per stare insieme.')}</b></p>
-    <div class="story-sign">Michele & Atieh</div></div></div>`);
+    <div class="story-sign">Michele & Atieh</div></div>
+    ${supportOn() ? supportCard() : ''}</div>`);
 };
+// ================= donazioni (anteprima: si vedono solo se SUPPORT_URL è impostato, o in prova sul PC) =================
+const SUPPORT_URL = ''; // link della pagina donazioni (Ko-fi, PayPal, Buy Me a Coffee…): finché è vuoto le donazioni restano nascoste
+const supportOn = () => !!SUPPORT_URL || localStorage.getItem('et_support_preview') === '1';
+const supportCard = () => `<div class="card support"><div class="story-hearts" style="font-size:2.4rem">☕</div><h2>${t('Sostieni English Together')}</h2>
+  <p>${t('English Together è e resterà gratis, senza pubblicità e senza abbonamenti. Lo facciamo nel nostro tempo libero.')}</p>
+  <p>${t('Se l\'app ti aiuta a imparare, puoi offrirci un caffè: ci aiuta a coprire i costi e a preparare nuove lezioni.')}</p>
+  <div class="support-btns"><button class="btn primary lg" onclick="donate()">☕ ${t('Offrici un caffè')}</button></div>
+  <p class="muted" style="font-size:.9rem">${t('Puoi scegliere tu quanto dare, anche solo una volta. Il pagamento avviene in modo sicuro sul sito del servizio di donazioni, non nell\'app.')}</p>
+  <hr><p><b>💌 ${t('Non puoi donare? Ci aiuti tantissimo anche così:')}</b></p>
+  <div class="row" style="justify-content:center"><button class="btn" onclick="shareApp()">📲 ${t('Condividi l\'app con un amico')}</button></div>
+  ${P?.supporter ? `<p class="muted" style="margin-top:12px">💜 ${t('Grazie di cuore per il tuo sostegno!')}</p>` : ''}</div>`;
+function donate() {
+  if (!SUPPORT_URL) return toast(t('Anteprima: il link per le donazioni non è ancora impostato.'));
+  P.supportClicked = Date.now(); save(); window.open(SUPPORT_URL, '_blank', 'noopener');
+}
+// la richiesta arriva solo nei momenti belli (esame superato, serie di giorni) e al massimo una volta ogni 30 giorni
+function askSupport(why) {
+  if (!P || !supportOn() || P.supporter || DUEL_PLAY) return;
+  if (P.supportAsked && Date.now() - P.supportAsked < 30 * DAY) return;
+  P.supportAsked = Date.now(); save();
+  later(() => {
+    const m = modal(`<div style="text-align:center"><div class="story-hearts">💕</div><h2>${esc(why)}</h2>
+      <p>${t('English Together è nata da una storia d\'amore ed è gratis per tutti. Se ti sta aiutando, puoi darci una mano anche tu.')}</p>
+      <div class="row" style="justify-content:center;margin-top:14px"><button class="btn primary" id="sup1">☕ ${t('Scopri come aiutarci')}</button><button class="btn ghost" id="sup0">${t('No grazie')}</button></div></div>`);
+    m.querySelector('#sup1').onclick = () => { m.remove(); go('about'); };
+    m.querySelector('#sup0').onclick = () => m.remove();
+  }, 1500);
+}
 
 // ================= avvio =================
 if (location.protocol.startsWith('http')) {
