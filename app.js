@@ -262,11 +262,23 @@ function migrateProfile(p) {
     }));
     p.lessons = l; p.lsv = 3; localStorage.setItem('et_p_' + p.id, JSON.stringify(p));
   }
+  if (!(p.lsv >= 5)) { // percorso lineare: due lezioni di frasi divise in due, chi l'aveva fatta non rifà la parte nuova
+    const l = p.lessons || {}, id = en => 'c:' + PHRASES.find(x => x.en === en)?.key;
+    if (l[id('What does this mean?')] && !l[id('Where is the toilet?')]) l[id('Where is the toilet?')] = l[id('What does this mean?')];
+    if (l[id('What time is it?')] && !l[id('What day is it today?')]) l[id('What day is it today?')] = l[id('What time is it?')];
+    p.lessons = l; if (p.lsv >= 4) { p.lsv = 5; localStorage.setItem('et_p_' + p.id, JSON.stringify(p)); }
+  }
   if (!(p.lsv >= 4)) { // programma riordinato (prima la regola, poi le frasi): due lezioni di frasi sono state divise, chi le aveva fatte non le rifà
     const l = p.lessons || {}, id = en => 'c:' + PHRASES.find(x => x.en === en)?.key;
     [["I've lost my luggage.", 'My flight has been delayed.'], ['Do I need a prescription?', "I've been feeling sick since yesterday."]]
       .forEach(([now, old]) => { if (l[id(old)] && !l[id(now)]) l[id(now)] = l[id(old)]; });
-    p.lessons = l; p.lsv = 4; localStorage.setItem('et_p_' + p.id, JSON.stringify(p));
+    p.lessons = l; p.lsv = 5; localStorage.setItem('et_p_' + p.id, JSON.stringify(p));
+  }
+  if (!(p.lsv >= 6)) { // A1 rifatto: regole divise in positiva, negativa e domanda, liste di parole più corte. Quello che era già fatto resta fatto
+    const l = p.lessons || {}, cards = p.cards || {};
+    'be be_neg be_q|ps ps_neg ps_q|have have_q|there there_q|can can_q'.split('|').map(x => x.split(' ')).forEach(([a, ...bs]) => bs.forEach(b => { if (l['g:' + a] && !l['g:' + b]) l['g:' + b] = l['g:' + a]; }));
+    LESSONS[0].forEach(x => { if ((x.kind === 'w' || x.kind === 'p') && !x.mix && !l[x.id] && x.items.every(it => cards[it.key])) l[x.id] = 2; });
+    p.lessons = l; p.lsv = 6; localStorage.setItem('et_p_' + p.id, JSON.stringify(p));
   }
   return p;
 }
@@ -351,7 +363,7 @@ function weekKeys() { const d = new Date(); const back = (d.getDay() + 6) % 7; c
 const wordPool = () => WORDS.filter(w => w.lv <= P.level);
 let DUEL_PLAY = null; // sfida in corso con un gioco normale
 const gameLv = () => DUEL_PLAY ? DUEL_PLAY.d.lvl : P.level;
-const gamePool = () => DUEL_PLAY ? WORDS.filter(w => w.lv <= DUEL_PLAY.d.lvl) : wordPool();
+const gamePool = () => DUEL_PLAY ? WORDS.filter(w => w.lv <= DUEL_PLAY.d.lvl) : metInPath(WORDS, 24);
 const dueCount = pool => { const now = Date.now(); return pool.filter(x => P.cards[x.key] && P.cards[x.key].due <= now).length; };
 const newLeft = () => Math.max(0, P.newPerDay - (P.newLog[today()] || 0));
 const newAvail = pool => Math.min(newLeft(), pool.filter(x => !P.cards[x.key]).length);
@@ -500,18 +512,23 @@ function badgesCard(owned, mine) {
 
 // ================= voce =================
 let EN_VOICE = null, EN_LOCAL = null, VOICES = [];
+let VOICE_HELD = '', NET_BAD = false; // la voce già sentita in questa sessione resta quella; se la voce online si blocca, si passa a quella del dispositivo e ci si resta
+const TOY_VOICE = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|pipe)\b/i; // voci scherzose di iPhone e Mac: non si capiscono
+const ODD_VOICE = /\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|fred|junior|ralph|kathy|compact|espeak)\b/i; // voci robotiche: solo se non c'è altro
 const VOICE_RANK = v => { const us = VARIANT === 'us'; // prima le voci dell'inglese scelto
-  return (/natural/i.test(v.name) ? 0 : /online/i.test(v.name) ? 1 : 2) * 10
+  return (ODD_VOICE.test(v.name + ' ' + v.voiceURI) ? 5 : 0) + (/natural/i.test(v.name) ? 0 : /online/i.test(v.name) ? 1 : 2) * 10
   + ((us ? /aria|jenny|guy|ava|emma|andrew|brian|michelle|christopher|eric|samantha|zira|david/i : /sonia|libby|ryan|maisie|thomas|hazel|george|susan|daniel|kate|serena/i).test(v.name) ? 0 : 3)
   + (new RegExp('^en[-_]' + (us ? 'US' : 'GB'), 'i').test(v.lang) ? 0 : /^en[-_](GB|US)/i.test(v.lang) ? 40 : 45); };
 function loadVoices() {
   if (!window.speechSynthesis) return;
-  VOICES = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)).sort((a, b) => VOICE_RANK(a) - VOICE_RANK(b));
+  const all = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)), good = all.filter(v => !TOY_VOICE.test(v.name));
+  // a parità di punteggio decide il nome: così l'ordine (che il telefono può cambiare ogni volta) non conta
+  VOICES = (good.length ? good : all).sort((a, b) => VOICE_RANK(a) - VOICE_RANK(b) || (a.voiceURI < b.voiceURI ? -1 : a.voiceURI > b.voiceURI ? 1 : 0));
   // la voce segue solo l'inglese scelto (britannico o americano): la migliore disponibile per quella variante.
   // Una voce scelta a mano nelle versioni vecchie (per esempio inglese indiano) non conta più.
   localStorage.removeItem('et_voice');
-  EN_VOICE = VOICES[0] || null;
   EN_LOCAL = VOICES.find(v => v.localService) || null; // funziona anche senza internet
+  EN_VOICE = VOICES.find(v => VARIANT + v.voiceURI === VOICE_HELD) || (NET_BAD && EN_LOCAL) || VOICES[0] || null;
 }
 if (window.speechSynthesis) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
 localStorage.removeItem('et_rate'); // la velocità non si sceglie più nelle impostazioni: negli esercizi di ascolto c'è "🐢 Più lento"
@@ -523,21 +540,55 @@ function effRate(r, v) {
   if (!SAPI_VOICE(v) || r >= 0.97) return r;
   return r >= 0.85 ? 0.7 : r >= 0.72 ? 0.5 : r >= 0.6 ? 0.35 : 0.28;
 }
+// ---- testo da leggere: quello scritto sullo schermo non cambia ----
+// parole scritte uguali ma dette in due modi (close = chiudere /kləʊz/ o vicino /kləʊs/): da sole la voce spesso sbaglia.
+// Uso una parola che suona identica a quella giusta, che va bene con ogni voce.
+const SAY_ALONE = { close: 'cloze', use: 'yews', refuse: 'refuze', tear: 'tare', 'wind down': 'whined down', mr: 'Mister', mrs: 'Missis' };
+// correzioni solo per le voci di Windows (Hazel, David, Zira…): provate leggendo i suoni che producono davvero
+const SAPI_ALONE = {
+  gb: { conflict: 'con-flict', survey: 'sir vay', address: 'adress', refuse: 're-fuze', associate: 'a so she eight', suspect: 'sespect', precipitate: 'precippitate' },
+  us: { refuse: 're-fuze', associate: 'a so she eight', suspect: 'sespect', precipitate: 'precippitate', graduate: 'gradjoo-eight', conduct: 'conducked' },
+};
+const SAPI_TEXT = {
+  gb: [[/\brefund\b/gi, 'reefund'], [/\bcontrast\b/gi, 'con-trarst'], [/\barticulate\b/gi, 'arti-cue-lit'], [/\bambivalent\b/gi, 'ambivolent'], [/\byoghurt\b/gi, 'yogget'], [/\baddress an\b/gi, 'adress an'],
+    [/\b(shops) close\b/gi, '$1 cloze'], [/^use\b/i, 'Yews'], [/\b(I|to) associate\b/g, '$1 uhso she eight'], [/\b(I|to) suspect\b/g, '$1 sespect']],
+  us: [[/\barticulate\b/gi, 'arti-cue-lit'], [/\b(stay|came) close\b/gi, '$1 kloass'], [/^use\b/i, 'Yews'], [/\b(I|to) associate\b/g, '$1 uhso she eight'], [/\b(I|to) suspect\b/g, '$1 sespect']],
+};
+function spoken(s, v) {
+  s = String(s).replace(/ ?\([^)]*\)/g, '') // gli aiuti tra parentesi (anche in italiano) si leggono con gli occhi, non con la voce
+    .replace(/([.?!]"?)\s*→\s*/g, '$1 ').replace(/\s*→\s*/g, '. ').replace(/\s*·\s*/g, ', ').replace(/_{2,}/g, ', ').replace(/^\s*[—–.]\s*/, '')
+    .replace(/\b\d(?:-\d)+\b/g, m => m.replace(/-/g, ' ')) // 0-7-4-6: senza dire «dash»
+    .replace(/\b0\d{2,4}(?: \d{3,4}){1,2}\b/g, m => m.split(' ').map(x => [...x].join(' ')).join(', ')) // numeri di telefono: una cifra alla volta
+    .replace(/\b(did\b[^.?!]*|didn't )use to\b/gi, '$1used to') // did you use to: si dice come «used to»
+    .replace(/\bread, read, read\b/i, 'read, red, red').replace(/^tear, /i, 'tare, ');
+  const k = s.trim().toLowerCase().replace(/[.!?]+$/, ''), sapi = SAPI_VOICE(v), vr = /us/i.test(v?.lang || recLang()) ? 'us' : 'gb';
+  if (sapi && Object.hasOwn(SAPI_ALONE[vr], k)) return SAPI_ALONE[vr][k];
+  if (Object.hasOwn(SAY_ALONE, k)) return SAY_ALONE[k];
+  if (sapi) for (const [re, r] of SAPI_TEXT[vr]) s = s.replace(re, r);
+  return s;
+}
+let UTT = 0; // numero dell'ultima lettura chiesta: quelle vecchie non parlano più
+function hush() { UTT++; if (window.speechSynthesis) speechSynthesis.cancel(); }
 function utter(s, rate) {
-  const mk = v => { const u = new SpeechSynthesisUtterance(s); u.lang = v?.lang || recLang(); if (v) u.voice = v; u.rate = effRate(rate, v); u.pitch = 1; u.volume = voiceVol(); return u; };
-  speechSynthesis.cancel();
+  const mk = (p, v) => { const u = new SpeechSynthesisUtterance(spoken(p, v)); u.lang = (v?.lang || recLang()).replace('_', '-'); if (v) u.voice = v; u.rate = effRate(rate, v); u.pitch = 1; u.volume = voiceVol(); return u; };
+  const busy = speechSynthesis.speaking || speechSynthesis.pending; hush(); const me = UTT;
   // Chrome (anche su Android) taglia le frasi lunghe dopo circa 15 secondi: i testi lunghi li legge una frase alla volta
   const parts = s.length > 180 ? (s.match(/[^.!?]+[.!?]+["”]?|[^.!?]+$/g) || [s]).map(x => x.trim()).filter(Boolean) : [s];
-  parts.forEach(p => {
-    const u = mk(EN_VOICE);
-    u.text = p;
-    // le voci "Natural" hanno bisogno di internet: se non va, ripete con la voce del PC
-    if (EN_VOICE && !EN_VOICE.localService && EN_LOCAL) u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') { const v = mk(EN_LOCAL); v.text = p; speechSynthesis.speak(v); } };
+  const from = (n, v) => parts.slice(n).forEach((p, j) => {
+    const u = mk(p, v);
+    if (v) u.onstart = () => { VOICE_HELD = VARIANT + v.voiceURI; };
+    // le voci "Natural" hanno bisogno di internet: se non va, continua con la voce del dispositivo e tiene quella, senza andare avanti e indietro
+    if (v && !v.localService && EN_LOCAL) u.onerror = e => {
+      if (me !== UTT || e.error === 'interrupted' || e.error === 'canceled') return;
+      NET_BAD = true; VOICE_HELD = ''; EN_VOICE = EN_LOCAL; speechSynthesis.cancel(); from(n + j, EN_LOCAL);
+    };
     speechSynthesis.speak(u);
   });
+  // se stava già parlando, un attimo di pausa: altrimenti sul telefono si mangia l'inizio della parola
+  if (busy) setTimeout(() => { if (me === UTT) from(0, EN_VOICE); }, 90); else from(0, EN_VOICE);
 }
 // se l'app va in secondo piano la voce si ferma (e su Android non resta bloccata quando torni)
-document.addEventListener('visibilitychange', () => { if (document.hidden && window.speechSynthesis) speechSynthesis.cancel(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); });
 function speak(s) {
   if (!P || !P.voice || !window.speechSynthesis) return;
   utter(s, 1);
@@ -596,7 +647,7 @@ const VIEWS = {};
 function stay() { const y = window.scrollY; currentView = 'settings'; topbar(); VIEWS.settings(); window.scrollTo(0, y); }
 function go(view, ...args) {
   endDuelPlay(); clearTimers(); SAY.length = 0;
-  if (window.speechSynthesis) speechSynthesis.cancel();
+  hush();
   currentView = view; topbar();
   VIEWS[view](...args); window.scrollTo(0, 0);
 }
@@ -766,24 +817,40 @@ const LESSONS = LEVELS.map(() => []);
       const src = k === 'R' ? (typeof READINGS !== 'undefined' ? READINGS : []) : k === 'D' ? DIALOGS : STORIES, x = src.find(y => y.id === f[0]);
       if (x) LESSONS[lv].push({ kind: k.toLowerCase(), [k.toLowerCase()]: x, items: [], id: k.toLowerCase() + ':' + x.id, unit: u }); return;
     }
+    if (k === 'V' || k === 'Z') { LESSONS[lv].push({ kind: k.toLowerCase(), tid: f[0], items: [], id: k.toLowerCase() + ':' + f[0], unit: u }); return; } // mini-verifica, riepilogo
+    if (k === 'X') { // «Metti insieme»: regola appena vista + parole già viste + domande
+      const items = (PRACTICE[f[0]] || []).map((x, j) => ({ key: 'p:' + x.en, type: 'p', en: x.en, it: x.it, fa: x.fa, cat: 'path', lv, i: 900 + j }));
+      items.forEach(x => { PHRASES.push(x); ITEM[x.key] = x; }); if (items.length) LESSONS[lv].push({ kind: 'p', mix: f[0], asks: ASKS[f[0]] || [], items, id: 'x:' + f[0], unit: u }); return;
+    }
     const items = (k === 'W' ? f[0].split(',').map(x => byEn.get(x.trim())) : f[0].split(';').map(x => Pm.get(x.trim()))).filter(Boolean);
     items.forEach(x => { x.lv = lv; (byKey.get(x.key) || []).forEach(y => { y.lv = lv; }); });
     if (items.length) LESSONS[lv].push({ kind: k === 'W' ? 'w' : 'p', items, id: 'c:' + items[0].key, unit: u });
   });
-  LESSONS.forEach((ls, lv) => ls.forEach((x, i) => Object.assign(x, { lv, i })));
+  let pos = 0; LESSONS.forEach((ls, lv) => ls.forEach((x, i) => { Object.assign(x, { lv, i }); x.items.forEach(it => { it.pos = pos++; it.les = x.id; }); })); // pos = quando si incontra nel percorso
+  Object.entries(EX_AFTER).forEach(([g, ws]) => ws.split(',').forEach(en => (byKey.get((byEn.get(en) || {}).key) || []).forEach(w => { w.need = g; })));
 }
+// percorso lineare: un esempio si mostra solo quando la regola che usa è già stata spiegata
+const ruleDone = g => !!(P.lessons || {})['g:' + g] || LESSONS.findIndex(ls => ls.some(l => l.id === 'g:' + g)) < P.level;
+const exOk = w => !!w.ex && (!w.need || ruleDone(w.need));
+// per giochi e ripassi: solo quello già incontrato nel percorso; chi è all'inizio riceve le prime cose del percorso, in ordine
+function metInPath(list, min) {
+  const ok = x => x.lv < P.level || !!P.cards[x.key] || !!(P.lessons || {})[x.les];
+  const met = list.filter(ok); if (met.length >= min) return met;
+  return [...met, ...list.filter(x => !ok(x) && x.lv <= P.level).sort((a, b) => a.pos - b.pos).slice(0, min - met.length)];
+}
+const phrasePool = () => DUEL_PLAY ? PHRASES.filter(p => p.lv <= DUEL_PLAY.d.lvl) : metInPath(PHRASES, 10);
 const unitName = u => lang() === 'fa' ? u.fa : u.it;
 const lessonStars = (lv, i) => (P.lessons || {})[LESSONS[lv][i].id] || 0;
-const kindIcon = k => ({ p: '💬', g: '📗', r: '📖', d: '🗣️', s: '🎭' })[k] || '📘';
-const lessonTitle = l => l.kind === 'g' ? gTitle(l.g) : l.kind === 'r' ? l.r.title : l.kind === 'd' ? (lang() === 'fa' ? l.d.fa : l.d.it) : l.kind === 's' ? t(l.s.title) : l.items.slice(0, 3).map(x => x.en).join(' · ');
-const lessonLabel = l => ({ g: t('Grammatica'), r: t('Lettura'), d: t('Dialogo'), s: t('Storia') })[l.kind] || (l.kind === 'p' ? t('Frasi') : t('Parole')) + ' · ' + l.items.length;
+const kindIcon = k => ({ p: '💬', g: '📗', r: '📖', d: '🗣️', s: '🎭', v: '🎯', z: '🔁' })[k] || '📘';
+const lessonTitle = l => l.kind === 'v' ? t('Mini-verifica') : l.kind === 'z' ? t('Riepilogo delle unità {a}-{b}', { a: Math.max(1, l.unit.n - 2), b: l.unit.n }) : l.kind === 'g' ? gTitle(l.g) : l.kind === 'r' ? l.r.title : l.kind === 'd' ? (lang() === 'fa' ? l.d.fa : l.d.it) : l.kind === 's' ? t(l.s.title) : l.items.slice(0, 3).map(x => x.en).join(' · ');
+const lessonLabel = l => ({ g: t('Grammatica'), r: t('Lettura'), d: t('Dialogo'), s: t('Storia'), v: t('{n} domande', { n: 10 }), z: t('{n} domande', { n: 20 }) })[l.kind] || (l.mix ? t('Metti insieme') : l.kind === 'p' ? t('Frasi') : t('Parole')) + ' · ' + l.items.length;
 const gTx = o => o ? (lang() === 'fa' ? o.fa : o.it) : '';
 const gTitle = g => lang() === 'fa' ? g.fa : g.it;
 const GFORM_FA = [['frase affermativa, tag negativa', 'جمله مثبت، tag منفی'], ['frase negativa, tag affermativa', 'جمله منفی، tag مثبت'], ['verbo normale', 'فعل معمولی'],
   ['parola domanda', 'کلمه پرسشی'], ['dentro · sopra · sotto', 'داخل · روی · زیر'], ['accanto · dietro · davanti', 'کنار · پشت · جلو'], ['tra · in un punto', 'بین · در یک نقطه'],
   ['ore e momenti', 'ساعت‌ها و لحظه‌ها'], ['giorni e date', 'روزها و تاریخ‌ها'], ['mesi, stagioni, anni', 'ماه‌ها، فصل‌ها، سال‌ها'], ['vicino', 'نزدیک'], ['lontano', 'دور'],
   ['aggettivo', 'صفت'], ['avverbio', 'قید'], ['preposizione', 'حرف اضافه'], ['nome', 'اسم'], ['cosa', 'چیز'], ['participio passato', 'اسم مفعول'], ['participio', 'اسم مفعول'], ['verbo base', 'فعل ساده'], ['verbo in -ing', 'فعل + ing'], ['verbo al passato', 'فعل گذشته'], ['verbo', 'فعل'],
-  ['soggetto', 'فاعل'], ['ausiliare', 'فعل کمکی'], ['persona', 'شخص'], ['parte in risalto', 'بخش مورد تأکید'], ['mentre / perché', 'وقتی / چون'], ['dopo aver…', 'بعد از اینکه…'], ['passivo', 'مجهول']];
+  ['soggetto', 'فاعل'], ['ausiliare', 'فعل کمکی'], ['persona', 'شخص'], ['numero', 'عدد'], ['parte in risalto', 'بخش مورد تأکید'], ['mentre / perché', 'وقتی / چون'], ['dopo aver…', 'بعد از اینکه…'], ['passivo', 'مجهول']];
 const gForm = f => lang() === 'fa' ? GFORM_FA.reduce((s, [a, b]) => s.split(a).join(b), f) : f;
 const gLabel = l => l === '+' ? '✅ ' + t('Affermativa') : l === '-' ? '❌ ' + t('Negativa') : l === '?' ? '❓ ' + t('Domanda') : esc(t(l));
 function gTheoryHtml(g) {
@@ -800,7 +867,7 @@ const lessonOpen = (lv, i) => lv <= P.level && (lv < P.level || i === 0 || lesso
 const nextLesson = lv => LESSONS[lv].find(l => !lessonStars(lv, l.i) && lessonOpen(lv, l.i));
 let PATH_LV = null;
 // livelli già superati facendo le lezioni, ma con qualche lezione nuova o spostata lì: la segnalo, altrimenti non si vedrebbe
-const newBelow = () => LEVELS.map((L, i) => ({ i, left: LESSONS[i].length - lessonsDone(i), done: lessonsDone(i) })).filter(x => x.i < P.level && x.left > 0 && x.left <= 6 && x.done > x.left);
+const newBelow = () => LEVELS.map((L, i) => ({ i, left: LESSONS[i].length - lessonsDone(i), done: lessonsDone(i) })).filter(x => x.i < P.level && x.left > 0 && x.done > x.left * .5);
 function openLevel(lv) {
   if (lv > P.level) return toast('🔒 ' + t('Completa tutte le lezioni del livello {l} per sbloccare il successivo.', { l: LEVELS[P.level].code }));
   PATH_LV = lv; PATH_ALL = false; go('path');
@@ -815,7 +882,7 @@ function pathSection() {
   const tile = l => { const st = lessonStars(lv, l.i), open = lessonOpen(lv, l.i);
     return `<button class="lesson ${st ? 'done' : ''} ${open ? '' : 'locked'} ${nx === l ? 'next' : ''}" style="--c:${L.color}" ${open ? `onclick="startLesson(${lv},${l.i})"` : 'disabled'}>
       <div class="ln">${open ? kindIcon(l.kind) : '🔒'} ${t('Lezione {n}', { n: l.i + 1 })}</div>
-      <div class="lw" ${l.kind === 'g' || l.kind === 'd' || l.kind === 's' ? 'dir="auto"' : 'dir="ltr"'}>${esc(lessonTitle(l))}</div>
+      <div class="lw" ${'gdsvz'.includes(l.kind) ? 'dir="auto"' : 'dir="ltr"'}>${esc(lessonTitle(l))}</div>
       <div class="ls">${st ? '⭐'.repeat(st) + '☆'.repeat(3 - st) : open ? lessonLabel(l) : ''}</div></button>`; };
   const go1 = nx ? `<button class="btn primary lg" onclick="startLesson(${lv},${nx.i})">▶️ ${t('Continua: {l} lezione {n}', { l: L.code, n: nx.i + 1 })}</button>`
     : examOpen(lv) && !examOk(lv) ? `<button class="btn primary lg" onclick="examIntro(${lv})">🎓 ${t('Fai l\'esame {l}', { l: L.code })}</button>` : '';
@@ -829,10 +896,46 @@ function pathSection() {
     ${ls.length > 8 ? `<div style="text-align:center;margin:-8px 0 12px"><button class="btn ghost sm" onclick="PATH_ALL=${!PATH_ALL};go('path')">${PATH_ALL ? '▲ ' + t('Mostra meno') : '▼ ' + t('Mostra tutte le lezioni ({n})', { n: ls.length })}</button></div>` : ''}
     ${examTile(lv)}</div>`;
 }
+// due frasi uguali: accetta le forme corte e lunghe (I'm = I am), un errore di battitura e he/she o his/her quando l'italiano o il farsi non li distingue
+function sameSentence(a, b, tr = '') {
+  const tk = s => expandEn(numWords(norm(s)).replace(/\b(is|are|do|does|did|was|were|have|has|ca|would|could)nt\b/g, "$1n't").replace(/\bim\b/g, "i'm")).replace(/\b(where|how|when)'s\b/g, '$1 is').replace(/'s\b(?= (?:a|an|the|not|my|your|his|her|in|on|at)\b)/g, ' is').split(' '), x = tk(a), y = tk(b);
+  const free = lang() === 'fa' || !/\b(?:lui|lei)\b/i.test(tr), sw = { he: 'she', she: 'he', his: 'her', her: 'his', him: 'her' };
+  return x.length === y.length && x.every((w, k) => w === y[k] || (free && sw[y[k]] === w && !/\((?:di|مال)/.test(tr)) || (y[k].length > 4 && lev(w, y[k]) === 1 && w.replace(/s$/, '') !== y[k].replace(/s$/, '')));
+}
+const letterMask = s => s.split(' ').map(w => w.replace(/[a-z]/gi, (c, k) => k === 0 ? c : '_')).join('  ');
+const shortPrompt = s => s.split(' ').length <= 7;
+// domande miste su un gruppo di lezioni: regole, parole e frasi, ognuna ricorda da quale lezione viene
+function mixedQs(ls, n, used = new Set()) {
+  const canHear = !!(window.speechSynthesis && EN_VOICE), out = [];
+  const add = (q, l, id) => { if (out.length >= n || used.has(id)) return false; used.add(id); const r = q.onRes; out.push(Object.assign(q, { src: l, onRes: ok => { if (r) r(ok); } })); return true; };
+  const gs = shuffle(ls.filter(l => l.kind === 'g')), ps = shuffle(ls.filter(l => l.kind === 'p').flatMap(l => l.items.map(x => [x, l]))), ws = shuffle(ls.filter(l => l.kind === 'w').flatMap(l => l.items.map(x => [x, l])));
+  const mc = (x, kind) => kind === 'e' ? { sub: t('Come si dice in inglese?'), prompt: M(mean(x)), opts: [x.en, ...distract(x, 'en')], right: x.en, full: E(x.en), sayFull: x.en, key: x.key }
+    : { sub: kind === 'l' ? '🎧 ' + t('Ascolta e scegli il significato') : t('Cosa significa?'), prompt: kind === 'l' ? '🎧' : E(x.en), say: x.en, autoSay: kind === 'l', opts: [mean(x), ...distract(x, 'm')], right: mean(x), full: pair(E(x.en), M(mean(x))), optsLtr: false, key: x.key };
+  const write = x => ({ sub: '✍️ ' + t('Scrivi in inglese'), prompt: M(mean(x)) + `<div class="mask" dir="ltr" style="font-size:1rem">${esc(letterMask(x.en))}</div>`, ans: [x.en], lenient: x.type === 'w', sent: x.type === 'p', tr: mean(x), right: x.en, full: E(x.en), sayFull: x.en, key: x.key });
+  const gMax = gs.length ? Math.round(n * .4) : 0; let gi = 0, tries = 0; const pools = gs.map(l => shuffle(l.g.qs.slice()));
+  while (gs.length && gi < gMax && tries++ < 60) { const j = tries % gs.length, q = pools[j].pop(); if (q && add(gQ(q, gs[j].g), gs[j], gs[j].id + q.q)) gi++; }
+  const pMax = out.length + Math.round(n * .3);
+  for (const [x, l] of ps) { if (out.length >= pMax) break; add(shortPrompt(x.en) && l.mix && out.length % 2 ? write(x) : mc(x, canHear ? 'l' : 'e'), l, x.key); }
+  ws.forEach(([x, l], k) => add(k % 3 === 2 ? write(x) : mc(x, k % 3 ? 'e' : 'm'), l, x.key));
+  ps.forEach(([x, l]) => add(mc(x, 'e'), l, x.key));
+  return shuffle(out);
+}
+const learnLessons = ls => ls.filter(l => 'gpw'.includes(l.kind));
+// mini-verifica: 10 domande sull'unità. Riepilogo: 20 domande = scegliere la forma giusta tra tutte + ultime 3 unità + unità più vecchie + errori personali
+function checkQs(L) {
+  const ls = LESSONS[L.lv];
+  if (L.kind === 'v') return mixedQs(learnLessons(ls.filter(l => l.unit === L.unit)), 10);
+  const near = learnLessons(ls.filter(l => l.unit.n > L.unit.n - 3 && l.unit.n <= L.unit.n)), far = learnLessons(ls.filter(l => l.unit.n <= L.unit.n - 3)), used = new Set();
+  const choose = (RECAP[L.tid] || []).map(q => Object.assign(gQ(q, {}), { g: null, onRes: null, sub: '🧠 ' + t('Quale forma serve qui?') }));
+  const hard = [...near, ...far].flatMap(l => l.items.filter(x => { const c = P.cards[x.key]; return c && c.w > 0 && c.box < 3; }).map(x => [x, l])).sort((a, b) => P.cards[b[0].key].w - P.cards[a[0].key].w).slice(0, 4);
+  const mine = hard.length ? mixedQs([{ kind: 'w', items: [] }, ...hard.map(([x, l]) => ({ kind: x.type, items: [x], src: l }))], 4, used).map(q => Object.assign(q, { src: q.src.src || q.src })) : [];
+  const older = far.length ? mixedQs(far, 5, used) : [];
+  return shuffle([...choose, ...mine, ...older, ...mixedQs(near, 20 - choose.length - mine.length - older.length, used)]);
+}
 function lessonQs(L) {
   const canHear = window.speechSynthesis && EN_VOICE;
   return shuffle(L.items).map((x, k) => {
-    const kinds = L.kind === 'p' ? ['m', 'e', canHear ? 'l' : 'm'] : ['m', 'e', x.blank ? 'f' : 'e', canHear ? 'l' : 'm'];
+    const kinds = L.kind === 'p' ? ['m', 'e', canHear ? 'l' : 'm'] : ['m', 'e', x.blank && exOk(x) ? 'f' : 'e', canHear ? 'l' : 'm'];
     const ty = kinds[k % kinds.length];
     if (ty === 'f') return { sub: t('Completa la frase'), sentence: true, en: true, prompt: esc(x.blank).replace('_____', '<span class="blank">_____</span>'), reveal: E(x.blank), options: shuffle([x.en, ...distract(x, 'en')]), answer: x.en, answerEn: x.en, key: x.key, sayAfter: x.ex };
     if (ty === 'e') return { sub: t('Come si dice in inglese?'), prompt: M(mean(x)), options: shuffle([x.en, ...distract(x, 'en')]), answer: x.en, answerEn: x.en, key: x.key, sayAfter: x.en, en: false };
@@ -844,11 +947,11 @@ function startLesson(lv, i) {
   clearTimers(); currentView = 'home'; PATH_LV = lv; topbar(); window.scrollTo(0, 0);
   const L = LESSONS[lv][i]; const items = L.items; const S = { ok: 0, n: 0, wrong: [] };
   const canHear = window.speechSynthesis && EN_VOICE, canSpeak = !!SR;
-  const steps = L.kind === 'd' || L.kind === 's' ? ['ext'] : L.kind === 'r' ? 'read rquiz ask'.split(' ') : L.kind === 'g' ? ['theory', 'gquiz', 'gbuild'] : (L.kind === 'p' ? ['intro', 'quiz', 'listen', 'order', 'dictate', 'pron'] : ['intro', 'match', 'quiz', 'listen', 'dictate', 'spell', 'pron'])
+  const steps = 'vz'.includes(L.kind) ? ['cintro', 'check'] : L.asks && L.asks.length ? ['intro', 'quiz', 'listen', 'order', 'trad', 'mine'].filter(x => canHear || x !== 'listen') : L.kind === 'd' || L.kind === 's' ? ['ext'] : L.kind === 'r' ? 'read rquiz ask'.split(' ') : L.kind === 'g' ? ['theory', 'gquiz', 'gbuild'] : (L.kind === 'p' ? ['intro', 'quiz', 'listen', 'order', 'dictate', 'pron'] : ['intro', 'match', 'quiz', 'listen', 'dictate', 'spell', 'pron'])
     .filter(x => (canHear || (x !== 'listen' && x !== 'dictate')) && (canSpeak || x !== 'pron'));
   let st = -1;
   const title = () => `${kindIcon(L.kind)} ${LEVELS[lv].code} · ${t('Lezione {n}', { n: i + 1 })} · ${t('passo {a}/{b}', { a: st + 1, b: steps.length })}`;
-  const next = () => { st++; window.scrollTo(0, 0); if (st >= steps.length) return finish(); ({ intro, match, quiz, spell, order, listen, dictate, pron, theory, gquiz, gbuild, read, rquiz, ask, ext })[steps[st]](); };
+  const next = () => { st++; window.scrollTo(0, 0); if (st >= steps.length) return finish(); ({ intro, match, quiz, spell, order, listen, dictate, pron, theory, gquiz, gbuild, read, rquiz, ask, ext, trad, mine, cintro, check })[steps[st]](); };
   // dialogo o storia dentro il percorso: alla fine conta come una lezione
   const ext = () => (L.kind === 'd' ? playDialog : playStory)(L[L.kind].id, (ok, n) => { S.ok = ok; S.n = n; next(); });
   // --- lettura: testo, domande, poi rispondi tu ---
@@ -898,11 +1001,88 @@ function startLesson(lv, i) {
       micStart(rec);
     };
   };
+  // --- traduci scrivendo tutta la frase; al primo errore arrivano le iniziali, al secondo la risposta ---
+  const trad = () => {
+    const xs = shuffle(items.filter(x => shortPrompt(x.en))).slice(0, 3); let k = 0;
+    const draw = () => {
+      if (k >= xs.length) return next();
+      const x = xs[k]; let tries = 0, done = false; SAY.length = 0; document.onkeydown = null;
+      html(`<div class="play">${playHead(title(), k + 1, xs.length, 'path')}
+        <div class="card qcard"><div class="qsub">✍️ ${t('Scrivi la frase in inglese')}</div><div class="qprompt sentence">${M(mean(x))}</div><div class="mask" id="mk" dir="ltr" style="font-size:1rem"></div>
+        <input class="spell-in" id="si" dir="ltr" autocomplete="off" spellcheck="false" placeholder="${t('scrivi qui…')}"><div class="feedback" id="fb"></div>
+        <div class="row" style="justify-content:center;margin-top:10px"><button class="btn primary" id="go">${t('Controlla')}</button></div></div></div>`);
+      const inp = $('#si'); inp.focus();
+      const check = () => {
+        if (done) { k++; return draw(); }
+        if (!norm(inp.value)) return;
+        const good = sameSentence(inp.value, x.en, mean(x));
+        if (!good && !tries++) { $('#mk').textContent = letterMask(x.en); $('#fb').className = 'feedback ko'; $('#fb').textContent = t('Quasi: guarda le iniziali e riprova.'); sfx('ko'); return inp.focus(); }
+        done = true; S.n++; inp.readOnly = true;
+        if (good) { S.ok++; later(() => offerRev(x.key), 0); inp.classList.add('ok'); $('#fb').className = 'feedback ok'; $('#fb').innerHTML = '✓ ' + t('Giusto!') + ' ' + E(x.en); addXP(6); sfx('ok'); }
+        else { inp.classList.add('ko'); $('#fb').className = 'feedback ko'; $('#fb').innerHTML = '✗ ' + t('Era: {w}', { w: E(x.en) }); S.wrong.push(pair(M(mean(x)), E(x.en))); markWeak(x.key); sfx('ko'); }
+        speak(x.en); $('#go').textContent = t('Avanti');
+      };
+      $('#go').onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') check(); };
+    };
+    draw();
+  };
+  // --- ora tocca a te: una frase tua, a voce o scritta. Non toglie stelle ---
+  const mine = () => {
+    let k = 0;
+    const draw = () => {
+      if (k >= L.asks.length) return next();
+      const a = L.asks[k]; let tries = 0, done = false; SAY.length = 0; document.onkeydown = null;
+      html(`<div class="play">${playHead(title(), k + 1, L.asks.length, 'path')}
+        <div class="card qcard"><div class="qsub">🗣️ ${t('Ora tocca a te')}</div>${a.q ? `<div class="qprompt sentence" dir="ltr">${esc(a.q)} ${sayBtn(a.q)}</div>` : ''}
+        <div class="${a.q ? 'muted' : 'qprompt sentence'}" dir="auto" style="margin-bottom:12px">${esc(gTx(a))}</div>
+        <textarea class="txt" id="ti" dir="ltr" rows="2" spellcheck="false" style="width:100%;box-sizing:border-box" placeholder="${t('Rispondi in inglese, a voce o scrivendo…')}"></textarea>
+        <div class="row" style="justify-content:center;margin-top:10px">${SR ? `<button class="mic sm" id="mic" title="${t('Parla')}">🎤</button>` : ''}<button class="btn primary" id="ok">${t('Controlla')}</button><button class="btn ghost" id="skip">${t('Salta')}</button></div>
+        <div class="feedback" id="fb"></div><div style="text-align:center"><button class="btn primary" id="nx" hidden>${t('Avanti')}</button></div></div></div>`);
+      if (a.q) speak(a.q);
+      const end = good => {
+        done = true; $('#ok').hidden = $('#skip').hidden = true; if ($('#mic')) $('#mic').hidden = true; $('#ti').readOnly = true;
+        if (good) { addXP(8); sfx('ok'); }
+        $('#fb').className = 'feedback' + (good ? ' ok' : ''); $('#fb').innerHTML = (good ? '✓ ' + t('Bravo! Hai usato la forma giusta.') + '<br>' : '') + `<span class="muted">${t('Un esempio di risposta:')}</span> ${E(a.model)} ${sayBtn(a.model)}`;
+        nextBtnId('nx', () => { k++; draw(); });
+      };
+      $('#ok').onclick = () => {
+        if (done) return; const v = $('#ti').value; if (!norm(v)) return;
+        if (keysOk(v, a.keys)) return end(true);
+        if (tries++) return end(false);
+        const miss = a.keys.filter(g => !keysOk(v, [g])).map(g => g.slice(0, 3).map(E).join(' / ')).join(' + ');
+        $('#fb').className = 'feedback ko'; $('#fb').innerHTML = t('Ci siamo quasi: nella frase serve {w}', { w: miss }); sfx('ko');
+      };
+      $('#skip').onclick = () => { if (!done) end(false); };
+      if ($('#mic')) $('#mic').onclick = () => {
+        if (done) return; let rec; try { rec = new SR(); } catch { return; }
+        CUR_REC = rec; rec.lang = recLang(); $('#mic').classList.add('on'); $('#fb').className = 'feedback'; $('#fb').textContent = t('Ti ascolto…');
+        rec.onresult = e => { const ti = $('#ti'); if (!ti) return; ti.value = e.results[0][0].transcript; $('#fb').textContent = ''; };
+        rec.onerror = e => { if (!$('#fb')) return; $('#fb').textContent = e.error === 'not-allowed' ? t("Il microfono è bloccato: consenti l'accesso al microfono e riprova.") : e.error === 'network' ? t('Il riconoscimento vocale ha bisogno di internet.') : e.error === 'aborted' ? '' : t('Non ho sentito niente, riprova.'); };
+        rec.onend = () => { const b = $('#mic'); if (b) b.classList.remove('on'); };
+        micStart(rec);
+      };
+    };
+    draw();
+  };
+  // --- mini-verifica e riepilogo ---
+  const cintro = () => {
+    html(`<div class="play"><div class="playhead"><button class="btn ghost" onclick="go('path')">${BACK()} ${t('Esci')}</button><b>${title()}</b><span></span></div>
+      <div class="card result"><div class="emo">${kindIcon(L.kind)}</div><h1>${esc(lessonTitle(L))}</h1>
+      <p>${L.kind === 'v' ? t('10 domande su quello che hai imparato in questa unità.') : t('20 domande che mescolano tutto: le ultime unità, quelle di prima e le cose che hai sbagliato. Scegli tu la forma giusta.')}</p>
+      <p class="muted">${t('Serve l\'80%. Se qualcosa non va, ti dico quale lezione ripassare.')}</p>
+      <div class="row" style="justify-content:center;margin-top:18px"><button class="btn primary lg" id="go">${t('Inizia')} ▶️</button></div></div></div>`);
+    $('#go').onclick = next;
+  };
+  const check = () => {
+    const qs = checkQs(L); S.weak = new Map();
+    qs.forEach(q => { const r = q.onRes; q.onRes = ok => { if (r) r(ok); if (!ok && q.src) S.weak.set(q.src, (S.weak.get(q.src) || 0) + 1); }; });
+    qRun({ qs, S, head: (k, n) => playHead(title(), k, n, 'path'), onDone: next });
+  };
   const intro = () => {
     SAY.length = 0;
     html(`<div class="play"><div class="playhead"><button class="btn ghost" onclick="go('path')">${BACK()} ${t('Esci')}</button><b>${title()}</b><span></span></div>
-      <div class="card"><h2>👀 ${L.kind === 'p' ? t('Le frasi di questa lezione') : t('Le parole di questa lezione')}</h2><p class="muted">${t('Leggile e ascoltale con calma: subito dopo ci sono gli esercizi.')}</p>
-      <div class="plist" style="margin-top:10px">${items.map(x => `<div class="prow"><div style="flex:1"><b dir="ltr">${esc(x.en)}</b> ${sayBtn(x.en)}<div class="muted" dir="auto">${esc(mean(x))}</div>${x.ex ? `<div class="muted" dir="ltr" style="font-size:.85rem"><i>${hl(x.ex, x.en)}</i></div>` : ''}</div></div>`).join('')}</div></div>
+      <div class="card"><h2>👀 ${L.kind === 'p' ? t('Le frasi di questa lezione') : t('Le parole di questa lezione')}</h2><p class="muted">${L.mix ? t('Le frasi uniscono la regola appena vista, le parole che conosci già e le domande.') + ' ' : ''}${t('Leggile e ascoltale con calma: subito dopo ci sono gli esercizi.')}</p>
+      <div class="plist" style="margin-top:10px">${items.map(x => `<div class="prow"><div style="flex:1"><b dir="ltr">${esc(x.en)}</b> ${sayBtn(x.en)}<div class="muted" dir="auto">${esc(mean(x))}</div>${exOk(x) ? `<div class="muted" dir="ltr" style="font-size:.85rem"><i>${hl(x.ex, x.en)}</i></div>` : ''}</div></div>`).join('')}</div></div>
       <div style="text-align:center;margin-bottom:20px"><button class="btn primary lg" id="go">${t('Inizia gli esercizi')} ▶️</button></div></div>`);
     $('#go').onclick = next;
   };
@@ -1125,6 +1305,7 @@ function startLesson(lv, i) {
       <div class="score">${S.ok}/${S.n} · ${Math.round(pct * 100)}%</div>
       ${up ? `<p>${t('Hai completato tutte le lezioni del livello {a}: ora puoi passare al {b}!', { a: LEVELS[before].code, b: LEVELS[P.level].code })}</p>` : ''}
       ${passed && examOpen(lv) && !examOk(lv) ? `<p>🎓 ${t('Hai completato tutte le lezioni del livello {l}: ora c\'è l\'esame finale!', { l: LEVELS[lv].code })}</p>` : ''}
+      ${S.weak && S.weak.size ? `<div class="mistakes"><b>📌 ${t('Le lezioni da ripassare:')}</b>${[...S.weak].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([l]) => `<div><button class="btn sm" onclick="startLesson(${l.lv},${l.i})">${kindIcon(l.kind)} ${t('Lezione {n}', { n: l.i + 1 })} · <span dir="auto">${esc(lessonTitle(l))}</span></button></div>`).join('')}</div>` : ''}
       ${!passed ? `<p class="muted">${t('Ripassa le parole qui sotto e riprova: la lezione successiva si apre quando passi questa.')}</p>` : ''}
       ${S.wrong.length ? `<div class="mistakes"><b>${t('Da ripassare (le ritroverai nel ripasso):')}</b>${S.wrong.map(m => `<div>${m}</div>`).join('')}</div>` : ''}
       <div class="row" style="justify-content:center;margin-top:20px">${passed ? todayNext() : ''}
@@ -1349,7 +1530,7 @@ function todayPlan() {
   if (D.lesson || nx) steps.push({ id: 'lesson', icon: '🗺️', name: t('Lezione del percorso'), done: !!D.lesson,
     info: D.lesson ? t('Fatto!') : `${LEVELS[lv].code} · ${t('Lezione {n}', { n: nx.i + 1 })}`, go: () => startLesson(lv, nx.i) });
   else if (examOpen(lv) && !examOk(lv)) steps.push({ id: 'lesson', icon: '🎓', name: t('Esame finale'), done: false, info: LEVELS[lv].code, go: () => examIntro(lv) });
-  const ids = TODAY_GAMES.concat(window.speechSynthesis && EN_VOICE ? ['listen'] : []);
+  const ids = TODAY_GAMES.filter(x => x !== 'errors' || P.level > 1).concat(window.speechSynthesis && EN_VOICE ? ['listen'] : []);
   let h = 3; for (const c of today()) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const g = GAMES.find(x => x.id === ids[h % ids.length]);
   steps.push({ id: 'game', icon: g.icon, name: t('Gioco del giorno'), done: !!D.game, info: D.game ? t('Fatto!') : t(g.name), go: () => playGame(g.id) });
@@ -1386,7 +1567,7 @@ function wotdCard() {
   const w = wordOfDay(); const L = LEVELS[w.lv];
   return `<div class="card wotd"><div class="spread"><h2>✨ ${t('Parola del giorno')}</h2><span class="tag" style="background:${L.color}22;color:${L.color}">${L.code}</span></div>
     <div class="row" style="gap:18px;margin-top:4px"><div class="wword">${E(w.en)}</div>${sayBtn(w.en)}<div class="wtr">${M(mean(w))}</div></div>
-    <div class="muted" dir="ltr" style="margin-top:6px">“${hl(w.ex, w.en)}”</div>
+    ${exOk(w) ? `<div class="muted" dir="ltr" style="margin-top:6px">“${hl(w.ex, w.en)}”</div>` : ''}
     ${P.cards[w.key] ? '' : `<button class="btn sm" style="margin-top:10px" onclick="addWotd()">➕ ${t('Aggiungi al ripasso')}</button>`}</div>`;
 }
 function addWotd() { const w = wordOfDay(); if (!P.cards[w.key]) { P.cards[w.key] = { box: 0, due: Date.now(), r: 0, w: 0, first: Date.now() }; addXP(2); sfx('ok'); toast('✨ ' + t('Aggiunta al ripasso!')); } go('home'); }
@@ -1403,7 +1584,7 @@ function pendingDuelsTip() {
 function buildQueue(pool, newPool, extra = 0) {
   const now = Date.now();
   const due = pool.filter(x => P.cards[x.key] && P.cards[x.key].due <= now).sort((a, b) => P.cards[a.key].due - P.cards[b.key].due).slice(0, 40);
-  const rank = x => (x.lv === P.level ? 0 : x.lv < P.level ? 1 : 2) * 1000 + x.i;
+  const rank = x => (x.lv === P.level ? 0 : x.lv < P.level ? 1 : 2) * 10000 + (x.pos ?? x.i);
   const nw = newPool.filter(x => !P.cards[x.key]).sort((a, b) => rank(a) - rank(b)).slice(0, extra || newLeft());
   const q = []; let i = 0, j = 0;
   while (i < due.length || j < nw.length) {
@@ -1445,7 +1626,7 @@ function flashSession(queue, title, back, exercise) {
       ? `<div class="qsub">${t('Come si dice in inglese?')}</div><div class="word">${M(mean(it))}</div>`
       : `<div class="qsub">${it.type === 'p' ? t('Cosa significa questa frase?') : t('Cosa significa?')}</div><div class="word">${E(it.en)} ${sayBtn(it.en)}</div>`;
     const backSide = rev ? `<div class="tr">${E(it.en)} ${sayBtn(it.en)}</div>` : `<div class="tr">${M(mean(it))}</div>`;
-    const ex = it.ex ? `<div class="ex"><span dir="ltr">“${hl(it.ex, it.en)}”</span> ${sayBtn(it.ex)}</div>` : '';
+    const ex = it.ex && exOk(it) ? `<div class="ex"><span dir="ltr">“${hl(it.ex, it.en)}”</span> ${sayBtn(it.ex)}</div>` : '';
     html(`<div class="play"><div class="playhead"><button class="btn ghost" onclick="go('${back}')">${BACK()} ${t('Esci')}</button><b>${title}</b><span class="muted">${S.i + 1}/${S.q.length}</span></div>
       <div class="progress"><div style="width:${S.i / S.q.length * 100}%"></div></div>
       <div class="card flash">
@@ -1632,7 +1813,7 @@ function mcGame() {
   runQuiz({ title: '🎯 ' + t('Quiz a scelta'), qs, xpPer: 5, again: mcGame });
 }
 function fillGame() {
-  const items = pickItems(gamePool().filter(w => w.blank), 10);
+  const items = pickItems(gamePool().filter(w => w.blank && (DUEL_PLAY || exOk(w))), 10);
   const qs = items.map(w => ({
     sub: t('Completa la frase'), sentence: true, en: true, prompt: esc(w.blank).replace('_____', '<span class="blank">_____</span>'), reveal: E(w.blank),
     hint: t('Significa:') + ' ' + mean(w), options: shuffle([w.en, ...distract(w, 'en')]), answer: w.en, answerEn: w.en, key: w.key, sayAfter: w.ex,
@@ -1764,7 +1945,7 @@ function spellGame() {
 
 // --- riordina la frase ---
 function orderGame(cat) {
-  const pool = PHRASES.filter(p => (cat ? p.cat === cat : p.lv <= gameLv() + 1) && p.en.split(' ').length >= 3 && p.en.split(' ').length <= 9);
+  const pool = (cat ? PHRASES.filter(p => p.cat === cat) : phrasePool()).filter(p => p.en.split(' ').length >= 3 && p.en.split(' ').length <= 9);
   const back = cat ? `phrasecat','${cat}` : 'games';
   const items = pickItems(pool, Math.min(8, pool.length)); let i = 0, ok = 0; const wrong = [];
   const draw = () => {
@@ -1837,7 +2018,7 @@ function nextBtn(fn) { const b = $('#go'); b.hidden = false; b.disabled = false;
 
 // ================= traduci frasi =================
 function transGame() {
-  const items = pickItems(PHRASES.filter(p => p.lv <= gameLv() + 1), 8); let i = 0, ok = 0; const wrong = [];
+  const items = pickItems(phrasePool(), 8); let i = 0, ok = 0; const wrong = [];
   const modes = ['toNative', 'toEn', 'writeEn', 'orderNative'];
   const draw = () => {
     if (i >= items.length) return endGame({ ok, n: items.length, icon: '🔁', again: transGame, wrong, xpPer: 8 });
@@ -1890,7 +2071,7 @@ function transGame() {
 // ================= ascolto =================
 function listenGame() {
   if (!window.speechSynthesis) return resultScreen({ emo: '🔇', title: t('Audio non disponibile'), score: '', sub: t('Su questo PC non trovo la sintesi vocale.'), again: () => go('games') });
-  const items = shuffle([...pickItems(gamePool(), 6), ...pickItems(PHRASES.filter(p => p.lv <= gameLv() + 1), 4)]); let i = 0, ok = 0; const wrong = [];
+  const items = shuffle([...pickItems(gamePool(), 6), ...pickItems(phrasePool(), 4)]); let i = 0, ok = 0; const wrong = [];
   const draw = () => {
     if (i >= items.length) return endGame({ ok, n: items.length, icon: '🎧', again: listenGame, wrong, xpPer: 7 });
     const it = items[i]; const typing = it.type === 'w' && i % 2 === 1; let done = false; SAY.length = 0;
@@ -1935,7 +2116,7 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 // si ferma da solo dopo 10 secondi e dice qualcosa anche quando non ha capito niente
 var LAST_REC = null;
 function micStart(rec) {
-  if (window.speechSynthesis) speechSynthesis.cancel();
+  hush();
   if (LAST_REC && LAST_REC !== rec) try { LAST_REC.abort(); } catch { }
   LAST_REC = CUR_REC = rec;
   const msg = () => $('#st') || $('#fb');
@@ -1959,7 +2140,7 @@ function micStart(rec) {
 var CUR_REC = null;
 function speakGame() {
   if (!SR) return resultScreen({ emo: '🎤', title: t('Riconoscimento vocale non disponibile'), score: '', sub: t("Serve Microsoft Edge aggiornato per usare il microfono."), again: () => go('games') });
-  const items = shuffle([...pickItems(gamePool(), 4), ...pickItems(PHRASES.filter(p => p.lv <= gameLv() + 1), 4)]); let i = 0, ok = 0; const wrong = [];
+  const items = shuffle([...pickItems(gamePool(), 4), ...pickItems(phrasePool(), 4)]); let i = 0, ok = 0; const wrong = [];
   const draw = () => {
     if (i >= items.length) return endGame({ ok, n: items.length, icon: '🎤', again: speakGame, wrong, xpPer: 10 });
     const it = items[i]; let tries = 0, done = false; SAY.length = 0;
@@ -2164,7 +2345,7 @@ function qRun({ qs, head, S, onDone }) {
       const inp = $('#si'); inp.focus();
       const check = () => {
         if (done) return; const a = norm(inp.value); if (!a) return;
-        const ok = q.ans.some(x => norm(x) === a || (q.lenient && norm(x).length > 5 && lev(norm(x), a) <= 1));
+        const ok = q.sent ? sameSentence(inp.value, q.right, q.tr) : q.ans.some(x => norm(x) === a || (q.lenient && norm(x).length > 5 && lev(norm(x), a) <= 1));
         inp.readOnly = true; inp.classList.add(ok ? 'ok' : 'ko'); answer(ok);
       };
       $('#go').onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') { e.stopPropagation(); check(); } };
@@ -3388,7 +3569,7 @@ VIEWS.settings = () => {
   $('#svn').onclick = () => { const n = $('#nm').value.trim(); if (n) { P.name = n; save(); toast(t('Salvato')); stay(); } };
 
 };
-const APP_VERSION = '1.11.0', APP_DATE = '2026-12-16'; // aggiornati da build_telefono.py
+const APP_VERSION = '1.12.0', APP_DATE = '2026-12-16'; // aggiornati da build_telefono.py
 const versionLabel = () => `v${APP_VERSION} · ${new Date(APP_DATE + 'T12:00').toLocaleDateString(lang() === 'fa' ? 'fa-IR' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}`;
 const APP_URL = 'https://michelexh1.github.io/English-Together1/';
 const appLink = () => location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, '') : APP_URL;

@@ -630,7 +630,7 @@ headline|titolo (di giornale)|تیتر|Did you see the headlines today?
 article|articolo|مقاله|I read an interesting article.
 journalist|giornalista|روزنامه‌نگار|She's a journalist for the BBC.
 reporter|reporter, cronista|خبرنگار|The reporter asked a lot of questions.
-broadcast|trasmettere|پخش کردن|The match will be broadcast live.
+broadcast|trasmettere|پخش کردن|The match will be broadcast tonight.
 the news|il telegiornale, le notizie|اخبار|I watch the news every evening.
 rumour|voce (di corridoio)|شایعه|It's just a rumour.
 scandal|scandalo|رسوایی|The scandal was in every newspaper.

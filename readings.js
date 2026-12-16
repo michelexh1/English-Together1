@@ -5,14 +5,14 @@
 // > domanda per te|compito in italiano|compito in farsi|esempio di risposta
 const READINGS_SRC = `
 =r_hello|0|Saluti e cortesia|👋|At the café
-E "Good morning, Tom!" "Good morning, Anna! How are you?" "I'm fine, thank you. And you?" "I'm tired, but I'm happy. A coffee, please." "Here you are." "Thank you very much!" "You're welcome. Have a nice day!" "You too. Goodbye!"
-I "Buongiorno, Tom!" "Buongiorno, Anna! Come stai?" "Bene, grazie. E tu?" "Sono stanco, ma sono contento. Un caffè, per favore." "Ecco a te." "Grazie mille!" "Prego. Buona giornata!" "Anche a te. Arrivederci!"
-F «صبح بخیر، تام!» «صبح بخیر، آنا! حالت چطور است؟» «خوبم، ممنون. تو چطوری؟» «خسته‌ام، اما خوشحالم. یک قهوه، لطفاً.» «بفرما.» «خیلی ممنون!» «خواهش می‌کنم. روز خوبی داشته باشی!» «تو هم همین‌طور. خداحافظ!»
-? How is Anna?|She is fine.|She is tired.|She is sad.
-? How is Tom?|He is tired, but happy.|He is sad.|He is hungry.
-? What time of day is it?|Morning|Evening|Night
+E "Good morning, Tom!" "Good morning, Anna! How are you?" "I'm fine, thank you. And you?" "I'm cold, but I'm happy. A coffee, please." "Here you are." "Thank you very much!" "You're welcome. Have a nice day!" "You too. Goodbye!"
+I "Buongiorno, Tom!" "Buongiorno, Anna! Come stai?" "Bene, grazie. E tu?" "Ho freddo, ma sono contento. Un caffè, per favore." "Ecco a te." "Grazie mille!" "Prego. Buona giornata!" "Anche a te. Arrivederci!"
+F «صبح بخیر، تام!» «صبح بخیر، آنا! حالت چطور است؟» «خوبم، ممنون. تو چطوری؟» «سردم است، اما خوشحالم. یک قهوه، لطفاً.» «بفرما.» «خیلی ممنون!» «خواهش می‌کنم. روز خوبی داشته باشی!» «تو هم همین‌طور. خداحافظ!»
+? Is Anna sad?|No, she is fine.|Yes, she is sad.|Yes, she is very sad.
+? Is Tom happy?|Yes, he is happy.|No, he is sad.|No, he isn't happy.
+? Is it night?|No, it's morning.|Yes, it's night.|Yes, it's a bad night.
 > Good morning! How are you?|Rispondi al saluto e di' come stai.|جواب سلام را بده و بگو حالت چطور است.|Good morning! I'm fine, thank you. And you?
-=r_me|0|Io, tu e gli altri|🙋|My new friend
+=r_me|0|I numeri|🙋|My new friend
 E This is Maria. She is from Spain, but now she is in London. She is twenty-five. She is a student. Her brother Carlos is a doctor. He is from Spain too. Maria and Carlos are very nice.
 I Questa è Maria. È spagnola, ma adesso è a Londra. Ha venticinque anni. È una studentessa. Suo fratello Carlos è un medico. Anche lui è spagnolo. Maria e Carlos sono molto simpatici.
 F این ماریا است. او اهل اسپانیا است، اما الان در لندن است. او بیست‌وپنج سال دارد. او دانشجو است. برادرش کارلوس پزشک است. او هم اهل اسپانیا است. ماریا و کارلوس خیلی خوب هستند.
@@ -20,14 +20,14 @@ F این ماریا است. او اهل اسپانیا است، اما الان 
 ? What is Carlos's job?|He is a doctor.|He is a student.|He is a teacher.
 ? How old is Maria?|Twenty-five|Fifteen|Thirty-five
 > Who are you? Say your name, where you are from and how old you are.|Presentati: nome, provenienza ed età.|خودت را معرفی کن: اسم، اهل کجا و چند سال.|My name is Hasti. I'm from Iran and I'm thirty.
-=r_whose|0|Di chi è?|🎒|Whose bag is it?
-E "Is this your bag, Leo?" "No, Anna, it isn't my bag. My bag is black. That's Sam's bag." "And these keys? Are they yours?" "Yes, they're my keys. Thank you!" "And whose phone is this?" "It's my phone, Leo. It's my new phone!"
-I "È tua questa borsa, Leo?" "No, Anna, non è la mia borsa. La mia borsa è nera. Quella è la borsa di Sam.""E queste chiavi? Sono tue?" "Sì, sono le mie chiavi. Grazie!" "E di chi è questo telefono?" "È il mio telefono, Leo. È il mio telefono nuovo!"
-F «لئو، این کیف توست؟» «نه آنا، کیف من نیست. کیف من مشکی است. آن کیف سم است.» «و این کلیدها؟ مال تو هستند؟» «بله، کلیدهای من هستند. ممنون!» «و این گوشی مال کیست؟» «گوشی من است، لئو. گوشی جدیدم است!»
-? What colour is Leo's bag?|Black|Red|Blue
+=r_whose|0|Fare domande|🎒|Whose bag is it?
+E "Is this your bag, Leo?" "No, Anna, it isn't my bag. This is my bag. That's Sam's bag." "And these keys? Are they your keys?" "Yes, they're my keys. Thank you!" "And whose phone is this?" "It's my phone, Leo. It's a great phone!"
+I "È tua questa borsa, Leo?" "No, Anna, non è la mia borsa. La mia borsa è questa. Quella è la borsa di Sam." "E queste chiavi? Sono tue?" "Sì, sono le mie chiavi. Grazie!" "E di chi è questo telefono?" "È il mio telefono, Leo. È un telefono fantastico!"
+F «لئو، این کیف توست؟» «نه آنا، کیف من نیست. کیف من این است. آن کیف سم است.» «و این کلیدها؟ مال تو هستند؟» «بله، کلیدهای من هستند. ممنون!» «و این گوشی مال کیست؟» «گوشی من است، لئو. گوشی خیلی خوبی است!»
+? Whose bag is that?|Sam's|Leo's|Anna's
 ? Whose keys are they?|Leo's|Sam's|Anna's
-? Whose is the new phone?|Anna's|Leo's|Sam's
-> What is in your bag today?|Di' cosa c'è nella tua borsa oggi.|بگو امروز چه چیزهایی در کیفت هست.|My phone, my keys and my wallet are in my bag.
+? Whose is the phone?|Anna's|Leo's|Sam's
+> What is in your bag today?|Di' cosa c'è nella tua borsa oggi.|بگو امروز چه چیزهایی در کیفت هست.|My phone, my keys and my pen are in my bag.
 =r_numbers|0|I numeri|🔢|A phone number
 E "What's your phone number, Ben?" "It's 0-7-4-6, 3-8-2, 9-1-5." "Sorry, again, please?" "Of course: 0746 382 915." "Thanks! And how old are you?" "I'm nineteen. And you?" "I'm twenty-two."
 I "Qual è il tuo numero di telefono, Ben?" "È 0-7-4-6, 3-8-2, 9-1-5." "Scusa, di nuovo, per favore?" "Certo: 0746 382 915." "Grazie! E quanti anni hai?" "Ho diciannove anni. E tu?" "Io ne ho ventidue."
@@ -37,21 +37,21 @@ F «شماره تلفنت چند است، بن؟» «۰۷۴۶، ۳۸۲، ۹۱۵.
 ? How old is the girl?|Twenty-two|Nineteen|Twelve
 > How old are you? And how old is your best friend?|Di' quanti anni hai tu e quanti ne ha il tuo migliore amico o la tua migliore amica.|بگو خودت چند سال داری و بهترین دوستت چند سال دارد.|I'm thirty and my best friend is twenty-eight.
 =r_family|0|La famiglia|👨‍👩‍👧|My family
-E I have a small family. My mum is a teacher and my dad is a cook. I have one sister. Her name is Sara and she has two children, a boy and a girl. My grandparents live near us. We have a dog too. His name is Max.
-I Ho una famiglia piccola. Mia mamma è un'insegnante e mio papà è un cuoco. Ho una sorella. Si chiama Sara e ha due figli, un maschio e una femmina. I miei nonni abitano vicino a noi. Abbiamo anche un cane. Si chiama Max.
-F من خانوادهٔ کوچکی دارم. مادرم معلم است و پدرم آشپز. یک خواهر دارم. اسمش سارا است و دو بچه دارد، یک پسر و یک دختر. پدربزرگ و مادربزرگم نزدیک ما زندگی می‌کنند. یک سگ هم داریم. اسمش مکس است.
+E I have a small family. My mum is a teacher and my dad is a cook. I have one sister. Her name is Sara and she has two children, a boy and a girl. My grandparents live in London. We have a dog too. His name is Max.
+I Ho una famiglia piccola. Mia mamma è un'insegnante e mio papà è un cuoco. Ho una sorella. Si chiama Sara e ha due figli, un maschio e una femmina. I miei nonni abitano a Londra. Abbiamo anche un cane. Si chiama Max.
+F من خانوادهٔ کوچکی دارم. مادرم معلم است و پدرم آشپز. یک خواهر دارم. اسمش سارا است و دو بچه دارد، یک پسر و یک دختر. پدربزرگ و مادربزرگم در لندن زندگی می‌کنند. یک سگ هم داریم. اسمش مکس است.
 ? What is the dad's job?|He is a cook.|He is a teacher.|He is a doctor.
 ? How many children does Sara have?|Two|One|Three
 ? Who is Max?|The dog|The brother|The grandfather
-> Tell me about your family.|Parla della tua famiglia.|دربارهٔ خانواده‌ات بگو.|I have a big family. I have two brothers and my parents live in Tehran.
-=r_questions|0|Fare domande|❓|Questions for a new friend
+> How many people are in your family?|Parla della tua famiglia.|دربارهٔ خانواده‌ات بگو.|I have a big family. I have two brothers and my parents live in Tehran.
+=r_questions|0|Domande sulla vita di ogni giorno|❓|Questions for a new friend
 E Lucy meets Omar at a party. "Where are you from, Omar?" "I'm from Egypt." "What do you do?" "I'm an engineer." "Why are you in London?" "For work. And you? Where do you live?" "I live near here, in a small flat." "How do you know Kate?" "We work together."
 I Lucy conosce Omar a una festa. "Di dove sei, Omar?" "Sono egiziano." "Che lavoro fai?" "Sono ingegnere." "Perché sei a Londra?" "Per lavoro. E tu? Dove abiti?" "Abito qui vicino, in un piccolo appartamento." "Come conosci Kate?" "Lavoriamo insieme."
 F لوسی در یک مهمانی با عمر آشنا می‌شود. «اهل کجایی، عمر؟» «اهل مصر هستم.» «چه کار می‌کنی؟» «مهندس هستم.» «چرا در لندن هستی؟» «برای کار. تو چطور؟ کجا زندگی می‌کنی؟» «همین نزدیکی، در یک آپارتمان کوچک.» «کیت را از کجا می‌شناسی؟» «با هم کار می‌کنیم.»
 ? Where is Omar from?|Egypt|London|Italy
 ? Why is Omar in London?|For work|For a holiday|For his family
 ? How does Lucy know Kate?|They work together.|They are sisters.|They live together.
-> Ask me two questions about my life.|Fammi due domande sulla mia vita.|دو سؤال دربارهٔ زندگی‌ام از من بپرس.|Where do you live? What do you do?
+> Ask two questions about my life.|Fammi due domande sulla mia vita.|دو سؤال دربارهٔ زندگی‌ام از من بپرس.|Where do you live? What do you do?
 =r_objects|0|Colori e oggetti|🎨|In my room
 E My room is small. I have a desk, a chair and a lamp. The desk is brown and the lamp is yellow. I have three pens: a red pen, a blue pen and a green pen. These two books are new, but this bag is old. It is black, and I love it.
 I La mia stanza è piccola. Ho una scrivania, una sedia e una lampada. La scrivania è marrone e la lampada è gialla. Ho tre penne: una penna rossa, una penna blu e una penna verde. Questi due libri sono nuovi, ma questa borsa è vecchia. È nera e la adoro.

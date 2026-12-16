@@ -1,5 +1,8 @@
 // English Together – il percorso: livelli divisi in unità, ogni riga è una lezione, in ordine di apprendimento
 // @n = livello (0 = A1) · U|icona|titolo italiano|titolo farsi · W|parole (separate da virgola) · P|frasi (separate da ;) · G|id della grammatica
+// X|id = «Metti insieme»: frasi di practice.js che uniscono la regola appena spiegata, le parole già viste e le domande
+// V|id = mini-verifica di fine unità · Z|id = riepilogo delle ultime 3 unità (domande *id di practice.js + tutto il resto)
+// struttura di un'unità (per ora A1): parole, una regola sola, esercizi, altre parole, regola, esercizi, lettura, mini-verifica
 // regole: prima le parole che servono, poi la grammatica che le usa, poi le frasi dell'argomento.
 // Nessuna frase, lettura, dialogo o storia può usare una regola spiegata più avanti: lo verifica controlli/ordine.js
 const CURRICULUM_SRC = `
@@ -7,114 +10,191 @@ const CURRICULUM_SRC = `
 U|👋|Saluti e cortesia|سلام و ادب
 W|hello,goodbye,please,thank you,sorry,yes,no,excuse me,welcome,OK
 W|hi,bye,thanks,Mr,Mrs
-W|I,you,he,she,we,they,be,man,woman,boy,girl,people,baby
+W|I,you,he,she,it,we,they,be
+W|good,bad,nice,great,fine,beautiful,happy,sad,hot,cold
 G|be
+X|be
 P|Hi, how are you?;I'm fine, thank you. And you?;Good morning!;Good night!;Have a nice day!;Nice to meet you.;See you later!
+V|saluti
+U|🧑|Le persone|آدم‌ها
+W|man,woman,boy,girl,people,baby,person,lady,kid
+G|be_neg
+X|be_neg
+G|be_q
+X|be_q
 R|r_hello
+V|persone
 U|👜|Di chi è?|مال کیست؟
+W|box,clock,pen,paper,desk,bottle,key,bag,phone,glasses
 W|my,your,his,her,our,this,that,these,those,its,their,whose
 G|poss
-R|r_whose
+X|poss
+V|poss
+Z|z1
 U|🙋|Io, tu e gli altri|من، تو و دیگران
-W|name,teacher,student,friend,boyfriend,girlfriend,Italy,Iran,Italian,Persian,English
-W|it,person,lady,kid,France,French,Spain,Spanish
-W|Germany,German,England,America,American,China,Chinese
-P|What's your name?;My name is Anna.;Where are you from?;I'm from Italy.;I'm from Iran.
-R|r_me
-U|🔢|I numeri|عددها
-W|zero,one,two,three,four,five,six,seven,eight,nine,ten
-W|eleven,twelve,fifteen,twenty,thirty,fifty,hundred,thousand,first,second,third,half
-W|thirteen,fourteen,sixteen,seventeen,eighteen,nineteen,forty
-W|sixty,seventy,eighty,ninety,million,number
-R|r_numbers
-U|⏰|La mia giornata|روز من
-W|now,time,hour,minute,o'clock,quarter,get up,wake up,go to bed,take a shower,brush your teeth,go out
-W|come back,go,come,eat,drink,sleep,work,study,live,like,love,want,need
-W|get dressed,have breakfast,go to work,come home,do homework,watch TV,go shopping
-G|ps
-P|What time is it?;It's ten o'clock.;What day is it today?;Today is Monday.;I work in an office.;I live in Rome.
-G|have
-G|imper
-P|I like music.;I don't like coffee.;Do you speak English?;I speak a little English.;I don't understand.;Let's go!;Wait a minute.
-R|r_day
-U|👨‍👩‍👧|La famiglia|خانواده
-W|family,parents,mother,father,brother,sister,husband,wife,child,children,son,daughter
-W|have,grandmother,grandfather,uncle,aunt,cousin
-W|mum,dad,grandparents,grandchild,nephew,niece,pet
-G|obj
-P|I have two brothers.;We have a big family.;I miss my family.;I love you.
-R|r_family
+W|name,teacher,student,friend,boyfriend,girlfriend
+W|Italy,Italian,Iran,Persian,France,French,Spain,Spanish
+W|England,English,Germany,German,America,American,China,Chinese
+X|who
+V|altri
 U|❓|Fare domande|سؤال کردن
 W|what,who,where,when,why,how,which,how much,how many,how old,age,birthday
+G|qbe
+P|What's your name?;My name is Anna.;Where are you from?;I'm from Italy.;I'm from Iran.
+X|qbe
+R|r_whose
+V|domande
+U|🔢|I numeri|عددها
+W|zero,one,two,three,four,five,six,seven,eight,nine,ten
+W|eleven,twelve,thirteen,fourteen,fifteen,sixteen,seventeen,eighteen,nineteen,twenty
+W|thirty,forty,fifty,sixty,seventy,eighty,ninety,hundred,thousand,million
+W|number,first,second,third,half
+P|Where is the restroom?;How much is it?;How old are you?;I'm twenty-eight years old.
+X|num
+R|r_me
+R|r_numbers
+V|numeri
+Z|z2
+U|🌅|Cosa fai ogni giorno|هر روز چه کار می‌کنی
+W|go,come,eat,drink,sleep,work,study,live,like,love
+G|ps
+X|ps
+W|want,need,get up,wake up,go to bed,take a shower,brush your teeth,go out,come back
+G|ps_neg
+X|ps_neg
+G|ps_q
+X|ps_q
+V|giorno
+U|⏰|Che ore sono?|ساعت چند است؟
+W|now,time,hour,minute,o'clock,quarter
+P|What time is it?;It's ten o'clock.;I work in an office.;I live in Rome.
+W|get dressed,have breakfast,go to work,come home,do homework,watch TV,go shopping
 G|qw
-P|What does this mean?;How do you say this in English?;Where is the restroom?;How much is it?;How old are you?;I'm twenty-eight years old.;Happy birthday!
+X|qw
+P|What does this mean?;How do you say this in English?;Do you speak English?;I speak a little English.;I don't understand.
+G|cf_be
 D|meet
 R|r_questions
+V|ore
+U|👨‍👩‍👧|La famiglia|خانواده
+W|family,parents,mother,father,brother,sister,husband,wife,child,children,son,daughter
+G|have
+X|have
+W|have,grandmother,grandfather,uncle,aunt,cousin
+W|mum,dad,grandparents,grandchild,nephew,niece,pet
+G|have_q
+X|have_q
+P|I have two brothers.;We have a big family.;I miss my family.;I love you.
+R|r_family
+V|famiglia
+Z|z3
 U|🎨|Colori e oggetti|رنگ‌ها و وسایل
 W|red,blue,green,yellow,black,white,brown,pink,orange,gray,color
-W|box,clock,pen,paper,desk,bottle,key,bag,phone,glasses
-W|purple,silver,umbrella,wallet,camera,letter,card,toy,ball,pencil,notebook
 G|plural
+W|purple,silver,umbrella,wallet,camera,letter,card,toy,ball,pencil,notebook
+X|plural
 R|r_objects
+V|colori
+U|🤝|Fare cose insieme|کارهایی با هم
+W|read,write,speak,listen,dance,sing,play
+G|imper
+X|imper
+W|run,cook,spell,count,draw,jump,cut,show
+G|obj
+X|obj
+P|I like music.;I don't like coffee.;Let's go!;Wait a minute.
+R|r_day
+V|insieme
 U|🏠|La casa|خانه
 W|house,home,flat,room,kitchen,bedroom,bathroom,garden,door,window,floor,wall
-W|table,chair,bed,sofa,lamp,television,shower,toilet,stairs,there is,there are
 G|there
+X|there
+W|table,chair,bed,sofa,lamp,television,shower,toilet,stairs,there is,there are
+G|there_q
+X|there_q
+V|casa
+Z|z4
+U|📍|Dove sono le cose|وسایل کجا هستند
 W|in,on,under,next to,behind,in front of,between,at
-W|living room,oven,cupboard,mirror,armchair,balcony,roof,garage,towel,pillow,above,opposite
 G|prep
+W|living room,oven,cupboard,mirror,armchair,balcony,roof,garage,towel,pillow,above,opposite
+X|prep
 R|r_house
+V|dove
 U|📅|Il calendario|تقویم
 W|Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday,today,tomorrow,weekend,week
 W|January,February,March,April,May,June,July,August,September,October,November,December
-W|spring,summer,fall,winter,month,year,date,day,morning,afternoon,evening,night,calendar,Christmas,New Year,season
+W|morning,afternoon,evening,night,calendar,Christmas,New Year,season
+G|time
+P|What day is it today?;Today is Monday.;Happy birthday!
+W|spring,summer,fall,winter,month,year,date,day
+X|time
 R|r_calendar
+V|calendario
 U|💪|Cosa sai fare|چه کارهایی بلدی
-W|can,read,write,speak,listen,swim,dance,sing,play
-W|run,cook,spell,count,draw,jump,cut,show
-W|ride,climb,paint,ski,play the guitar,play football
+W|can,swim,ride,climb,paint,ski,play the guitar,play football
 G|can
+X|can
+G|can_q
+X|can_q
 R|r_can
+V|sai
+Z|z5
 U|🍎|Mangiare e bere|خوردن و نوشیدن
 W|food,water,bread,milk,coffee,tea,juice,wine,beer,sugar,salt
 W|meat,fish,chicken,rice,egg,cheese,butter,pasta,pizza,soup,salad,sandwich
-W|fruit,apple,banana,vegetables,tomato,potato,cake,ice cream,chocolate
+G|would
+X|would
+D|cafe
+V|cibo
+U|🍽️|A tavola|سر میز غذا
 W|breakfast,lunch,dinner,fork,knife,spoon,glass,cup,plate,kilo
+W|fruit,apple,banana,vegetables,tomato,potato,cake,ice cream,chocolate
+P|I'm hungry.;I'm cold.;I would like a coffee, please.;Dinner's ready!;What do you want for dinner?
 W|lemon,strawberry,grapes,pear,onion,carrot,garlic
 W|pepper,oil,yoghurt,honey,biscuit,sweets,sauce
-G|would
-P|I'm hungry.;I'm cold.;I would like a coffee, please.;Dinner's ready!;What do you want for dinner?
-D|cafe
+X|table
 R|r_food
+V|tavola
 U|🧍|Il corpo e l'aspetto|بدن و ظاهر
 W|body,head,face,eye,nose,mouth,ear,tooth,hair,arm,hand,finger
 W|leg,foot,back,big,small,tall,short,long,old,young,new,fat
-W|good,bad,nice,great,fine,beautiful,happy,sad,hot,cold
 W|neck,shoulder,knee,stomach,heart,skin,beard,blonde,curly,cute
+X|body
 R|r_body
+V|corpo
+Z|z6
 U|👕|Vestiti e tempo|لباس و هوا
 W|clothes,shirt,T-shirt,pants,jeans,skirt,dress,jacket,coat,hat,socks,shoes
 W|weather,sunny,cloudy,rainy,windy,wet,dry
 W|jumper,shorts,boots,scarf,gloves,belt,tie
 W|pyjamas,sunglasses,cool,foggy,storm,cloud,temperature
+X|dress
 R|r_clothes
+V|vestiti
 U|🏙️|In città|در شهر
 W|street,square,supermarket,restaurant,pharmacy,museum,church,library,movie theater,park,bank,school
 W|car,bus,train,station,from,to,and
+P|Can you speak slowly, please?;Can you help me, please?;Excuse me, where is the bus stop?
 W|post office,police station,bakery,bookshop,cafe,zoo,swimming pool,gym
 W|bus stop,taxi,underground,car park,traffic lights,corner,building
-P|Can you speak slowly, please?;Can you help me, please?;Excuse me, where is the bus stop?
+X|town
 R|r_town
+V|citta
 U|🐾|Gli animali|حیوانات
 W|dog,cat,animal,bird,horse,cow,mouse,rabbit
 W|sheep,pig,duck,lion,tiger,elephant,monkey,bear,snake,spider,bee,butterfly
+X|zoo
 R|r_animals
+V|animali
+Z|z7
 
 @1
 U|🙂|Come ti senti|چه حسی داری
 W|hungry,thirsty,tired,bored,worried,angry,upset,sick,healthy,busy,free,ready
 W|glad,sleepy,relaxed,stressed,unhappy,headache,toothache,cough,flu,fever
 G|pc
+X|pc
 P|How's it going?;I'm doing great, thanks.;Long time no see!;I'm starving!;No worries.;Have a good one!
 R|r_feel
 U|🔁|Le azioni di ogni giorno|کارهای هر روز
@@ -126,17 +206,20 @@ R|r_actions
 U|📆|Quanto spesso|چند وقت یک بار
 W|always,usually,often,sometimes,never,every,again,still,early,late,once,twice,ever,normally
 G|freq
+X|freq
 R|r_often
 U|⏳|Ieri, oggi e domani|دیروز، امروز و فردا
 W|yesterday,soon,later,before,after,during,then,already,almost,just
 G|was
+X|was
 W|meet,leave,arrive,bring,take,give,get,make,do,happen
 W|ago,last,next,tonight,until,while,at the moment,the day after tomorrow
-G|time
 W|become,begin,build,catch,grow,let,steal,fight
 G|past
+X|past
 P|How was your day?;I didn't sleep well last night.;I forgot my keys at home.
 G|goingto
+X|goingto
 R|r_past
 U|🍽️|Al ristorante|در رستوران
 W|meal,delicious,book,book a table,bill,change,pay,full,empty
@@ -153,6 +236,7 @@ W|buy,sell,shop,money,price,cost,cheap,size,ticket
 W|many,much,a lot of,few,little,enough,only
 W|cash,coin,credit card,discount,sale,receipt,market,queue,euro,dollar
 G|some
+X|some
 R|r_shopping
 U|🗺️|Viaggiare e muoversi|سفر و جابه‌جایی
 W|city,town,village,country,road,bridge,map,abroad,vacation
@@ -161,6 +245,7 @@ W|plane,bike,fly,travel,left,right,straight,near,far
 W|here,there,inside,outside,upstairs,together,with,without
 W|suitcase,passport,flight,tourist,guide,island,lake,forest,desert,hill,field,boat
 W|ship,motorbike,north,south,east,west,across,along,through,around,petrol station,seat
+X|trip
 S|hotel
 S|directions
 D|airport
@@ -168,6 +253,7 @@ R|r_travel
 U|☁️|Il meteo|هوا
 W|weather forecast,rain,snow,sun,wind,sky
 W|thunder,lightning,rainbow,freezing,fog
+X|sky
 R|r_weather
 U|⚖️|Descrivere e confrontare|توصیف و مقایسه
 W|better,best,ugly,fast,slow,rich,poor,warm,clean,dirty
@@ -176,7 +262,9 @@ W|quiet,noisy,lovely,wrong,sure,very,really,too,also
 W|large,huge,tiny,wide,narrow,soft,loud,bright,round,high
 W|low,fresh,clever,stupid,horrible,fantastic,excellent,awful,quick
 G|comp
+X|comp
 G|too
+X|too
 P|My brother is older than me.;It's freezing in here.;Make yourself at home.;Let's stay in tonight.
 R|r_compare
 U|💬|Parlare e capirsi|حرف زدن و فهمیدن
@@ -198,6 +286,7 @@ W|match,player,band,song,singer,actor,actress,artist,newspaper,magazine,programm
 W|video,internet,website,online,nurse,driver,farmer,police officer,engineer,lawyer,shop assistant
 W|manager,boss,mechanic,dentist,pilot,writer,factory,company,meeting
 G|future
+X|future
 P|Who's going to do the dishes?;I'm going to have a shower.;My parents are coming to visit.;I'll cook tonight.;What do you do for a living?;What time do you finish work?;I'm looking forward to it.;I'll have the chicken, please.;I'll be right back.
 P|Can you take out the trash?;The washing machine is broken.;Can you turn on the heating?;Turn the music down, please.;Do you need anything from the shop?
 R|r_plans
@@ -210,7 +299,9 @@ W|accommodation,backpack,booking,border,capital,coast,countryside,departure,arri
 W|hostel,landscape,luggage,monument,castle,palace,souvenir,sightseeing,tour,valley
 W|waterfall,sunset,check in,check out,land,customs,visa,currency
 G|pp
+X|pp
 G|forsince
+X|forsince
 P|Where is the nearest station?;How do I get to the city center?;Is there a bus to the city center?;What's the best way to get to the airport?;How long does it take to get there?;Is it within walking distance?;Where can I buy a ticket?;How much is a ticket to London?
 P|I'd like to check in, please.;I have a reservation under the name Rossi.;What time is check-out?;We'd like to check out, please.;Is breakfast included?;The room is too noisy.;I'm here on vacation.;Could you take a photo of us?
 P|I've lost my luggage.;I've lost my passport.;Have you seen my phone?;We've run out of milk.;Can you recommend a good place to eat?;Can you recommend a good restaurant nearby?
@@ -232,6 +323,7 @@ W|annoying,boring,exciting,frightening,interesting,interested,weird,strange,terr
 W|ambitious,arrogant,creative,easy-going,energetic,helpful,moody,selfish,sociable
 W|talkative,delighted,furious,terrified,thrilled,ashamed,annoyed,hopeful
 G|rel
+X|rel
 R|r_people
 U|🏥|La salute|سلامتی
 W|disease,ill,pain,hurt,injured,medicine,accident,breath,brain,exercise
@@ -239,7 +331,9 @@ W|weight,stress,pressure,rest,relax,take care of,look after,heavy,thick,thin,str
 W|ambulance,bandage,blood,bone,cure,diet,heal,illness,injury,operation
 W|pill,prescription,recover,sneeze,sore throat,symptom,treatment,virus,allergic,breathe
 G|modals
+X|modals
 G|cond1
+X|cond1
 P|I don't feel well.;I don't feel very well.;I need to see a doctor.;It hurts here.;I've got a headache.;I have a terrible headache.;I think I've got a cold.;I've hurt my ankle.
 P|Do I need a prescription?;Where is the nearest pharmacy?;Get well soon!;Help!;Call an ambulance!;Someone stole my wallet.
 S|doctor
@@ -252,6 +346,7 @@ W|board game,chess,collect,documentary,episode,exhibition,gallery,gardening,hiki
 W|instrument,lyrics,photography,puzzle,sailing,series,stage,score,champion
 W|coach,fan,referee,yoga,novel,poem,comedy,cartoon
 G|gerinf
+X|gerinf
 P|Do you feel like going to the movies?;What kind of music do you like?;What do you do in your free time?;I'm really into photography.;I'm not a big fan of horror movies.;I've always wanted to learn to dance.;I go to the gym three times a week.;Have you seen the new series?
 P|Let's go for a walk.;Let's have a picnic in the park.;Let's watch something funny.;Shall we play a game?;Who's coming to the party?;That was so much fun!;The concert was amazing.
 R|r_free
@@ -262,6 +357,7 @@ W|plan,organize,prepare,pass,result,future,decide,decision,choice,possible,proba
 W|application,candidate,certificate,department,employer,full-time,part-time,graduate,interview,lecture,notes,qualification
 W|shift,staff,subject,task,training,uniform,unemployed,university,maths,science,geography,art
 G|passive
+X|passive
 P|My flight has been delayed.;Our flight has been delayed.;I'd like a window seat.
 R|r_work
 U|🏡|Casa e relazioni|خانه و رابطه‌ها
@@ -273,6 +369,7 @@ W|washing machine,dishwasher,heating,landlord,neighbourhood,downstairs,microwave
 W|shelf,drawer,anniversary,best friend,bride,honeymoon,single,partner,relatives,get married,fall in love
 W|bake,boil,chop,fry,mix,peel,roast,ingredients,flour,pan
 G|pastcont
+X|pastcont
 S|friends
 R|r_home
 U|🧩|Problemi e decisioni|مشکل‌ها و تصمیم‌ها
@@ -315,7 +412,9 @@ W|used to,get used to,former,previous,originally,generation,tradition,afterwards
 W|nearly,rarely,occasionally,currently,temporary,permanent,miss,lose,disappear,drop,find out,notice,recognize
 W|childhood,teenager,century,decade,ancestors,invention,nowadays,in the past,back then
 G|usedto
+X|usedto
 G|pastperf
+X|pastperf
 R|r_then
 U|💞|Relazioni e sentimenti|رابطه‌ها و احساسات
 W|break up,cheat on,engaged,romantic,loyal,respect,admire,appreciate,count on,rely on,support,encourage
@@ -333,6 +432,7 @@ W|however,otherwise,whether,even though,fortunately,unfortunately,necessarily,to
 W|advantage,alternative,consequence,effect,effective,positive,impression,influence,convenient,suitable,specific,various,unique,entire,brief,value
 W|debate,perspective,prejudice,stereotype,pros and cons,overall,in general,surely,honestly,basically,in fact,on the other hand
 G|cond2
+X|cond2
 P|In my opinion, it's a great idea.;What do you think about it?;I totally agree with you.;That's a good point.;You have a point.;I see your point, but I disagree.;I'm not sure about that.;It depends on the situation.
 P|On the one hand it's cheap, on the other hand it's far.;I've changed my mind.;It's not worth it.;As far as I know, the shop is closed.;It makes sense.;That doesn't make any sense.
 R|r_opinion
@@ -350,7 +450,9 @@ W|translate,invent,introduce,perform,research,experiment,crowd,attract,contact,c
 W|headline,article,journalist,reporter,broadcast,the news,rumour,scandal,celebrity,politician
 W|president,prime minister,campaign,survey,statistics,arrest,trial,court,murder
 G|reported
+X|reported
 G|tags
+X|tags
 R|r_news
 
 @4
@@ -362,8 +464,10 @@ W|debt,estimate,worthwhile,straightforward,thorough,precise,accurate,affordable,
 W|ambition,consultant,expertise,initiative,leadership,mentor,milestone,networking
 W|productivity,resignation,teamwork,workforce,workplace,work-life balance,burnout
 G|ppc
+X|ppc
 P|I've been feeling sick since yesterday.;What have you been up to?;I'm swamped with work.
 G|futperf
+X|futperf
 D|job
 R|r_goals
 U|💖|Emozioni e rapporti|احساسات و رابطه‌ها
@@ -374,6 +478,7 @@ W|settle down,hang out,make up,get over,run into,take for granted,embrace,spoil,
 W|devoted,heartwarming,insecure,loyalty,overjoyed,self-esteem,supportive,clingy
 W|possessive,compatible,cherish,adore,long-distance,soulmate,apologetic
 G|wish
+X|wish
 P|I'm crazy about you.;I can't stop thinking about you.;You mean the world to me.;I miss you so much.;I can't wait to see you.;You make me so happy.;I feel so lucky to have you.;You look beautiful today.
 P|I'm so happy for you!;I'm proud of you.;I'm over the moon!;I've got your back.;I'll always be there for you.;That's so sweet of you.;Thank you for being so patient with me.;What would you like to do for our anniversary?
 P|I'm sorry, it's my fault.;I'm sorry, it was my fault.;Sorry, I didn't mean to hurt you.;I didn't mean to upset you.;Let's talk about it.;Let's talk about it calmly.;Let's make up.;Take your time.;I'm fed up with this.
@@ -393,7 +498,9 @@ W|innocent,severe,deprive,neglect,abandon,eliminate,tolerate,resolve,restore,add
 W|shortage,defend,commit,cautious,deliberately,distract,interrupt,concentrate,bother to,mature enough
 W|bully,corruption,discrimination,dispute,inequality,injustice,racism,violence,war,peace,refugee
 G|deduce
+X|deduce
 G|cond3
+X|cond3
 D|shop
 R|r_conflict
 U|🌱|Cambiamenti e vita|تغییرها و زندگی
@@ -403,6 +510,7 @@ W|enormous,wander,conscious,associate,appeal,anticipate,assure
 W|adulthood,lifestyle,mortgage,motivation,routine,transition,relocate
 W|emigrate,retirement,life expectancy,independence,inherit,legacy
 G|causative
+X|causative
 R|r_change
 
 @5
@@ -412,6 +520,7 @@ W|humble,impulsive,clumsy,eccentric,flaky,gullible,mischievous,outgoing,petty,sa
 W|condescending,patronizing,unwilling,keen on,wary of,prone to,brag,nag,crave,indulge,tempt,take after
 W|conscientious,down-to-earth,indecisive,narrow-minded,open-minded
 G|ppcont
+X|ppcont
 P|It's a piece of cake.;Break a leg!;It's raining cats and dogs.;I'm feeling under the weather.;Let's play it by ear.;It costs an arm and a leg.;Better late than never.;Don't beat around the bush.
 R|r_character
 U|😵|Emozioni forti|احساسات قوی
@@ -419,6 +528,7 @@ W|bewildered,apprehensive,frantic,fed up,nostalgic,compassion,contempt,compelled
 W|intimidating,daunting,tedious,rewarding,wholesome,vivid,abundant,mediocre,irrelevant,shallow,subtle,nuance
 W|devastated,ecstatic,humiliated,petrified,resentful,restless,heartfelt
 G|rather
+X|rather
 P|Once in a blue moon.;You hit the nail on the head.;Speak of the devil!;The ball is in your court.;I'll keep my fingers crossed.;It's not my cup of tea.;We're in the same boat.;Every cloud has a silver lining.;I'd rather not talk about it.
 R|r_feelings
 U|🤝|Rapporti e comunicazione|رابطه و ارتباط
@@ -426,6 +536,7 @@ W|vent,speak up,blurt out,bear with me,point of view,concede,dismiss,advocate,ba
 W|fall out,drift apart,reconcile,let down,put up with,make up for,chip in,catch up,hold back,stand out,pick up on,spot on
 W|backstab,confide in,get on well,open up,small talk,tactful
 G|mixed
+X|mixed
 R|r_talking
 U|🧗|Sfide e risultati|چالش‌ها و نتیجه‌ها
 W|tackle,thrive,endure,setback,pitfall,obstacle,hassle,constraint,breakthrough,bounce back,backfire,trigger
@@ -435,6 +546,7 @@ W|rule out,sort out,look into,opt for,call off,lay off,wrap up,wind down,fend fo
 W|on purpose,relentless,fierce,blatant,arbitrary,whereas,inspire,turn out
 W|accomplishment,determination,endurance,persevere,willpower,pay off
 G|inversion
+X|inversion
 R|r_challenge
 
 @6
@@ -445,6 +557,7 @@ W|fickle,forthright,gregarious,ingenious,lethargic,listless,magnanimous,obstinat
 W|reticent,sanguine,wistful,despondent,ebullient,elated,exasperated,indignant,resilient,frugal,eloquent,lucid
 W|cynical,earnest,idealistic,temperamental,unassuming,vindictive
 G|condinv
+X|condinv
 P|To be honest, I don't like it.;As far as I'm concerned, it's fine.;I couldn't agree more.;I see where you're coming from.;That's beside the point.;It goes without saying.
 R|r_attitude
 U|💬|Discorso e giudizio|گفتار و قضاوت
@@ -452,7 +565,9 @@ W|ambiguous,bluntly,convoluted,far-fetched,plausible,cogent,succinct,hackneyed,o
 W|impeccable,egregious,perfunctory,poignant,palpable,tangible,nebulous,quaint,mundane,intricate,cumbersome,arduous
 W|on the fence,the bottom line,cringe,gloat,admonish,cajole,dissuade,mollify,vindicate,embellish,alienate,rapport,contradict,dubious,refute,verdict
 G|cleft
+X|cleft
 G|reporting
+X|reporting
 P|Let's not jump to conclusions.;It's easier said than done.;On second thought, let's stay in.;I'll bear that in mind.;I'll take it with a pinch of salt.;By and large, it went well.
 R|r_speech
 U|🌍|Problemi, cause ed effetti|مسائل، علت‌ها و پیامدها
@@ -462,5 +577,27 @@ W|haphazard,idiosyncrasy,imperative,incessant,innate,insatiable,jeopardize,meand
 W|mitigate,myriad,paramount,precarious,serendipity,solace,trepidation,ubiquitous
 W|aftermath,precipitate,ramification,repercussion,sustainable
 G|participle
+X|participle
 R|r_causes
 `;
+// parole che arrivano prima della regola usata nel loro esempio: la frase di esempio compare solo dopo quella regola
+const EX_AFTER = {
+  qbe: 'excuse me,sad,lady,key,whose,name,what,who,where,when,why,how much,how old,age',
+  be_q: 'you',
+  poss: 'nice,desk,bag,phone,glasses,my,your,his,her,our,this,its,their',
+  imper: 'box,go,come,eat,come back,minute,umbrella,notebook,write,dance',
+  ps: 'pen,paper,drink,sleep,work,study,like,love',
+  ps_q: 'which,live',
+  have_q: 'how many,pet',
+  time: 'go out,watch TV,go shopping,television,Monday,Wednesday,Thursday,Saturday,Sunday,January,March,May,June,July,August,September,October,December,evening',
+  have: 'have breakfast,children',
+  obj: 'listen,show',
+  can_q: 'count,swim,ride',
+  can: 'jump,can,play the guitar',
+  there: 'wall',
+  would: 'egg',
+  freq: 'always,usually,often,sometimes,never,once,twice',
+  past: 'yesterday,ago,last',
+  too: 'too',
+  usedto: 'used to,get used to',
+};

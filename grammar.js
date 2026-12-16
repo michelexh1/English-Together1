@@ -5,62 +5,60 @@
 // U|quando si usa (it)|(fa)|esempio inglese|traduzione it|traduzione fa      K|parole spia
 // Q|frase con ___|opzioni separate da ; (la prima è giusta) oppure =risposta/altra|perché (italiano)|perché (farsi)
 const GRAMMAR_SRC = `
-#be|0|🧱|Il verbo to be (essere)|فعل to be (بودن)
-X|To be significa «essere» e si usa anche per età, stati d'animo e luoghi. Cambia con il soggetto: I am, you/we/they are, he/she/it is. Nel parlato si contrae: I'm, you're, he's.|فعل to be یعنی «بودن» و برای سن، حال و مکان هم به کار می‌رود. با فاعل تغییر می‌کند: I am، you/we/they are، he/she/it is. در گفتار کوتاه می‌شود: I'm، you're، he's.
-T|+|I am · you/we/they are · he/she/it is|She's tired.
-T|-|I'm not · you aren't · he isn't|We aren't at home.
-T|?|Am I…? · Are you…? · Is he…?|Are you hungry?
-!|L'età si dice con to be: I am 30 (non «I have 30»).|سن با to be گفته می‌شود: I am 30.
-Q|They ___ good friends.|are;is;am;be|Con they (loro) si usa are.|با they از are استفاده می‌شود.
-Q|I ___ thirty years old.|am;have;is;are|L'età si dice con to be: I am 30, non «I have 30».|سن با to be گفته می‌شود: I am 30.
-Q|Sara ___ a nurse.|is;are;am;be|Sara = she, quindi is.|Sara یعنی she، پس is.
-Q|___ you Italian?|Are;Is;Do;Am|Nelle domande il verbo va prima del soggetto: Are you…?|در سؤال فعل قبل از فاعل می‌آید: Are you…?
-Q|He ___ at home today. He's at work.|isn't;aren't;not;don't|La negazione di is è is not, cioè isn't.|منفی is می‌شود is not یا isn't.
-Q|We ___ hungry and tired.|=are|Con we si usa are.|با we از are استفاده می‌شود.
-#ps|0|🔁|Present simple: abitudini e routine|حال ساده: عادت‌ها و کارهای روزمره
-X|Il present simple si usa per abitudini, routine e cose sempre vere. Con he/she/it il verbo prende la -s (she works). Per negazioni e domande si usa do/does + verbo base.|حال ساده برای عادت‌ها، کارهای روزمره و حقایق همیشگی است. با he/she/it فعل ‎-s می‌گیرد (she works). برای منفی و سؤال از do/does + شکل ساده فعل استفاده می‌کنیم.
-U|Abitudini e routine: cose che fai regolarmente|عادت‌ها و کارهای روزمره: کارهایی که مرتب انجام می‌دهی|I go to work by car every morning.|Vado al lavoro in macchina ogni mattina.|هر صبح با ماشین سر کار می‌روم.
-U|Fatti generali e cose sempre vere|حقایق کلی و چیزهایی که همیشه درست‌اند|Water boils at 100 degrees.|L'acqua bolle a 100 gradi.|آب در ۱۰۰ درجه می‌جوشد.
-U|Orari e programmi ufficiali, anche nel futuro (treni, film, lezioni)|ساعت‌ها و برنامه‌های رسمی، حتی در آینده (قطار، فیلم، کلاس)|The train leaves at 8 tomorrow.|Il treno parte domani alle 8.|قطار فردا ساعت ۸ حرکت می‌کند.
-U|Stati, gusti e opinioni (like, love, know, want, think)|حالت‌ها، سلیقه‌ها و نظرها (like، love، know، want، think)|I know her. She likes jazz.|La conosco. Le piace il jazz.|او را می‌شناسم. از جاز خوشش می‌آید.
-K|always, usually, often, sometimes, rarely, never, every day, on Mondays
-T|+|I/you/we/they work · he/she/it works|She works in a bank.
-T|-|I don't work · he doesn't work|He doesn't like coffee.
-T|?|Do you work…? · Does he work…?|Does she live here?
-!|Dopo does/doesn't il verbo perde la -s: Does he work? (non «Does he works?»).|بعد از does/doesn't فعل ‎-s نمی‌گیرد: Does he work?
-Q|My brother ___ in Milan.|lives;live;living;is live|Con he/she/it il verbo prende la -s: lives.|با he/she/it فعل ‎-s می‌گیرد: lives.
-Q|I ___ meat. I'm vegetarian.|don't eat;doesn't eat;not eat;am not eat|Con I la negazione è don't + verbo.|با I منفی می‌شود don't + فعل.
-Q|___ she speak English?|Does;Do;Is;Has|Domanda con she: Does + soggetto + verbo base.|سؤال با she: Does + فاعل + فعل ساده.
-Q|He doesn't ___ on Sundays.|work;works;working;to work|Dopo doesn't il verbo è base, senza -s.|بعد از doesn't فعل بدون ‎-s است.
-Q|We ___ dinner at eight.|have;has;having;are have|Con we il verbo resta base: have.|با we فعل ساده می‌ماند: have.
-Q|She ___ (watch) TV every evening.|=watches|I verbi in -ch, -sh, -s, -x, -o prendono -es: watches.|فعل‌هایی که به ch، sh، s، x، o ختم می‌شوند ‎-es می‌گیرند: watches.
-#can|0|💪|Can: potere e saper fare|Can: توانستن
-X|Can significa «potere» o «saper fare». È uguale per tutte le persone (niente -s) ed è seguito dal verbo base senza to. Negazione: can't (cannot). Domanda: Can you…?|can یعنی «توانستن» یا «بلد بودن». برای همه فاعل‌ها یکسان است (بدون ‎-s) و بعدش فعل ساده بدون to می‌آید. منفی: can't. سؤال: Can you…?
-U|Abilità: saper fare qualcosa|توانایی: بلد بودن کاری|I can swim.|So nuotare.|شنا بلدم.
-U|Permesso e richieste|اجازه و درخواست|Can I sit here? Can you help me?|Posso sedermi qui? Puoi aiutarmi?|می‌توانم اینجا بنشینم؟ می‌توانی کمکم کنی؟
-T|+|I/you/he can + verbo|She can swim very well.
-T|-|I/you/he can't + verbo|I can't drive.
-T|?|Can I/you/he + verbo…?|Can you help me?
-Q|She ___ play the piano.|can;cans;can to;is can|Can non prende mai la -s.|can هیچ وقت ‎-s نمی‌گیرد.
-Q|I can ___ three languages.|speak;to speak;speaking;speaks|Dopo can si usa il verbo base, senza to.|بعد از can فعل ساده بدون to می‌آید.
-Q|___ you open the window, please?|Can;Do;Are;Does|Per chiedere un favore: Can you…?|برای درخواست: Can you…?
-Q|Sorry, I ___ come tonight. I'm busy.|can't;don't can;not can;am not can|La negazione è can't (cannot), senza do.|منفی می‌شود can't، بدون do.
-Q|My grandmother can't ___ very well.|see;sees;to see;seeing|Dopo can't il verbo è base.|بعد از can't فعل ساده می‌آید.
-Q|"Can he swim?" "Yes, he ___."|=can|Risposta breve: Yes, he can / No, he can't.|پاسخ کوتاه: Yes, he can.
-#there|0|📍|There is / there are, a / an|There is / there are، a / an
-X|There is (c'è) si usa con una cosa singolare, there are (ci sono) con più cose. Prima di un nome singolare si mette a (a book), oppure an se la parola inizia con un suono vocale (an apple, an hour).|There is برای یک چیز مفرد و there are برای چند چیز است. قبل از اسم مفرد a می‌آید، و اگر کلمه با صدای مصوت شروع شود an (an apple، an hour).
-T|+|There is a… · There are two/some…|There is a bank near here.
-T|-|There isn't a… · There aren't any…|There aren't any eggs.
-T|?|Is there a…? · Are there any…?|Is there a pharmacy near here?
-Q|There ___ two beds in the room.|are;is;be;has|Due letti = plurale, quindi there are.|دو تخت = جمع، پس there are.
-Q|There ___ a park near my house.|is;are;have;be|Un parco = singolare, quindi there is.|یک پارک = مفرد، پس there is.
-Q|I eat ___ apple every day.|an;a;some;the|Apple inizia con un suono vocale: an.|apple با صدای مصوت شروع می‌شود: an.
-Q|___ there a toilet here?|Is;Are;Has;Does|Domanda al singolare: Is there…?|سؤال مفرد: Is there…?
-Q|She is ___ teacher.|a;an;the;one the|Teacher inizia con una consonante: a. In inglese la professione vuole l'articolo.|teacher با صامت شروع می‌شود: a. شغل در انگلیسی حرف تعریف می‌خواهد.
-Q|There aren't ___ chairs in the kitchen.|=any|Nelle frasi negative al plurale si usa any.|در جمله منفی جمع از any استفاده می‌شود.
+#be|0|🧱|To be: la frase positiva|فعل to be: جمله مثبت
+X|To be significa «essere». Cambia con la persona: I am, you/we/they are, he/she/it is. Quando si parla si accorcia: I'm, you're, he's. In inglese la persona si dice sempre: non «Is happy», ma He is happy.|فعل to be یعنی «بودن». با شخص تغییر می‌کند: I am، you/we/they are، he/she/it is. در گفتار کوتاه می‌شود: I'm، you're، he's. در انگلیسی فاعل همیشه گفته می‌شود: He is happy.
+T|I|am ('m)|I am happy.
+T|you / we / they|are ('re)|We are fine.
+T|he / she / it|is ('s)|She is sad.
+!|Anche caldo e freddo si dicono con to be: I'm cold (ho freddo).|گرما و سرما هم با to be گفته می‌شود: I'm cold (سردم است).
+Q|We ___ happy.|are;is;am;be|Con we (noi) si usa are.|با we از are استفاده می‌شود.
+Q|I ___ fine, thank you.|am;is;are;be|Con I (io) si usa am.|با I از am استفاده می‌شود.
+Q|She ___ sad.|is;are;am;be|Con she (lei) si usa is.|با she از is استفاده می‌شود.
+Q|You ___ great!|are;is;am;be|Con you (tu, voi) si usa are.|با you از are استفاده می‌شود.
+Q|He ___ nice.|is;are;am;be|Con he (lui) si usa is.|با he از is استفاده می‌شود.
+Q|They ___ beautiful.|=are|Con they (loro) si usa are.|با they از are استفاده می‌شود.
+#ps|0|🔁|Present simple: la frase positiva|حال ساده: جمله مثبت
+X|Il present simple si usa per quello che fai di solito e per le cose sempre vere. Con I, you, we, they il verbo non cambia: I work. Con he, she, it si aggiunge la -s: she works.|حال ساده برای کارهای همیشگی و چیزهایی است که همیشه درست‌اند. با I، you، we، they فعل تغییر نمی‌کند: I work. با he، she، it به فعل ‎-s اضافه می‌شود: she works.
+U|Quello che fai di solito|کارهایی که معمولاً انجام می‌دهی|I study English.|Studio inglese.|انگلیسی می‌خوانم.
+U|Cose sempre vere|چیزهایی که همیشه درست‌اند|They live in Germany.|Vivono in Germania.|آن‌ها در آلمان زندگی می‌کنند.
+U|Gusti: like e love|سلیقه‌ها: like و love|I love my phone. She likes English.|Adoro il mio telefono. A lei piace l'inglese.|عاشق تلفنم هستم. او انگلیسی دوست دارد.
+T|I / you / we / they|verbo|We work in Spain.
+T|he / she / it|verbo + -s|She works in Spain.
+T|go, study|goes, studies|He studies in Rome.
+!|Non si mette to be insieme a un altro verbo: I work (non «I am work»).|فعل to be با فعل دیگر نمی‌آید: I work (نه «I am work»).
+Q|My friend ___ in Milan.|lives;live;living;is live|My friend = he/she: il verbo prende la -s.|My friend یعنی he/she: فعل ‎-s می‌گیرد.
+Q|I ___ my phone.|love;loves;am love;loving|Con I il verbo non cambia: love.|با I فعل تغییر نمی‌کند: love.
+Q|We ___ English.|study;studies;studying;are study|Con we il verbo non cambia: study.|با we فعل تغییر نمی‌کند: study.
+Q|She ___ in London.|works;work;is work;working|Con she: works.|با she: works.
+Q|They ___ Italy.|like;likes;are like;liking|Con they il verbo non cambia: like.|با they فعل تغییر نمی‌کند: like.
+Q|He ___ (go) to Rome.|=goes|I verbi in -o, -ch, -sh, -s, -x prendono -es: goes.|فعل‌هایی که به o، ch، sh، s، x ختم می‌شوند ‎-es می‌گیرند: goes.
+#can|0|💪|Can: la frase positiva|Can: جمله مثبت
+X|Can significa «saper fare» o «potere». È uguale per tutte le persone (niente -s) e il verbo che segue non ha to: She can swim.|can یعنی «بلد بودن» یا «توانستن». برای همه یکسان است (بدون ‎-s) و فعل بعدش to ندارد: She can swim.
+U|Saper fare qualcosa|بلد بودن کاری|I can swim.|So nuotare.|شنا بلدم.
+U|Potere, essere possibile|توانستن، ممکن بودن|We can go out today.|Oggi possiamo uscire.|امروز می‌توانیم بیرون برویم.
+T|tutte le persone|can + verbo|She can play football.
+!|Mai la -s e mai to: He can swim (non «He cans», non «can to swim»).|هیچ‌وقت ‎-s یا to نمی‌گیرد: He can swim.
+Q|She ___ play the guitar.|can;cans;can to;is can|Can non prende mai la -s.|can هیچ‌وقت ‎-s نمی‌گیرد.
+Q|I can ___ English and Italian.|speak;to speak;speaking;speaks|Dopo can il verbo è senza to.|بعد از can فعل بدون to می‌آید.
+Q|He can ___ the guitar.|play;plays;to play;playing|Dopo can il verbo è senza -s.|بعد از can فعل بدون ‎-s می‌آید.
+Q|My children ___ ski.|can;cans;are can;do can|Uguale per tutti: can.|برای همه یکسان: can.
+Q|We can ___ out on Saturday.|go;goes;to go;going|Dopo can: go.|بعد از can: go.
+Q|I ___ cook and I can draw.|=can|So cucinare: I can cook.|آشپزی بلدم: I can cook.
+#there|0|📍|There is / there are: la frase positiva|There is / there are: جمله مثبت
+X|There is = c'è, con una cosa sola. There are = ci sono, con più cose. Prima di una cosa sola si mette a (a door), oppure an se la parola inizia con un suono vocale (an umbrella).|There is برای یک چیز و There are برای چند چیز است. قبل از یک چیز a می‌آید (a door) و اگر کلمه با صدای مصوت شروع شود an (an umbrella).
+T|una cosa|There is a / an + nome|There is a garden.
+T|più cose|There are + numero + nome|There are three rooms.
+T|a / an|an + a, e, i, o, u|There is an orange wall.
+!|In inglese anche la professione vuole a / an: She is a teacher.|در انگلیسی شغل هم a / an می‌گیرد: She is a teacher.
+Q|There ___ two bedrooms.|are;is;be;has|Due camere: there are.|دو اتاق: there are.
+Q|There ___ a window in the kitchen.|is;are;have;be|Una finestra: there is.|یک پنجره: there is.
+Q|I have ___ umbrella.|an;a;two;are|Umbrella inizia con un suono vocale: an.|umbrella با صدای مصوت شروع می‌شود: an.
+Q|There ___ four people in the garden.|are;is;has;have|Quattro persone: there are.|چهار نفر: there are.
+Q|She is ___ teacher.|a;an;two;are|Davanti a una professione: a / an.|قبل از شغل: a / an.
+Q|There ___ a ball in my room.|=is/'s|Una palla: there is.|یک توپ: there is.
 #pc|1|⏳|Present continuous: adesso, in questo periodo e programmi|حال استمراری: الان، این روزها و برنامه‌ها
 X|Il present continuous si forma con am/is/are + verbo in -ing. Non indica solo un'azione in corso adesso: si usa anche per situazioni temporanee e per programmi futuri già decisi e organizzati.|حال استمراری با am/is/are + فعل ing ساخته می‌شود. فقط برای کاری که الان در جریان است نیست: برای موقعیت‌های موقت و برنامه‌های آینده که از قبل تصمیم گرفته و هماهنگ شده‌اند هم به کار می‌رود.
-U|Azione in corso proprio adesso, mentre parli|کاری که همین الان، موقع حرف زدن، در جریان است|I'm writing an email right now.|Sto scrivendo un'email proprio adesso.|همین الان دارم ایمیل می‌نویسم.
+U|Azione in corso proprio adesso, mentre parli|کاری که همین الان، موقع حرف زدن، در جریان است|I'm writing a letter now.|Sto scrivendo una lettera proprio adesso.|همین الان دارم ایمیل می‌نویسم.
 U|Situazione temporanea, di questo periodo, diversa dal solito|موقعیت موقت این روزها، متفاوت با همیشه|He's working from home this week.|Questa settimana lavora da casa.|این هفته از خانه کار می‌کند.
 U|Futuro: programmi già decisi e organizzati (appuntamenti, viaggi, incontri), di solito con il giorno o l'ora|آینده: برنامه‌هایی که از قبل تصمیم گرفته و هماهنگ شده‌اند (قرار، سفر، ملاقات)، معمولاً با روز یا ساعت|We're meeting the client tomorrow at ten.|Domani alle dieci incontriamo il cliente (è già fissato).|فردا ساعت ده با مشتری ملاقات داریم (قطعی است).
 U|Cambiamenti in corso, cose che stanno cambiando|تغییرهایی که در حال اتفاق‌اند|Your children are growing!|I tuoi figli stanno crescendo!|بچه‌هایت دارند بزرگ می‌شوند!
@@ -79,12 +77,12 @@ Q|She is ___ (run) in the park.|=running|Run diventa running: la consonante fina
 X|Il passato di to be è was (I, he, she, it) e were (you, we, they). Negazione: wasn't / weren't. Domanda: Was he…? / Were you…?|گذشته to be می‌شود was (برای I، he، she، it) و were (برای you، we، they). منفی: wasn't / weren't. سؤال: Was he…? / Were you…?
 K|yesterday, last night, last week, ... ago, in 2010, when I was a child
 T|+|I/he/she/it was · you/we/they were|I was tired yesterday.
-T|-|I wasn't · we weren't|They weren't at the party.
+T|-|I wasn't · we weren't|They weren't at school.
 T|?|Was he…? · Were you…?|Where were you last night?
 Q|I ___ at home yesterday evening.|was;were;am;did|Passato di to be con I: was.|گذشته to be با I: was.
-Q|We ___ very happy on holiday.|were;was;are;been|Con we: were.|با we: were.
+Q|We ___ very happy yesterday.|were;was;are;been|Con we: were.|با we: were.
 Q|___ you at work on Monday?|Were;Was;Did;Are|Domanda al passato con you: Were you…?|سؤال گذشته با you: Were you…?
-Q|The film ___ very good. It was boring.|wasn't;weren't;didn't;isn't|The film = it, quindi wasn't.|The film یعنی it، پس wasn't.
+Q|The weather ___ very good. It was rainy.|wasn't;weren't;didn't;isn't|The weather = it, quindi wasn't.|The weather یعنی it، پس wasn't.
 Q|My parents ___ born in 1960.|were;was;are;did|Nascere = to be born; parents è plurale: were born.|«به دنیا آمدن» = to be born؛ parents جمع است: were born.
 Q|Where ___ she last night?|=was|Con she: was.|با she: was.
 #past|1|📜|Past simple: azioni finite nel passato|گذشته ساده: کارهای تمام‌شده
@@ -96,13 +94,13 @@ U|Could: abilità nel passato|could: توانایی در گذشته|I could run 
 K|yesterday, last night, last week, ... ago, in 2015, the other day, when I was a child
 T|+|I/he worked · I/he went|We visited Rome last year.
 T|-|I didn't work · he didn't go|She didn't call me.
-T|?|Did you work? · Did he go?|Did you like the film?
+T|?|Did you work? · Did he go?|Did you like the museum?
 !|Dopo did/didn't il verbo torna base: Did you go? (non «Did you went?»).|بعد از did/didn't فعل ساده می‌آید: Did you go?
 Q|Yesterday I ___ to the cinema.|went;go;goed;gone|Go è irregolare: il passato è went.|go بی‌قاعده است: گذشته‌اش went است.
 Q|She ___ me last night.|called;call;calls;is calling|Azione finita (last night), verbo regolare: called.|کار تمام‌شده (last night)، فعل باقاعده: called.
 Q|We ___ the museum. It was closed.|didn't visit;didn't visited;not visited;don't visited|Negazione: didn't + verbo base.|منفی: didn't + فعل ساده.
-Q|___ you see Maria at the party?|Did;Do;Were;Was|Domanda al passato: Did + soggetto + verbo base.|سؤال گذشته: Did + فاعل + فعل ساده.
-Q|Did he ___ the email?|send;sent;sends;sending|Dopo did il verbo è base: send.|بعد از did فعل ساده می‌آید: send.
+Q|___ you see Maria at school?|Did;Do;Were;Was|Domanda al passato: Did + soggetto + verbo base.|سؤال گذشته: Did + فاعل + فعل ساده.
+Q|Did he ___ the letter?|write;wrote;writes;writing|Dopo did il verbo è base: write.|بعد از did فعل ساده می‌آید: write.
 Q|I ___ (buy) a new phone last week.|=bought|Buy è irregolare: bought.|buy بی‌قاعده است: bought.
 #goingto|1|🎯|Going to: progetti e previsioni|Going to: برنامه‌ها و پیش‌بینی
 X|Be going to + verbo si usa per progetti già decisi (I'm going to visit my parents) e per previsioni basate su ciò che vediamo (Look at the clouds: it's going to rain).|be going to + فعل برای برنامه‌هایی است که از قبل تصمیم گرفته‌ایم، و برای پیش‌بینی بر اساس چیزی که می‌بینیم.
@@ -125,13 +123,13 @@ U|Non numerabili: niente plurale (water, money, advice, information, news, furni
 U|Per contarli si usa un contenitore o «a piece of»|برای شمردنشان از یک ظرف یا «a piece of» استفاده می‌شود|Can I give you a piece of advice?|Posso darti un consiglio? (non «an advice»)|می‌توانم یک توصیه به تو بکنم؟
 T|+|some · a lot of|I have some friends in London.
 T|-|any · much · many|There isn't much time.
-T|?|any? · How much…? · How many…?|How many brothers have you got?
-Q|Have you got ___ milk?|any;some;many;a|Nelle domande si usa any.|در سؤال از any استفاده می‌شود.
+T|?|any? · How much…? · How many…?|How many brothers do you have?
+Q|Do you have ___ milk?|any;some;many;a|Nelle domande si usa any.|در سؤال از any استفاده می‌شود.
 Q|There are ___ people in the square.|a lot of;much;any;a|Frase affermativa con nome plurale: a lot of.|جمله مثبت با اسم جمع: a lot of.
 Q|How ___ money do you need?|much;many;some;any|Money non è numerabile: How much.|money غیرقابل شمارش است: How much.
-Q|How ___ brothers have you got?|many;much;any;lot|Brothers si contano: How many.|brothers قابل شمارش است: How many.
+Q|How ___ brothers do you have?|many;much;any;lot|Brothers si contano: How many.|brothers قابل شمارش است: How many.
 Q|I'd like ___ water, please.|some;any;many;a|Nelle richieste educate si usa some.|در درخواست مؤدبانه از some استفاده می‌شود.
-Q|We haven't got ___ eggs.|=any|Frase negativa: any.|جمله منفی: any.
+Q|We don't have ___ eggs.|=any|Frase negativa: any.|جمله منفی: any.
 #pp|2|✅|Present perfect: esperienze e risultati|حال کامل: تجربه‌ها و نتیجه‌ها
 X|Il present perfect collega il passato al presente: esperienze (I've been to London), azioni appena fatte (I've just finished) o con un effetto adesso (I've lost my keys). Si forma con have/has + participio passato (done, seen, worked).|حال کامل گذشته را به حال وصل می‌کند: تجربه‌ها، کارهایی که تازه انجام شده یا اثرشان الان هست. ساختار: have/has + اسم مفعول (done، seen، worked).
 U|Azione passata con un risultato che conta adesso|کار گذشته با نتیجه‌ای که الان مهم است|I've lost my keys.|Ho perso le chiavi (e ora non le ho).|کلیدهایم را گم کرده‌ام (الان ندارمشان).
@@ -454,74 +452,73 @@ Q|___ (tire) after the trip, we went straight to bed.|=tired|Uno stato (eravamo 
 #poss|0|👜|Possessivi: my, your, his, her e 's|صفت‌های ملکی: my، your، his، her و 's
 X|Per dire di chi è una cosa si mette il possessivo prima del nome: my (mio), your (tuo, vostro), his (di lui), her (di lei), its (di una cosa), our (nostro), their (loro). Non cambia con la cosa posseduta: my mother, my father. Per le persone si usa anche 's: Anna's car (la macchina di Anna).|برای گفتن اینکه چیزی مال کیست، صفت ملکی قبل از اسم می‌آید: my (مال من)، your (مال تو، شما)، his (مال او، مرد)، her (مال او، زن)، its (مال یک چیز)، our (مال ما)، their (مال آن‌ها). با خود چیز تغییر نمی‌کند: my mother، my father. برای آدم‌ها از 's هم استفاده می‌شود: Anna's car (ماشینِ آنا).
 T|I → my · you → your|my / your + nome|This is my bag.
-T|he → his · she → her|his / her + nome|Her brother is a doctor.
-T|we → our · they → their|our / their + nome|Their house is very big.
-T|'s|nome + 's|My sister's name is Sara.
+T|he → his · she → her|his / her + nome|Her phone is nice.
+T|we → our · they → their|our / their + nome|Their baby is beautiful.
+T|'s|nome + 's|This is Anna's key.
 !|His e her dipendono da chi possiede, non dalla cosa: Marco e sua madre = Marco and his mother.|his و her به صاحب بستگی دارد، نه به خود چیز: مارکو و مادرش = Marco and his mother.
-Q|Anna is at home with ___ dog.|her;his;their;your|Il cane è di Anna (lei): her.|سگ مال آناست (زن): her.
-Q|Marco and ___ wife are in Rome.|his;her;its;their|La moglie è di Marco (lui): his.|همسر مال مارکوست (مرد): his.
-Q|We are very happy in ___ new flat.|our;we;us;their|Di noi: our.|مال ما: our.
+Q|Anna is happy with ___ bag.|her;his;their;your|La borsa è di Anna (lei): her.|کیف مال آناست (زن): her.
+Q|Marco and ___ baby are fine.|his;her;its;their|Il bambino è di Marco (lui): his.|نوزاد مال مارکوست (مرد): his.
+Q|We are happy with ___ desk.|our;we;us;their|Di noi: our.|مال ما: our.
 Q|Excuse me, is this ___ phone?|your;you;you're;yours|Prima del nome: your.|قبل از اسم: your.
-Q|This is ___ car.|my brother's;my brothers;brother's my;my brother|La macchina di mio fratello: my brother's car.|ماشینِ برادرم: my brother's car.
-Q|They are brother and sister. ___ names are Ali and Sara.|=Their|I nomi sono di tutti e due (loro): Their.|اسم‌ها مال هر دوی آن‌هاست: Their.
-#have|0|🎒|Have / has: avere|Have / has: داشتن
-X|Have significa «avere». Con he, she, it diventa has. Si usa per famiglia, oggetti e anche per i pasti (have breakfast = fare colazione). Negazione e domanda come gli altri verbi: I don't have, Do you have…? In inglese britannico si dice spesso anche have got.|have یعنی «داشتن». با he، she، it می‌شود has. برای خانواده، وسایل و حتی وعده‌های غذا به کار می‌رود (have breakfast = صبحانه خوردن). منفی و سؤال مثل فعل‌های دیگر: I don't have، Do you have…? در انگلیسی بریتانیایی have got هم زیاد گفته می‌شود.
-T|+|I/you/we/they have · he/she/it has|She has two sisters.
-T|-|I don't have · he doesn't have|We don't have a car.
-T|?|Do you have…? · Does she have…?|Do you have any brothers?
-!|Dopo does e doesn't si torna a have: Does he have a dog? (non «Does he has»).|بعد از does و doesn't دوباره have می‌آید: Does he have a dog?
-Q|My brother ___ a new car.|has;have;haves;having|Con he/she/it: has.|با he/she/it: has.
-Q|I ___ two cousins in Tehran.|have;has;am;having|Con I: have.|با I: have.
-Q|___ you have a pen?|Do;Does;Are;Have|Domanda: Do you have…?|سؤال: Do you have…?
-Q|She doesn't ___ a cat.|have;has;having;to have|Dopo doesn't il verbo è base: have.|بعد از doesn't فعل ساده می‌آید: have.
-Q|We ___ breakfast at eight.|have;has;are;do|Have breakfast = fare colazione.|have breakfast = صبحانه خوردن.
-Q|___ your sister have children?|=Does|Domanda con she: Does.|سؤال با she: Does.
+Q|This is ___ pen.|Tom's;Toms;Tom;Tom is|La penna di Tom: Tom's pen.|خودکارِ تام: Tom's pen.
+Q|They are happy with ___ clock.|=their|Di loro: their.|مال آن‌ها: their.
+#have|0|🎒|Have / has: la frase positiva|Have / has: جمله مثبت
+X|Have significa «avere». Con he, she, it diventa has. Si usa per la famiglia, le cose e anche per mangiare: have breakfast = fare colazione.|have یعنی «داشتن». با he، she، it می‌شود has. برای خانواده، وسایل و حتی غذا خوردن به کار می‌رود: have breakfast = صبحانه خوردن.
+T|I / you / we / they|have|I have two sons.
+T|he / she / it|has|She has a brother.
+!|Con he, she, it non si dice «haves»: si dice has.|با he، she، it نمی‌گوییم «haves»: می‌گوییم has.
+Q|My friend ___ a beautiful name.|has;have;haves;having|My friend = he/she: has.|My friend یعنی he/she: has.
+Q|I ___ two good friends.|have;has;am;having|Con I: have.|با I: have.
+Q|We ___ breakfast at eight.|have;has;are;do|Fare colazione = have breakfast.|صبحانه خوردن = have breakfast.
+Q|Her parents ___ three children.|have;has;are;haves|Her parents = they: have.|Her parents یعنی they: have.
+Q|My brother ___ a wife and a son.|has;have;is;haves|My brother = he: has.|My brother یعنی he: has.
+Q|She ___ a nice family.|=has|Con she: has.|با she: has.
 #plural|0|🍎|Plurali e this, that, these, those|جمع و this، that، these، those
 X|Il plurale si fa di solito con -s (book → books). Le parole in -s, -sh, -ch, -x prendono -es (box → boxes), quelle in consonante + y fanno -ies (city → cities). Alcuni plurali sono irregolari: man → men, woman → women, child → children, foot → feet, tooth → teeth. Per indicare: this (questo, vicino) e that (quello, lontano); al plurale these e those.|جمع معمولاً با ‎-s ساخته می‌شود (book → books). کلمه‌هایی که به s، sh، ch، x ختم می‌شوند ‎-es می‌گیرند (box → boxes)، و صامت + y می‌شود ‎-ies (city → cities). بعضی جمع‌ها بی‌قاعده‌اند: man → men، woman → women، child → children، foot → feet، tooth → teeth. برای اشاره: this (این، نزدیک) و that (آن، دور)؛ در جمع these و those.
-T|+s|book → books|I have two books.
-T|+es / -ies|box → boxes · city → cities|We have three boxes.
-T|irregolari|man → men · child → children|The children are at school.
-T|this / these|vicino|These shoes are new.
-T|that / those|lontano|Those apples are good.
+T|+s|pen → pens|I have two pens.
+T|+es / -ies|box → boxes · baby → babies|We have three boxes.
+T|irregolari|man → men · child → children|The children are happy.
+T|this / these|vicino|These glasses are beautiful.
+T|that / those|lontano|Those bottles are green.
 Q|I have two ___.|brothers;brother;brotheres;brother's|Plurale regolare: + s.|جمع باقاعده: ‎+ s.
 Q|I have three ___.|boxes;boxs;box;boxies|Box finisce in -x: boxes.|box به x ختم می‌شود: boxes.
 Q|How many ___ do you have?|children;childs;childrens;child|Plurale irregolare: child → children.|جمع بی‌قاعده: child → children.
-Q|___ shoes here are mine.|These;This;That;Them|Plurale e vicino: these.|جمع و نزدیک: these.
-Q|Look at ___ house over there!|that;these;those;this|Singolare e lontano: that.|مفرد و دور: that.
-Q|I brush my ___ every morning.|=teeth|Tooth → teeth (irregolare).|tooth → teeth (بی‌قاعده).
+Q|___ pens are green.|These;This;That;Them|Plurale e vicino: these.|جمع و نزدیک: these.
+Q|What colour is ___ bag?|that;these;those;they|Singolare e lontano: that.|مفرد و دور: that.
+Q|I work with two ___. (woman)|=women|Woman → women (irregolare).|woman → women (بی‌قاعده).
 #qw|0|❓|Fare domande: what, where, who, how|سؤال کردن: what، where، who، how
 X|Le parole delle domande vanno all'inizio: what (cosa), where (dove), who (chi), when (quando), why (perché), how (come), how old (quanti anni), how much / how many (quanto / quanti). Con to be il verbo va prima del soggetto (Where is…?); con gli altri verbi si usa do/does (Where do you live?).|کلمه‌های پرسشی اول جمله می‌آیند: what (چه)، where (کجا)، who (چه کسی)، when (کی)، why (چرا)، how (چطور)، how old (چند سال)، how much / how many (چقدر / چند تا). با to be فعل قبل از فاعل می‌آید (Where is…?)؛ با فعل‌های دیگر از do/does استفاده می‌شود (Where do you live?).
-T|con to be|parola domanda + is/are + soggetto|Where is the station?
+T|con to be|parola domanda + is/are + soggetto|Where is your teacher?
 T|con altri verbi|parola domanda + do/does + soggetto + verbo|What do you do?
-T|how|how old · how much · how many|How old is your son?
-Q|___ is your name?|What;Who;Where;How|Il nome: What is your name?|اسم: What is your name?
+T|how|how old · how much · how many|How many hours do you work?
+Q|___ do you want? — I want a pen.|What;Who;Where;How|La risposta è una cosa: What.|جواب یک چیز است: What.
 Q|___ do you live? — In Rome.|Where;When;Who;What|La risposta è un luogo: Where.|جواب یک مکان است: Where.
-Q|___ is that man? — He's my uncle.|Who;What;Where;How|La risposta è una persona: Who.|جواب یک آدم است: Who.
-Q|How ___ are you? — I'm 25.|old;many;much;years|L'età: How old.|سن: How old.
+Q|___ do you love? — I love Anna.|Who;Where;When;Why|La risposta è una persona: Who.|جواب یک آدم است: Who.
+Q|___ do you get up? — At seven.|When;Where;Who;What|La risposta è un'ora: When.|جواب یک ساعت است: When.
 Q|Where ___ she work?|does;do;is;are|Con she e un verbo normale: does.|با she و فعل معمولی: does.
-Q|___ are you sad? — Because I'm tired.|=Why|La risposta inizia con because: Why.|جواب با because شروع می‌شود: Why.
+Q|How many hours ___ they sleep?|=do|Con they e un verbo normale: do.|با they و فعل معمولی: do.
 #prep|0|📦|Dove si trova: in, on, under, next to|کجاست: in، on، under، next to
 X|Le preposizioni di luogo dicono dove si trova qualcosa: in (dentro), on (sopra, appoggiato), under (sotto), next to (accanto a), behind (dietro), in front of (davanti a), between (tra). Con città e paesi si usa in (in Rome); per un punto preciso at (at the station, at home).|حرف‌های اضافه مکان می‌گویند چیزی کجاست: in (داخل)، on (روی)، under (زیر)، next to (کنار)، behind (پشت)، in front of (جلوی)، between (بین). با شهر و کشور in (in Rome)؛ برای یک نقطه مشخص at (at the station، at home).
 T|in · on · under|dentro · sopra · sotto|The keys are on the table.
-T|next to · behind · in front of|accanto · dietro · davanti|The bank is next to the pharmacy.
+T|next to · behind · in front of|accanto · dietro · davanti|The chair is next to the desk.
 T|between · at|tra · in un punto|I'm at home now.
-Q|The cat is ___ the bed. (sotto)|under;on;in;at|Sotto: under.|زیر: under.
+Q|The ball is ___ the bed. (sotto)|under;on;in;at|Sotto: under.|زیر: under.
 Q|My phone is ___ my bag.|in;on;at;between|Dentro la borsa: in.|داخل کیف: in.
-Q|The book is ___ the table.|on;in;under;at|Appoggiato sopra: on.|روی میز: on.
-Q|The bank is ___ the school and the park.|between;next;behind;under|Tra due cose: between.|بین دو چیز: between.
+Q|The letter is ___ the table.|on;in;under;at|Appoggiato sopra: on.|روی میز: on.
+Q|The lamp is ___ the bed and the window.|between;next;behind;under|Tra due cose: between.|بین دو چیز: between.
 Q|She lives ___ Milan.|in;at;on;to|Con le città: in.|با شهرها: in.
-Q|I'm ___ home tonight.|=at|At home = a casa.|at home = در خانه.
+Q|I'm ___ home now.|=at|At home = a casa.|at home = در خانه.
 #imper|0|👉|Imperativo e let's|امری و let's
 X|Per dare istruzioni si usa il verbo base senza soggetto: Open the window. Sit down. Per il negativo si mette don't davanti: Don't run! Per proporre di fare qualcosa insieme si usa let's + verbo: Let's go! Per essere gentili si aggiunge please.|برای دستور یا راهنمایی از فعل ساده بدون فاعل استفاده می‌شود: Open the window. Sit down. برای منفی don't جلویش می‌آید: Don't run! برای پیشنهاد کاری با هم let's + فعل: Let's go! برای مؤدب بودن please اضافه می‌شود.
-T|+|verbo base|Turn left at the bank.
-T|-|don't + verbo|Don't touch the cake!
-T|let's|let's + verbo|Let's eat out tonight.
-Q|___ the door, please. It's cold.|Close;Closes;Closing;To close|Imperativo: verbo base.|امری: فعل ساده.
-Q|___ late! The film starts at eight.|Don't be;Not be;Don't;No be|Negativo: don't + verbo.|منفی: don't + فعل.
-Q|Let's ___ a pizza tonight!|have;having;to have;has|Dopo let's il verbo è base.|بعد از let's فعل ساده می‌آید.
-Q|___ go to the beach! — Great idea!|Let's;Let;Lets;We|Proposta insieme: Let's.|پیشنهاد با هم: Let's.
-Q|Please ___ down here.|sit;sits;sitting;to sit|Imperativo gentile: please + verbo base.|امری مؤدبانه: please + فعل ساده.
-Q|___ touch it! It's hot!|=Don't|Divieto: Don't.|منع کردن: Don't.
+T|+|verbo base|Come home at six.
+T|-|don't + verbo|Don't go to bed!
+T|let's|let's + verbo|Let's go out!
+Q|___ your homework, please.|Do;Does;Doing;To do|Imperativo: verbo base.|امری: فعل ساده.
+Q|___ sad! I love you.|Don't be;Not be;Don't;No be|Negativo: don't + verbo.|منفی: don't + فعل.
+Q|Let's ___ breakfast!|have;having;to have;has|Dopo let's il verbo è base.|بعد از let's فعل ساده می‌آید.
+Q|___ go shopping! — Great!|Let's;Let;Lets;We|Proposta insieme: Let's.|پیشنهاد با هم: Let's.
+Q|Please ___ back at nine o'clock.|come;comes;coming;to come|Imperativo gentile: please + verbo base.|امری مؤدبانه: please + فعل ساده.
+Q|___ go out! It's cold.|=Don't|Divieto: Don't.|منع کردن: Don't.
 #freq|1|🔄|Quanto spesso: always, usually, never|چند وقت یک بار: always، usually، never
 X|Gli avverbi di frequenza dicono quanto spesso fai qualcosa: always (sempre), usually (di solito), often (spesso), sometimes (a volte), rarely (raramente), never (mai). Vanno prima del verbo (I often cook) ma dopo to be (She is always late). Per chiedere: How often…?|قیدهای تکرار می‌گویند چند وقت یک بار کاری را انجام می‌دهی: always (همیشه)، usually (معمولاً)، often (اغلب)، sometimes (گاهی)، rarely (به‌ندرت)، never (هرگز). قبل از فعل می‌آیند (I often cook) ولی بعد از to be (She is always late). برای پرسیدن: How often…?
 K|always, usually, often, sometimes, rarely, never, How often
@@ -532,20 +529,20 @@ T|?|How often + do/does…?|How often do you go swimming?
 Q|I ___ coffee in the morning. (sempre)|always drink;drink always;am always drink;always drinks|L'avverbio va prima del verbo.|قید قبل از فعل می‌آید.
 Q|She ___ late for work.|is never;never is;never;don't never|Con to be l'avverbio va dopo: is never.|با to be قید بعد از آن می‌آید: is never.
 Q|___ do you see your parents? — Every Sunday.|How often;How much;When often;How many|Per la frequenza: How often.|برای تکرار: How often.
-Q|We ___ go to the cinema. Maybe once a year.|rarely;always;usually;often|Una volta all'anno = raramente.|سالی یک بار = به‌ندرت.
-Q|I ___ eat meat. I'm vegetarian.|never;don't never;always;sometimes|Mai: never, che è già negativo.|هرگز: never که خودش منفی است.
+Q|We ___ go to the cinema. We go once a year.|rarely;always;usually;often|Una volta all'anno = raramente.|سالی یک بار = به‌ندرت.
+Q|I ___ eat meat. I don't like it.|never;don't never;always;sometimes|Mai: never, che è già negativo.|هرگز: never که خودش منفی است.
 Q|My brother is ___ hungry. He eats all the time!|=always|Sempre: always, dopo to be.|همیشه: always، بعد از to be.
 #time|1|🗓️|In, on, at con il tempo|in، on، at برای زمان
 X|Con il tempo: at per le ore e i momenti precisi (at 8 o'clock, at night, at the weekend), on per i giorni e le date (on Monday, on 5 May, on my birthday), in per mesi, stagioni, anni e parti della giornata (in July, in summer, in 2020, in the morning).|برای زمان: at با ساعت و لحظه‌های مشخص (at 8 o'clock، at night، at the weekend)، on با روزها و تاریخ‌ها (on Monday، on 5 May، on my birthday)، in با ماه، فصل، سال و بخش‌های روز (in July، in summer، in 2020، in the morning).
-T|at|ore e momenti|The film starts at nine.
-T|on|giorni e date|I play football on Sundays.
-T|in|mesi, stagioni, anni|We go to the sea in August.
-Q|The meeting is ___ 10 o'clock.|at;in;on;to|Con le ore: at.|با ساعت: at.
+T|at|ore e momenti|I get up at nine.
+T|on|giorni e date|I work on Mondays.
+T|in|mesi, stagioni, anni|My birthday is in August.
+Q|I have breakfast ___ eight o'clock.|at;in;on;to|Con le ore: at.|با ساعت: at.
 Q|My birthday is ___ March.|in;on;at;to|Con i mesi: in.|با ماه: in.
 Q|I don't work ___ Saturday.|on;in;at;to|Con i giorni: on.|با روزها: on.
-Q|I usually read ___ the evening.|in;on;at;to|In the morning / afternoon / evening.|in the morning / afternoon / evening.
-Q|She was born ___ 1995.|in;on;at;to|Con gli anni: in.|با سال: in.
-Q|I can't sleep ___ night.|=at|At night: da ricordare.|at night: باید یادت بماند.
+Q|I study ___ the evening.|in;on;at;to|In the morning / afternoon / evening.|in the morning / afternoon / evening.
+Q|It's cold ___ January.|in;on;at;to|Con i mesi: in.|با ماه: in.
+Q|They sleep in the day and work ___ night.|=at|At night: da ricordare.|at night: باید یادت بماند.
 #comp|1|📏|Comparativi e superlativi|صفت تفضیلی و عالی
 X|Per confrontare due cose: aggettivo corto + -er + than (taller than); aggettivo lungo con more + than (more expensive than). Per dire «il più»: the + aggettivo + -est (the tallest) oppure the most + aggettivo lungo (the most beautiful). Irregolari: good → better → the best, bad → worse → the worst.|برای مقایسه دو چیز: صفت کوتاه + ‎-er + than (taller than)؛ صفت بلند با more + than (more expensive than). برای «ترین»: the + صفت + ‎-est (the tallest) یا the most + صفت بلند (the most beautiful). بی‌قاعده: good → better → the best، bad → worse → the worst.
 T|corti|-er than · the -est|My brother is older than me.
@@ -561,13 +558,13 @@ Q|My sister is ___ (young) than me.|=younger|Young → younger.|young → younge
 X|Dopo un verbo o una preposizione il pronome cambia: I → me, he → him, she → her, we → us, they → them; you e it restano uguali. Call me! I love her. Come with us.|بعد از فعل یا حرف اضافه، ضمیر عوض می‌شود: I → me، he → him، she → her، we → us، they → them؛ you و it همان می‌مانند. Call me! I love her. Come with us.
 T|soggetto|I · he · she · we · they|She loves him.
 T|complemento|me · him · her · us · them|He loves me.
-T|dopo una preposizione|with me · for them · to us|This gift is for you.
-Q|Please call ___ tomorrow.|me;I;my;mine|Dopo il verbo: me.|بعد از فعل: me.
+T|dopo una preposizione|with me · for them · to us|My sister lives with us.
+Q|My parents love ___.|me;I;my;mine|Dopo il verbo: me.|بعد از فعل: me.
 Q|I like Sara. I work with ___.|her;she;hers;him|Sara = lei → her.|سارا = او (زن) → her.
-Q|I like these shoes. I want ___!|them;they;it;their|Le scarpe (plurale) → them.|کفش‌ها (جمع) → them.
-Q|My parents live near here. I see ___ every Sunday.|them;they;their;us|Loro come complemento: them.|آن‌ها در نقش مفعول: them.
-Q|We go to the park on Sunday. Come with ___!|us;we;our;ours|Noi dopo with: us.|ما بعد از with: us.
-Q|Marco is nice. I really like ___.|=him|Marco = lui → him.|مارکو = او (مرد) → him.
+Q|I like these glasses. I want ___!|them;they;it;their|Gli occhiali (plurale) → them.|عینک (در انگلیسی جمع) → them.
+Q|My grandparents are great. I love ___.|them;they;their;us|Loro come complemento: them.|آن‌ها در نقش مفعول: them.
+Q|We go out at eight. Come with ___!|us;we;our;ours|Noi dopo with: us.|ما بعد از with: us.
+Q|Marco is nice. I like ___.|=him|Marco = lui → him.|مارکو = او (مرد) → him.
 #too|2|🎚️|Too e enough|Too و enough
 X|Too + aggettivo significa «troppo» e indica un problema: It's too expensive (non posso comprarlo). Enough significa «abbastanza»: va dopo l'aggettivo (old enough) ma prima del nome (enough money). Con i nomi: too much (non numerabili) e too many (numerabili): too much sugar, too many people.|too + صفت یعنی «بیش از حد» و یک مشکل را نشان می‌دهد: It's too expensive (نمی‌توانم بخرمش). enough یعنی «کافی»: بعد از صفت می‌آید (old enough) ولی قبل از اسم (enough money). با اسم‌ها: too much (غیرقابل شمارش) و too many (قابل شمارش): too much sugar، too many people.
 T|too|too + aggettivo|This coffee is too hot.
@@ -575,8 +572,8 @@ T|enough + aggettivo|aggettivo + enough|He isn't tall enough.
 T|enough + nome|enough + nome|We don't have enough chairs.
 Q|I can't drink this tea. It's ___ hot.|too;enough;very much;so much|Un problema: too + aggettivo.|یک مشکل: too + صفت.
 Q|She isn't old ___ to drive.|enough;too;very;so|Dopo l'aggettivo: old enough.|بعد از صفت: old enough.
-Q|We haven't got ___ time.|enough;too;too much;very|Prima del nome: enough time.|قبل از اسم: enough time.
-Q|There were ___ people at the party. We couldn't move!|too many;too much;enough;too|Le persone si contano: too many.|آدم‌ها شمردنی‌اند: too many.
+Q|We don't have ___ time.|enough;too;too much;very|Prima del nome: enough time.|قبل از اسم: enough time.
+Q|There are ___ people on this bus. I can't sit down!|too many;too much;enough;too|Le persone si contano: too many.|آدم‌ها شمردنی‌اند: too many.
 Q|Don't put ___ sugar in my coffee.|too much;too many;enough of;too|Lo zucchero non si conta: too much.|شکر شمردنی نیست: too much.
 Q|Is the room big ___ for four people?|=enough|Dopo l'aggettivo: big enough.|بعد از صفت: big enough.
 #rel|2|🔗|Relative: who, which, that, where|جمله‌های موصولی: who، which، that، where
@@ -626,16 +623,129 @@ Q|I need to get my watch ___ (repair).|=repaired|Participio passato: repaired.|�
 #would|9|🙏|Chiedere con gentilezza: would like e could|درخواست مؤدبانه: would like و could
 X|Per chiedere qualcosa con gentilezza si dice I would like (vorrei), non «I want». Nel parlato si contrae: I'd like. Dopo può esserci una cosa (I'd like a coffee) oppure to + verbo (I'd like to pay). Per offrire si dice Would you like…? Per chiedere un favore o un permesso si usa Can…? oppure Could…?, che è più gentile.|برای درخواست مؤدبانه می‌گوییم I would like (می‌خواستم)، نه «I want». در گفتار کوتاه می‌شود: I'd like. بعدش یک چیز می‌آید (I'd like a coffee) یا to + فعل (I'd like to pay). برای تعارف کردن می‌گوییم Would you like…? برای خواهش یا اجازه Can…? یا Could…? به کار می‌رود که مؤدبانه‌تر است.
 T|+|I would like = I'd like + cosa|I'd like a coffee, please.
-T|to|I'd like to + verbo|I'd like to pay, please.
-T|?|Would you like…?|Would you like a cup of tea?
-T|could|Could I…? · Could you + verbo…?|Could I have a glass of water?
+T|to|I'd like to + verbo|I'd like to eat, please.
+T|?|Would you like…?|Would you like a tea?
+T|could|Could I…? · Could you + verbo…?|Could I have the bread, please?
 !|Would e could sono uguali per tutte le persone: she would like, he could (mai la -s).|would و could برای همه فاعل‌ها یکسان‌اند: she would like، he could (هیچ وقت ‎-s نمی‌گیرند).
 Q|I ___ a coffee, please.|would like;would likes;am like;liking|Richiesta gentile: I would like (vorrei).|درخواست مؤدبانه: I would like.
-Q|___ you like a cup of tea?|Would;Are;Can;Have|Per offrire qualcosa: Would you like…?|برای تعارف کردن: Would you like…?
-Q|I'd like ___ a table for two.|to book;book;booking;books|Dopo I'd like il verbo vuole to: I'd like to book.|بعد از I'd like فعل با to می‌آید: to book.
-Q|She ___ a glass of water.|would like;would likes;woulds like;is like|Would like non cambia con she.|would like با she تغییر نمی‌کند.
-Q|___ you open the window, please?|Could;Would like;Are;Have|Per chiedere un favore con gentilezza: Could you…?|برای خواهش مؤدبانه: Could you…?
+Q|___ you like a tea?|Would;Are;Can;Have|Per offrire qualcosa: Would you like…?|برای تعارف کردن: Would you like…?
+Q|I'd like ___ breakfast now.|to have;have;having;has|Dopo I'd like il verbo vuole to: I'd like to have.|بعد از I'd like فعل با to می‌آید: to have.
+Q|She ___ a sandwich.|would like;would likes;woulds like;is like|Would like non cambia con she.|would like با she تغییر نمی‌کند.
+Q|___ you cook the fish, please?|Could;Would like;Are;Have|Per chiedere un favore con gentilezza: Could you…?|برای خواهش مؤدبانه: Could you…?
 Q|I'd ___ the soup, please.|=like|I'd like = I would like.|I'd like همان I would like است.
+#qbe|9|❓|Domande con to be: what, who, where, how|سؤال با to be: what، who، where، how
+X|La parola della domanda va all'inizio, poi is/are, poi il soggetto: What is this? What chiede una cosa (cosa?), who una persona (chi?), where un luogo (dove?), when un momento (quando?), why il motivo (perché?), how il modo (come?).|کلمه پرسشی اول می‌آید، بعد is/are و بعد فاعل: What is this? با what درباره چیز (چه؟)، با who درباره آدم (چه کسی؟)، با where درباره مکان (کجا؟)، با when درباره زمان (کی؟)، با why درباره دلیل (چرا؟) و با how درباره چگونگی (چطور؟) می‌پرسیم.
+T|what|cosa? · quale?|What is your name?
+T|who|chi?|Who is that girl?
+T|where|dove?|Where are my keys?
+T|when · why|quando? · perché?|Why are they happy?
+T|how|come? · how old = quanti anni?|How is your friend?
+!|Nel parlato si contrae: What's, Who's, Where's, How's.|در گفتار کوتاه می‌شود: What's، Who's، Where's، How's.
+Q|___ is this? — It's my phone.|What;Who;Where;When|La risposta è una cosa: What.|جواب یک چیز است: What.
+Q|___ is that man? — He's my teacher.|Who;What;Where;How|La risposta è una persona: Who.|جواب یک آدم است: Who.
+Q|___ are my glasses? — In your bag.|Where;When;Who;What|La risposta è un luogo: Where.|جواب یک مکان است: Where.
+Q|___ are you? — I'm fine, thanks.|How;What;Where;When|Come stai?: How are you?|حالت چطور است؟ How are you?
+Q|What ___ your name?|is;are;am;do|Name è singolare: is.|name مفرد است: is.
+Q|Where ___ your friends?|=are|Friends è plurale: are.|friends جمع است: are.
+#be_neg|9|🚫|To be: la frase negativa|فعل to be: جمله منفی
+X|Per dire di no si mette not dopo am, is, are. Quando si parla si accorcia: I'm not, you aren't, he isn't.|برای منفی کردن، not بعد از am، is، are می‌آید. در گفتار کوتاه می‌شود: I'm not، you aren't، he isn't.
+T|I|am not = 'm not|I'm not sad.
+T|you / we / they|are not = aren't|They aren't happy.
+T|he / she / it|is not = isn't|The baby isn't cold.
+!|Con I c'è una sola forma corta: I'm not («I amn't» non esiste).|با I فقط یک شکل کوتاه هست: I'm not.
+Q|He ___ sad. He's happy.|isn't;aren't;not;am not|Con he: is not = isn't.|با he: is not = isn't.
+Q|I ___ cold. I'm hot.|'m not;isn't;aren't;not|Con I: I am not = I'm not.|با I: I am not = I'm not.
+Q|They ___ bad people.|aren't;isn't;am not;not|Con they: are not = aren't.|با they: are not = aren't.
+Q|The girl ___ happy.|isn't;aren't;am not;not|The girl = she, quindi isn't.|The girl یعنی she، پس isn't.
+Q|We are ___ sad.|not;no;isn't;don't|Dopo are si mette not.|بعد از are کلمه not می‌آید.
+Q|You ___ a bad person. You're great!|=aren't/are not/'re not|Con you: are not = aren't.|با you: are not = aren't.
+#be_q|9|🙋|To be: la domanda|فعل to be: سؤال
+X|Per fare una domanda si scambiano di posto la persona e il verbo: You are happy → Are you happy? Si può rispondere in breve: Yes, I am. / No, I'm not.|برای سؤال، جای فاعل و فعل عوض می‌شود: You are happy ← Are you happy? می‌توان کوتاه جواب داد: Yes, I am. / No, I'm not.
+T|?|am / is / are + persona|Are you happy?
+T|Risposta: sì|Yes, + persona + am / is / are|Yes, she is.
+T|Risposta: no|No, + persona + 'm not / isn't / aren't|No, they aren't.
+!|Nella risposta breve con yes il verbo non si accorcia: Yes, I am (non «Yes, I'm»).|در پاسخ کوتاه با yes فعل کوتاه نمی‌شود: Yes, I am.
+Q|___ you cold?|Are;Is;Am;Be|Con you: Are you…?|با you: Are you…?
+Q|___ she a nice person?|Is;Are;Am;Be|Con she: Is she…?|با she: Is she…?
+Q|___ happy?|Are they;They are;They;Is they|Nella domanda il verbo va per primo: Are they…?|در سؤال فعل اول می‌آید: Are they…?
+Q|Are you sad? — No, ___.|I'm not;I not;I isn't;not I|Risposta breve: No, I'm not.|پاسخ کوتاه: No, I'm not.
+Q|Is he a good boy? — Yes, he ___.|is;are;'s;am|Risposta breve: Yes, he is.|پاسخ کوتاه: Yes, he is.
+Q|___ the baby happy?|=Is|The baby = he/she: Is the baby…?|The baby یعنی he/she: Is the baby…?
+#ps_neg|9|🙅|Present simple: la frase negativa|حال ساده: جمله منفی
+X|Per dire di no si mette don't prima del verbo. Con he, she, it si usa doesn't, e il verbo perde la -s: she works → she doesn't work.|برای منفی کردن، don't قبل از فعل می‌آید. با he، she، it از doesn't استفاده می‌شود و فعل ‎-s را از دست می‌دهد: she works ← she doesn't work.
+T|I / you / we / they|don't + verbo|I don't want this.
+T|he / she / it|doesn't + verbo|He doesn't need it.
+!|La -s si mette una volta sola: è già in doesn't. She doesn't like (non «doesn't likes»).|حرف ‎-s فقط یک بار می‌آید و در doesn't هست: She doesn't like.
+Q|I ___ this box.|don't want;doesn't want;not want;am not want|Con I: don't + verbo.|با I: don't + فعل.
+Q|She ___ a pen.|doesn't need;don't need;not needs;isn't need|Con she: doesn't + verbo.|با she: doesn't + فعل.
+Q|He doesn't ___ in Rome.|live;lives;living;to live|Dopo doesn't il verbo è senza -s: live.|بعد از doesn't فعل بدون ‎-s است: live.
+Q|They ___ at seven.|don't get up;doesn't get up;aren't get up;not get up|Con they: don't + verbo.|با they: don't + فعل.
+Q|My friend ___ like his phone.|doesn't;don't;isn't;not|My friend = he/she: doesn't.|My friend یعنی he/she: doesn't.
+Q|We ___ go out.|=don't/do not|Con we: don't.|با we: don't.
+#ps_q|9|❔|Present simple: la domanda|حال ساده: سؤال
+X|Per fare una domanda si mette Do all'inizio: Do you work? Con he, she, it si usa Does, e il verbo perde la -s: Does she work? Si risponde in breve: Yes, I do. / No, she doesn't.|برای سؤال، Do اول جمله می‌آید: Do you work? با he، she، it از Does استفاده می‌شود و فعل ‎-s ندارد: Does she work? پاسخ کوتاه: Yes, I do. / No, she doesn't.
+T|I / you / we / they|Do + persona + verbo|Do you study English?
+T|he / she / it|Does + persona + verbo|Does she live in Rome?
+T|Risposta: sì|Yes, + persona + do / does|Yes, I do.
+T|Risposta: no|No, + persona + don't / doesn't|No, he doesn't.
+!|Dopo does il verbo è senza -s: Does he work? (non «Does he works?»).|بعد از does فعل بدون ‎-s است: Does he work?
+Q|___ you live in Italy?|Do;Does;Are;Is|Con you: Do you…?|با you: Do you…?
+Q|___ she study English?|Does;Do;Is;Are|Con she: Does she…?|با she: Does she…?
+Q|Does he ___ in Rome?|work;works;working;to work|Dopo does il verbo è senza -s: work.|بعد از does فعل بدون ‎-s است: work.
+Q|Do you like Spain? — Yes, I ___.|do;am;like;does|Risposta breve: Yes, I do.|پاسخ کوتاه: Yes, I do.
+Q|Does she need a key? — No, she ___.|doesn't;isn't;don't;not|Risposta breve: No, she doesn't.|پاسخ کوتاه: No, she doesn't.
+Q|___ your friends wake up at six?|=Do|Your friends = they: Do.|Your friends یعنی they: Do.
+#cf_be|9|⚖️|A confronto: to be o un altro verbo?|مقایسه: to be یا یک فعل دیگر؟
+X|In inglese ci sono due famiglie di verbi. Con to be (essere) non si usa mai do: Are you happy? I'm not happy. Con tutti gli altri si usa do/does: Do you work? I don't work. Chiediti: dico com'è o chi è qualcuno? Allora am/is/are. Uso un altro verbo (work, live, like)? Allora do/does.|در انگلیسی دو خانواده فعل داریم. با to be (بودن) هیچ‌وقت do نمی‌آید: Are you happy? I'm not happy. با همه فعل‌های دیگر do/does می‌آید: Do you work? I don't work. از خودت بپرس: می‌گویم کسی چطور است یا کیست؟ پس am/is/are. فعل دیگری هست (work، live، like)؟ پس do/does.
+T|to be|am / is / are|Are you a student?
+T|altri verbi|do / does + verbo|Do you study English?
+T|to be|'m not / isn't / aren't|She isn't my teacher.
+T|altri verbi|don't / doesn't + verbo|She doesn't work in Rome.
+!|Mai tutti e due insieme: non «Are you work?», non «Do you are?».|هرگز هر دو با هم نمی‌آیند: نه «Are you work?» و نه «Do you are?».
+Q|___ you happy?|Are;Do;Does;Is|Happy dice come sei: to be.|happy می‌گوید چطور هستی: to be.
+Q|___ you live in Rome?|Do;Are;Does;Is|Live è un altro verbo: do.|live فعل دیگری است: do.
+Q|She ___ my teacher.|isn't;doesn't;don't;not|Dico chi è: to be.|می‌گویم او کیست: to be.
+Q|He ___ like his desk.|doesn't;isn't;aren't;don't|Like è un altro verbo: doesn't.|like فعل دیگری است: doesn't.
+Q|Where ___ she work?|does;is;do;are|Work è un altro verbo: does.|work فعل دیگری است: does.
+Q|Where ___ your teacher from?|=is|Essere di un posto: to be.|اهل جایی بودن: to be.
+#have_q|9|🤲|Have: negativa e domanda|Have: منفی و سؤال
+X|Have funziona come gli altri verbi: I don't have, she doesn't have, Do you have…? Dopo does e doesn't si torna a have.|have مثل فعل‌های دیگر است: I don't have، she doesn't have، Do you have…? بعد از does و doesn't دوباره have می‌آید.
+T|-|don't have / doesn't have|We don't have time.
+T|?|Do you have…? / Does she have…?|Do you have a pen?
+T|quanti?|How many + nome + do you have?|How many children do you have?
+!|Does he have a key? (non «Does he has»).|Does he have a key? (نه «Does he has»).
+Q|___ you have a pen?|Do;Does;Are;Have|Con you: Do you have…?|با you: Do you have…?
+Q|She doesn't ___ time.|have;has;having;to have|Dopo doesn't: have.|بعد از doesn't: have.
+Q|I ___ a cousin.|don't have;doesn't have;am not have;not have|Con I: don't have.|با I: don't have.
+Q|Does your uncle ___ children?|have;has;having;is|Dopo does: have.|بعد از does: have.
+Q|How many aunts ___ you have?|do;does;are;have|Con you: do.|با you: do.
+Q|___ your teacher have a phone?|=Does|Your teacher = he/she: Does.|Your teacher یعنی he/she: Does.
+#there_q|9|🔎|There is / there are: negativa e domanda|There is / there are: منفی و سؤال
+X|Per dire di no: there isn't (non c'è), there aren't (non ci sono). Per chiedere si scambiano le parole: Is there…? Are there…? Con più cose, nelle frasi negative e nelle domande, si usa any.|برای منفی: there isn't و there aren't. برای سؤال جای کلمه‌ها عوض می‌شود: Is there…? Are there…? با چند چیز، در جمله منفی و سؤال از any استفاده می‌شود.
+T|-|There isn't a… / There aren't any…|There aren't any chairs.
+T|?|Is there a…? / Are there any…?|Is there a shower?
+T|quanti?|How many + nome + are there?|How many beds are there?
+T|Risposta: sì|Yes, there is / there are|Yes, there is.
+!|Nella risposta breve si ripete there: Yes, there is (non «Yes, it is»).|در پاسخ کوتاه there تکرار می‌شود: Yes, there is.
+Q|___ there a sofa?|Is;Are;Has;Does|Una cosa sola: Is there…?|یک چیز: Is there…?
+Q|___ there any lamps?|Are;Is;Do;Have|Più cose: Are there…?|چند چیز: Are there…?
+Q|There ___ a garden.|isn't;aren't;doesn't;not|Una cosa sola: there isn't.|یک چیز: there isn't.
+Q|There aren't ___ chairs in the kitchen.|any;a;no;an|Con più cose, nella negativa: any.|با چند چیز در منفی: any.
+Q|How many rooms ___?|are there;there are;is there;there is|Nella domanda: are there?|در سؤال: are there?
+Q|Is there a shower? — No, there ___.|=isn't/is not|Risposta breve: No, there isn't.|پاسخ کوتاه: No, there isn't.
+#can_q|9|🤔|Can: negativa e domanda|Can: منفی و سؤال
+X|Per dire di no: can't (cannot). Per chiedere si mette can all'inizio: Can you swim? Non serve do. Can you…? si usa anche per chiedere un favore.|برای منفی: can't (cannot). برای سؤال can اول جمله می‌آید: Can you swim? نیازی به do نیست. Can you…? برای خواهش هم به کار می‌رود.
+T|-|can't + verbo|I can't ski today.
+T|?|Can + persona + verbo|Can you play football?
+T|Risposta: sì|Yes, + persona + can|Yes, I can.
+T|Risposta: no|No, + persona + can't|No, he can't.
+!|Con can non si usa do: Can you swim? (non «Do you can swim?»).|با can از do استفاده نمی‌شود: Can you swim?
+Q|___ you cook today, please?|Can;Do;Are;Does|Per chiedere un favore: Can you…?|برای خواهش: Can you…?
+Q|Sorry, I ___ come today.|can't;don't can;not can;am not can|Non posso: can't, senza do.|نمی‌توانم: can't، بدون do.
+Q|My grandmother can't ___.|swim;swims;to swim;swimming|Dopo can't il verbo è senza to e senza -s.|بعد از can't فعل بدون to و ‎-s می‌آید.
+Q|What ___ cook?|can you;you can;do you can;are you|Nella domanda: can + persona.|در سؤال: can + فاعل.
+Q|Can they ride? — No, they ___.|can't;don't;aren't;not|Risposta breve: No, they can't.|پاسخ کوتاه: No, they can't.
+Q|"Can he swim?" "Yes, he ___."|=can|Risposta breve: Yes, he can.|پاسخ کوتاه: Yes, he can.
 `;
 const GRAMMAR = [];
 GRAMMAR_SRC.trim().split('\n').forEach(line => {
