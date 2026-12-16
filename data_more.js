@@ -4,57 +4,57 @@ const MORE_CATS = [{ id: 'home', icon: '🏡', name: 'Casa e famiglia', lv: 0 },
 const MORE_WORDS = [
 `
 house|casa|خانه|They live in a big house.
-home|casa (la propria)|خانه، منزل|I'm going home now.
+home|casa (la propria)|خانه، منزل|I go home at six.
 room|stanza, camera|اتاق|My room is small but nice.
 kitchen|cucina|آشپزخانه|We eat in the kitchen.
 bedroom|camera da letto|اتاق خواب|The bedroom is upstairs.
 bathroom|bagno|حمام، دستشویی|Where is the bathroom?
 garden|giardino|باغچه، باغ|We have a small garden.
 door|porta|در|Please close the door.
-window|finestra|پنجره|Can you open the window?
+window|finestra|پنجره|Open the window, please.
 floor|pavimento / piano|کف / طبقه|The keys are on the floor.
 wall|muro, parete|دیوار|There is a clock on the wall.
 table|tavolo|میز|Dinner is on the table.
 chair|sedia|صندلی|Take a chair and sit down.
 bed|letto|تخت|I go to bed at eleven.
-key|chiave|کلید|I can't find my key.
+key|chiave|کلید|Where is my key?
 family|famiglia|خانواده|My family is very big.
 parents|genitori|والدین|My parents live in Rome.
 mother|madre|مادر|My mother is a teacher.
 father|padre|پدر|My father loves football.
-brother|fratello|برادر|My brother is older than me.
+brother|fratello|برادر|My brother is very tall.
 sister|sorella|خواهر|Her sister lives in London.
 husband|marito|شوهر|Her husband is very kind.
 wife|moglie|همسر (زن)|His wife works in a bank.
-child|bambino, figlio|بچه، کودک|The child is sleeping.
+child|bambino, figlio|بچه، کودک|The child is in the garden.
 children|bambini, figli|بچه‌ها|They have two children.
 son|figlio|پسر (فرزند)|Their son is five years old.
 daughter|figlia|دختر (فرزند)|My daughter likes painting.
 friend|amico|دوست|She is my best friend.
 boyfriend|fidanzato|دوست پسر|Her boyfriend is from Spain.
-girlfriend|fidanzata|دوست دختر|My girlfriend speaks three languages.
-people|persone|مردم، آدم‌ها|There are many people here.
-man|uomo|مرد|That man is my uncle.
+girlfriend|fidanzata|دوست دختر|My girlfriend is Spanish.
+people|persone|مردم، آدم‌ها|The people here are nice.
+man|uomo|مرد|The man is Italian.
 woman|donna|زن|The woman at the desk is very helpful.
-baby|neonato|نوزاد|The baby is crying.
+baby|neonato|نوزاد|The baby is hungry.
 name|nome|اسم، نام|What's your name?
 age|età|سن|What age is your sister?
 birthday|compleanno|تولد|Happy birthday!
 food|cibo|غذا|The food here is great.
-water|acqua|آب|Can I have some water, please?
+water|acqua|آب|Can I have a glass of water, please?
 bread|pane|نان|We need some bread.
 milk|latte|شیر|I drink milk every morning.
 coffee|caffè|قهوه|Do you want a coffee?
 tea|tè|چای|I prefer tea with lemon.
 meat|carne|گوشت|I don't eat meat.
-fish|pesce|ماهی|We had fish for dinner.
+fish|pesce|ماهی|We eat fish on Fridays.
 chicken|pollo|مرغ|The chicken is delicious.
 rice|riso|برنج|Rice is very popular in Iran.
 egg|uovo|تخم‌مرغ|I'd like an egg for breakfast.
 fruit|frutta|میوه|Eat more fruit.
 apple|mela|سیب|An apple a day keeps the doctor away.
 vegetables|verdure|سبزیجات|Vegetables are good for you.
-cheese|formaggio|پنیر|Italian cheese is the best.
+cheese|formaggio|پنیر|Italian cheese is very good.
 sugar|zucchero|شکر|No sugar, thanks.
 salt|sale|نمک|Can you pass the salt?
 breakfast|colazione|صبحانه|What do you have for breakfast?
@@ -66,7 +66,7 @@ cup|tazza|فنجان|Would you like a cup of tea?
 plate|piatto|بشقاب|Put the plate on the table.
 cook|cucinare|آشپزی کردن|I love to cook for my friends.
 eat|mangiare|خوردن|Let's eat something.
-drink|bere|نوشیدن|You should drink more water.
+drink|bere|نوشیدن|I drink water every morning.
 buy|comprare|خریدن|I want to buy a new phone.
 sell|vendere|فروختن|They sell fresh bread.
 shop|negozio|مغازه|The shop closes at eight.
@@ -75,8 +75,8 @@ price|prezzo|قیمت|What's the price of this?
 cost|costare|قیمت داشتن|How much does it cost?
 clothes|vestiti|لباس‌ها|I need new clothes.
 shirt|camicia|پیراهن|That's a nice shirt.
-shoes|scarpe|کفش|These shoes are too small.
-dress|vestito (da donna)|پیراهن زنانه|She wore a red dress.
+shoes|scarpe|کفش|These shoes are very small.
+dress|vestito (da donna)|پیراهن زنانه|This dress is beautiful.
 coat|cappotto|کت، پالتو|Take your coat, it's cold.
 bag|borsa|کیف|My bag is very heavy.
 size|taglia, misura|سایز، اندازه|What size are you?
@@ -117,17 +117,17 @@ inside|dentro|داخل|Let's go inside.
 outside|fuori|بیرون|The children are playing outside.
 upstairs|al piano di sopra|طبقه بالا|My office is upstairs.
 day|giorno|روز|Have a nice day!
-week|settimana|هفته|I'll see you next week.
-month|mese|ماه|We're moving next month.
+week|settimana|هفته|I work five days a week.
+month|mese|ماه|January is a cold month.
 year|anno|سال|Happy new year!
-today|oggi|امروز|What are you doing today?
+today|oggi|امروز|Today is my birthday.
 tomorrow|domani|فردا|See you tomorrow.
 yesterday|ieri|دیروز|I saw her yesterday.
 morning|mattina|صبح|Good morning!
 afternoon|pomeriggio|بعد از ظهر|I'm free this afternoon.
-evening|sera|عصر، شب|We met in the evening.
+evening|sera|عصر، شب|I watch TV in the evening.
 night|notte|شب|Good night!
-weekend|fine settimana|آخر هفته|What did you do at the weekend?
+weekend|fine settimana|آخر هفته|We go to the park at the weekend.
 hour|ora|ساعت (مدت)|The film is two hours long.
 minute|minuto|دقیقه|Wait a minute!
 time|tempo / ora / volta|زمان / بار|What time is it?
@@ -141,14 +141,14 @@ too|anche / troppo|هم / خیلی زیاد|It's too hot today.
 very|molto|خیلی|Thank you very much.
 really|davvero|واقعاً|I really like it.
 only|solo|فقط|I only have five euros.
-just|appena / solo|تازه / فقط|I've just arrived.
+just|appena / solo|تازه / فقط|It's just a game.
 big|grande|بزرگ|That's a big dog.
 small|piccolo|کوچک|The room is very small.
 long|lungo|بلند، طولانی|It's a long story.
 short|corto, basso|کوتاه|My hair is short.
 tall|alto|قدبلند|He's very tall.
 old|vecchio|پیر، قدیمی|This is an old building.
-young|giovane|جوان|She's too young to drive.
+young|giovane|جوان|My teacher is very young.
 new|nuovo|نو، جدید|I like your new car.
 good|buono, bravo|خوب|That's a good idea.
 bad|cattivo, brutto|بد|The weather is bad today.
@@ -161,7 +161,7 @@ sad|triste|غمگین|Why are you sad?
 hot|caldo|داغ، گرم|It's very hot today.
 cold|freddo|سرد|The water is cold.
 warm|caldo, tiepido|گرم|Wear something warm.
-fast|veloce|سریع|He drives too fast.
+fast|veloce|سریع|He drives very fast.
 slow|lento|کند، آهسته|The internet is slow today.
 rich|ricco|ثروتمند|He's rich but not happy.
 poor|povero|فقیر|Many people are poor.
@@ -183,12 +183,12 @@ sick|malato|بیمار|I feel sick.
 healthy|sano|سالم|She eats healthy food.
 head|testa|سر|I have a headache, my head hurts.
 hand|mano|دست|Give me your hand.
-eye|occhio|چشم|She has blue eyes, and her left eye is bigger.
+eye|occhio|چشم|My left eye hurts.
 hair|capelli|مو|She has long hair.
 back|schiena / indietro|کمر / عقب|My back hurts.
-doctor|medico|پزشک، دکتر|You should see a doctor.
+doctor|medico|پزشک، دکتر|The doctor is very kind.
 go|andare|رفتن|Let's go!
-come|venire|آمدن|Come with me.
+come|venire|آمدن|Come here, please.
 see|vedere|دیدن|I can't see anything.
 look|guardare|نگاه کردن|Look at this!
 watch|guardare (tv, film)|تماشا کردن|We watch a film every Friday.
@@ -215,9 +215,9 @@ do|fare|انجام دادن|What do you do?
 work|lavorare|کار کردن|I work from home.
 study|studiare|درس خواندن|I study English every day.
 play|giocare / suonare|بازی کردن / نواختن|Do you play the guitar?
-sleep|dormire|خوابیدن|I didn't sleep well.
+sleep|dormire|خوابیدن|I sleep eight hours.
 live|vivere, abitare|زندگی کردن|Where do you live?
-stay|restare|ماندن|Stay here, I'll be back.
+stay|restare|ماندن|Stay here, please.
 walk|camminare|راه رفتن|I walk to work.
 run|correre|دویدن|I run every morning.
 drive|guidare|رانندگی کردن|Can you drive?
@@ -232,7 +232,7 @@ start|iniziare|شروع کردن|The film starts at nine.
 finish|finire|تمام کردن|I need to finish this today.
 stop|fermare, smettere|متوقف کردن، دست کشیدن|Stop talking, please.
 help|aiutare|کمک کردن|Can you help me?
-call|chiamare|زنگ زدن، صدا زدن|I'll call you later.
+call|chiamare|زنگ زدن، صدا زدن|I call my mum every day.
 send|mandare|فرستادن|Send me a message.
 find|trovare|پیدا کردن|I can't find my phone.
 win|vincere|بردن|We won the match!
@@ -240,7 +240,7 @@ use|usare|استفاده کردن|Can I use your phone?
 put|mettere|گذاشتن|Put it on the table.
 sit|sedersi|نشستن|Please sit down.
 stand|stare in piedi|ایستادن|Stand up, please.
-wear|indossare|پوشیدن|What should I wear?
+wear|indossare|پوشیدن|What do you wear to work?
 wash|lavare|شستن|Wash your hands.
 clean the house|pulire la casa|خانه را تمیز کردن|I clean the house on Saturdays.
 smile|sorridere|لبخند زدن|You have a beautiful smile.
@@ -258,7 +258,7 @@ sun|sole|خورشید|The sun is shining.
 wind|vento|باد|The wind is very strong.
 sky|cielo|آسمان|The sky is blue.
 dog|cane|سگ|I have a dog.
-cat|gatto|گربه|The cat is sleeping.
+cat|gatto|گربه|The cat is on the sofa.
 animal|animale|حیوان|What's your favourite animal?
 phone|telefono|تلفن|My phone is dead.
 computer|computer|کامپیوتر|I work on the computer all day.
@@ -304,7 +304,7 @@ or|o|یا|Tea or coffee?
 if|se|اگر|Call me if you need help.
 when|quando|وقتی، کی|When is your birthday?
 where|dove|کجا|Where are you?
-why|perché (domanda)|چرا|Why are you laughing?
+why|perché (domanda)|چرا|Why are you here?
 how|come|چطور|How are you?
 which|quale|کدام|Which one do you want?
 `,
@@ -378,7 +378,7 @@ elderly|anziano|سالمند|We should help elderly people.
 emotion|emozione|احساس|She doesn't show her emotions.
 employee|dipendente|کارمند|The company has fifty employees.
 energy|energia|انرژی|I have no energy today.
-environment|ambiente|محیط زیست، محیط|We must protect the environment.
+environment|ambiente|محیط زیست، محیط|Trees are good for the environment.
 equipment|attrezzatura|تجهیزات|The gym has new equipment.
 especially|specialmente|مخصوصاً|I love fruit, especially apples.
 event|evento|رویداد|It was a great event.
@@ -476,7 +476,7 @@ protect|proteggere|محافظت کردن|Wear a hat to protect your face.
 public|pubblico|عمومی|Use public transport.
 quality|qualità|کیفیت|The quality is excellent.
 quite|piuttosto|نسبتاً|It's quite cold today.
-rather|piuttosto|ترجیحاً، نسبتاً|I'd rather stay home.
+rather|piuttosto|ترجیحاً، نسبتاً|It's rather cold today.
 reach|raggiungere|رسیدن به|We reached the top.
 reason|motivo|دلیل|What's the reason?
 receive|ricevere|دریافت کردن|Did you receive my email?
@@ -571,7 +571,7 @@ cause|causa, causare|علت، باعث شدن|What caused the problem?
 certain|certo|مطمئن، معین|Are you certain?
 character|carattere, personaggio|شخصیت|She has a strong character.
 charge|addebitare, carica|هزینه گرفتن، شارژ|They charge ten euros for delivery.
-cheat on|tradire|خیانت کردن|He would never cheat on her.
+cheat on|tradire|خیانت کردن|Don't cheat on me!
 claim back|farsi rimborsare|پس گرفتن|You can claim back the tax.
 community|comunità|جامعه، اجتماع|We have a strong community here.
 compromise|compromesso|سازش، مصالحه|Every relationship needs compromise.
@@ -1227,7 +1227,7 @@ const STORIES = [
   ] },
   { id: 'friends', icon: '🍕', title: 'Una cena tra amici', lv: 1, steps: [
     { npc: "Hey, come in! I'm so glad you could make it.", it: 'Ciao, entra! Sono così contento che tu sia riuscito a venire.', fa: 'سلام، بیا تو! خیلی خوشحالم که توانستی بیایی.', ok: 'Thanks for inviting me! I brought some dessert.', no: ['I made it with flour.', 'No, I can\'t come in.'] },
-    { npc: "Oh, you shouldn't have! Can I get you a drink?", it: 'Oh, non dovevi! Ti porto qualcosa da bere?', fa: 'وای، زحمت کشیدی! نوشیدنی میل داری؟', ok: "I'd love some juice, thanks.", no: ['I should have it.', "Yes, I'm a drink."] },
+    { npc: "Oh, you're so kind! Can I get you a drink?", it: 'Oh, che gentile! Ti porto qualcosa da bere?', fa: 'وای، زحمت کشیدی! نوشیدنی میل داری؟', ok: "I'd love some juice, thanks.", no: ['I should have it.', "Yes, I'm a drink."] },
     { npc: 'So, how did you two meet?', it: 'Allora, come vi siete conosciuti voi due?', fa: 'خب، شما دو نفر چطور با هم آشنا شدید؟', ok: 'We met at a language exchange.', no: ['We meet every day at six.', 'Two people, I think.'] },
     { npc: "That's so sweet! Do you speak English together?", it: 'Che carino! Parlate inglese tra di voi?', fa: 'چه قشنگ! با هم انگلیسی صحبت می‌کنید؟', ok: "Yes, it's the language we have in common.", no: ['Yes, it tastes sweet.', 'No, we speak together.'] },
     { npc: 'Dinner is ready. I hope you like spicy food!', it: 'La cena è pronta. Spero che ti piaccia il piccante!', fa: 'شام آماده است. امیدوارم غذای تند دوست داشته باشی!', ok: 'I love it! It smells amazing.', no: ["I'm ready, are you dinner?", 'I hope so too, I am spicy.'] },
@@ -1251,7 +1251,7 @@ const STORIES = [
     { npc: 'Why do you want to work for us?', it: 'Perché vuole lavorare per noi?', fa: 'چرا می‌خواهید برای ما کار کنید؟', ok: "I really admire your company's values.", no: ['Because I work for us.', "I don't want to, actually."] },
     { npc: "What's your biggest strength?", it: 'Qual è il suo punto di forza principale?', fa: 'بزرگ‌ترین نقطه قوت شما چیست؟', ok: "I'm good at solving problems under pressure.", no: ['I can lift 50 kilos.', 'My biggest strength is weak.'] },
     { npc: 'And a weakness?', it: 'E un punto debole?', fa: 'و یک نقطه ضعف؟', ok: "Sometimes I take on too much, but I'm learning to delegate.", no: ["I don't have any weekends.", 'Yes, a weakness.'] },
-    { npc: 'Do you have any questions for us?', it: 'Ha qualche domanda per noi?', fa: 'سؤالی از ما دارید؟', ok: 'Yes, what would a typical day look like?', no: ['No, I have answers.', 'What is your name, again?'] },
+    { npc: 'Do you have any questions for us?', it: 'Ha qualche domanda per noi?', fa: 'سؤالی از ما دارید؟', ok: 'Yes, what does a typical day look like?', no: ['No, I have answers.', 'What is your name, again?'] },
   ] },
 ];
 

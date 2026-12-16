@@ -262,6 +262,12 @@ function migrateProfile(p) {
     }));
     p.lessons = l; p.lsv = 3; localStorage.setItem('et_p_' + p.id, JSON.stringify(p));
   }
+  if (!(p.lsv >= 4)) { // programma riordinato (prima la regola, poi le frasi): due lezioni di frasi sono state divise, chi le aveva fatte non le rifà
+    const l = p.lessons || {}, id = en => 'c:' + PHRASES.find(x => x.en === en)?.key;
+    [["I've lost my luggage.", 'My flight has been delayed.'], ['Do I need a prescription?', "I've been feeling sick since yesterday."]]
+      .forEach(([now, old]) => { if (l[id(old)] && !l[id(now)]) l[id(now)] = l[id(old)]; });
+    p.lessons = l; p.lsv = 4; localStorage.setItem('et_p_' + p.id, JSON.stringify(p));
+  }
   return p;
 }
 
@@ -678,16 +684,19 @@ async function installGate() {
   m.querySelector('#gw').onclick = close;
   m.querySelector('#gi').onclick = () => { m.remove(); installApp(); };
 }
+// versione per PC: l'icona creata da INSTALLA.bat apre il sito con ?pc=1 (le versioni vecchie aprivano il file)
+if (/[?&]pc=1\b/.test(location.search)) localStorage.setItem('et_pc', '1');
+const IS_PCAPP = location.protocol === 'file:' || localStorage.getItem('et_pc') === '1';
 function uninstallApp() {
   const steps = IS_IOS ? [t('Tieni premuta l\'icona di English Together sulla schermata Home.'), t('Scegli «Rimuovi app», poi «Elimina app».')]
     : IS_PHONE ? [t('Tieni premuta l\'icona di English Together sulla schermata Home.'), t('Scegli «Disinstalla» (o trascinala su «Disinstalla») e conferma.')]
-    : location.protocol.startsWith('http') ? [t('Apri English Together dall\'icona sul computer.'), t('Premi i tre puntini ⋮ in alto a destra e scegli «Disinstalla English Together».')]
+    : !IS_PCAPP ? [t('Apri English Together dall\'icona sul computer.'), t('Premi i tre puntini ⋮ in alto a destra e scegli «Disinstalla English Together».')]
     : [t('Premi «Disinstalla adesso» qui sotto.'), t('Il computer chiede se aprire Windows PowerShell: premi «Apri».'), t('Nella finestra che si apre scrivi «s» e premi Invio. Poi ti chiede se cancellare anche i progressi: rispondi «n» per tenerli.'), t('Se non succede niente: apri il menu Start e cerca «Disinstalla English Together».')];
   const m = modal(`<h2>🗑️ ${t('Disinstallare l\'app')}</h2>
     <p class="muted" style="margin-top:8px">⚠️ ${t('Disinstallando l\'app i tuoi progressi potrebbero essere cancellati. Prima salva un backup: potrai ripristinarlo quando la reinstalli.')}</p>
     <div class="row" style="margin-top:10px"><button class="btn primary" id="mb">💾 ${t('Salva un backup')}</button></div>
     <ol class="isteps">${steps.map(x => `<li>${x}</li>`).join('')}</ol>
-    <div class="row" style="justify-content:flex-end;margin-top:12px">${location.protocol === 'file:' ? `<a class="btn danger" href="englishtogether-disinstalla:">🗑️ ${t('Disinstalla adesso')}</a>` : ''}<button class="btn" id="mx">${location.protocol === 'file:' ? t('Annulla') : t('Ho capito')}</button></div>`);
+    <div class="row" style="justify-content:flex-end;margin-top:12px">${IS_PCAPP ? `<a class="btn danger" href="englishtogether-disinstalla:">🗑️ ${t('Disinstalla adesso')}</a>` : ''}<button class="btn" id="mx">${IS_PCAPP ? t('Annulla') : t('Ho capito')}</button></div>`);
   localStorage.removeItem('et_installed');
   m.querySelector('#mb').onclick = () => exportBackup();
   m.querySelector('#mx').onclick = () => m.remove();
@@ -790,6 +799,8 @@ const lessonsDone = lv => LESSONS[lv].filter(l => lessonStars(lv, l.i) > 0).leng
 const lessonOpen = (lv, i) => lv <= P.level && (lv < P.level || i === 0 || lessonStars(lv, i - 1) > 0 || lessonStars(lv, i) > 0);
 const nextLesson = lv => LESSONS[lv].find(l => !lessonStars(lv, l.i) && lessonOpen(lv, l.i));
 let PATH_LV = null;
+// livelli già superati facendo le lezioni, ma con qualche lezione nuova o spostata lì: la segnalo, altrimenti non si vedrebbe
+const newBelow = () => LEVELS.map((L, i) => ({ i, left: LESSONS[i].length - lessonsDone(i), done: lessonsDone(i) })).filter(x => x.i < P.level && x.left > 0 && x.left <= 6 && x.done > x.left);
 function openLevel(lv) {
   if (lv > P.level) return toast('🔒 ' + t('Completa tutte le lezioni del livello {l} per sbloccare il successivo.', { l: LEVELS[P.level].code }));
   PATH_LV = lv; PATH_ALL = false; go('path');
@@ -810,6 +821,7 @@ function pathSection() {
     : examOpen(lv) && !examOk(lv) ? `<button class="btn primary lg" onclick="examIntro(${lv})">🎓 ${t('Fai l\'esame {l}', { l: L.code })}</button>` : '';
   return `<div class="card pathcard" id="percorso"><div class="spread"><h2>🗺️ ${t('Il tuo percorso')}</h2>${go1}</div>
     <div class="seg lvseg">${LEVELS.map((X, i) => `<button class="${i === lv ? 'on' : ''}" onclick="openLevel(${i})">${i > P.level ? '🔒 ' : lessonsDone(i) === LESSONS[i].length && examOk(i) ? '✅ ' : ''}${X.code}</button>`).join('')}</div>
+    ${newBelow().filter(x => x.i !== lv).map(x => `<div class="spread" style="margin:8px 0"><span>🆕 ${t('Nel livello {l} ci sono lezioni nuove da fare: {n}', { l: LEVELS[x.i].code, n: x.left })}</span><button class="btn sm" onclick="openLevel(${x.i})">${t('Vai')} ${LEVELS[x.i].code}</button></div>`).join('')}
     <div class="spread"><b style="color:${L.color}">${L.code} · ${lvName(lv)}</b><span class="muted">${t('{a} lezioni completate su {b}', { a: done, b: ls.length })}</span></div>
     <div class="pbar" style="--c:${L.color};margin:6px 0 8px"><div style="width:${done / ls.length * 100}%"></div></div>
     <p class="muted" style="margin:0 0 12px">${lv < P.level ? t('Livello già superato: puoi rifare queste lezioni quando vuoi per ripassare.') : t('{n} parole e frasi imparate', { n: learned() })}</p>
@@ -3376,7 +3388,7 @@ VIEWS.settings = () => {
   $('#svn').onclick = () => { const n = $('#nm').value.trim(); if (n) { P.name = n; save(); toast(t('Salvato')); stay(); } };
 
 };
-const APP_VERSION = '1.10.3', APP_DATE = '2026-12-15'; // aggiornati da build_telefono.py
+const APP_VERSION = '1.11.0', APP_DATE = '2026-12-16'; // aggiornati da build_telefono.py
 const versionLabel = () => `v${APP_VERSION} · ${new Date(APP_DATE + 'T12:00').toLocaleDateString(lang() === 'fa' ? 'fa-IR' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}`;
 const APP_URL = 'https://michelexh1.github.io/English-Together1/';
 const appLink = () => location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, '') : APP_URL;

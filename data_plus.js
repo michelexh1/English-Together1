@@ -7,40 +7,40 @@ hi|ciao|سلام|Hi, I'm Tom.
 bye|ciao (per salutare)|خداحافظ، بای|Bye, see you tomorrow!
 thanks|grazie|مرسی|Thanks for your help.
 Mr|signor|آقای|Good morning, Mr Brown.
-Mrs|signora|خانم|Mrs Smith is our teacher.
+Mrs|signora|خانم|Mrs Smith is a teacher.
 #0|Io, tu e gli altri
 it|esso, essa (una cosa)|آن (برای چیزها)|It is a small house.
 person|persona|شخص، آدم|She is a very nice person.
 lady|signora|خانم|Who is that lady?
 kid|bambino, ragazzino|بچه|The kids are in the garden.
 France|Francia|فرانسه|Paris is in France.
-French|francese|فرانسوی|I speak a little French.
-Spain|Spagna|اسپانیا|We go to Spain in summer.
+French|francese|فرانسوی|He is French.
+Spain|Spagna|اسپانیا|Madrid is in Spain.
 Spanish|spagnolo|اسپانیایی|My friend is Spanish.
 Germany|Germania|آلمان|Berlin is in Germany.
 German|tedesco|آلمانی|Is he German?
 England|Inghilterra|انگلستان|London is in England.
-America|America|آمریکا|My cousin lives in America.
+America|America|آمریکا|New York is in America.
 American|americano|آمریکایی|She is American.
 China|Cina|چین|China is a very big country.
 Chinese|cinese|چینی|Chinese food is delicious.
 #0|Di chi è?
-its|suo (di una cosa)|مال آن (برای چیزها)|The dog is eating its food.
+its|suo (di una cosa)|مال آن (برای چیزها)|The dog is in its house.
 their|loro (possessivo)|مال آن‌ها|Their son is ten.
 whose|di chi|مال چه کسی|Whose bag is this?
 #0|I numeri
 thirteen|tredici|سیزده|My son is thirteen.
-fourteen|quattordici|چهارده|There are fourteen students.
+fourteen|quattordici|چهارده|My sister is fourteen.
 sixteen|sedici|شانزده|She is sixteen years old.
-seventeen|diciassette|هفده|I have seventeen messages.
+seventeen|diciassette|هفده|My friend is seventeen.
 eighteen|diciotto|هجده|He is eighteen today.
 nineteen|diciannove|نوزده|The bus number is nineteen.
 forty|quaranta|چهل|My father is forty.
-sixty|sessanta|شصت|An hour has sixty minutes.
+sixty|sessanta|شصت|My aunt is sixty.
 seventy|settanta|هفتاد|My grandmother is seventy.
-eighty|ottanta|هشتاد|It costs eighty euros.
+eighty|ottanta|هشتاد|It's eighty euros.
 ninety|novanta|نود|He is ninety years old.
-million|milione|میلیون|A million people live here.
+million|milione|میلیون|It's a million euros!
 number|numero|عدد، شماره|What is your phone number?
 #0|La famiglia
 mum|mamma|مامان|My mum is a doctor.
@@ -53,14 +53,14 @@ pet|animale domestico|حیوان خانگی|Do you have a pet?
 #0|Colori e oggetti
 purple|viola|بنفش|She has a purple dress.
 silver|argento|نقره‌ای|I have a silver car.
-umbrella|ombrello|چتر|Take an umbrella, it's raining.
+umbrella|ombrello|چتر|Take your umbrella.
 wallet|portafoglio|کیف پول|My wallet is in my bag.
 camera|macchina fotografica|دوربین|This camera is new.
 letter|lettera|نامه|I have a letter for you.
 card|carta, biglietto|کارت|Here is my card.
 toy|giocattolo|اسباب‌بازی|The children have a lot of toys.
 ball|palla|توپ|The ball is under the car.
-pencil|matita|مداد|Can I use your pencil?
+pencil|matita|مداد|I write with a pencil.
 notebook|quaderno|دفتر|Write it in your notebook.
 #0|La casa
 living room|soggiorno|اتاق نشیمن|We watch TV in the living room.
@@ -71,7 +71,7 @@ armchair|poltrona|مبل تک‌نفره|My grandfather sleeps in his armchair.
 balcony|balcone|بالکن|We have breakfast on the balcony.
 roof|tetto|سقف، پشت‌بام|The cat is on the roof.
 garage|garage|پارکینگ خانه، گاراژ|The car is in the garage.
-towel|asciugamano|حوله|Can I have a clean towel?
+towel|asciugamano|حوله|The clean towel is in the bathroom.
 pillow|cuscino|بالش|This pillow is very soft.
 above|sopra (più in alto)|بالای|The picture is above the sofa.
 opposite|di fronte a|روبه‌روی|The bank is opposite the station.
@@ -106,9 +106,9 @@ sauce|salsa, sugo|سس|The pasta sauce is ready.
 #0|Il corpo e l'aspetto
 neck|collo|گردن|My neck hurts.
 shoulder|spalla|شانه|He has a bag on his shoulder.
-knee|ginocchio|زانو|I fell and hurt my knee.
+knee|ginocchio|زانو|I have a bad knee.
 stomach|stomaco, pancia|معده، شکم|My stomach hurts.
-heart|cuore|قلب|My heart is beating fast.
+heart|cuore|قلب|He has a good heart.
 skin|pelle|پوست|She has very soft skin.
 beard|barba|ریش|My father has a grey beard.
 blonde|biondo|بور، بلوند|She has long blonde hair.
@@ -127,7 +127,7 @@ shorts|pantaloncini|شلوارک|I wear shorts in summer.
 boots|stivali|چکمه|My boots are wet.
 scarf|sciarpa|شال‌گردن|This scarf is very warm.
 gloves|guanti|دستکش|Where are my gloves?
-belt|cintura|کمربند|This belt is too long.
+belt|cintura|کمربند|This belt is very long.
 tie|cravatta|کراوات|He wears a tie to work.
 pyjamas|pigiama|لباس خواب|The kids are in their pyjamas.
 sunglasses|occhiali da sole|عینک آفتابی|Don't forget your sunglasses.
@@ -156,10 +156,10 @@ building|edificio|ساختمان|That building is very old.
 sheep|pecora|گوسفند|There are sheep in the field.
 pig|maiale|خوک|The pig is very big.
 duck|anatra|اردک|Look at the ducks on the lake.
-lion|leone|شیر (حیوان)|The lion is sleeping.
+lion|leone|شیر (حیوان)|The lion is a big cat.
 tiger|tigre|ببر|Tigers are beautiful animals.
 elephant|elefante|فیل|Elephants are very big.
-monkey|scimmia|میمون|The monkey is eating a banana.
+monkey|scimmia|میمون|The monkey is very funny.
 bear|orso|خرس|There are bears in the forest.
 snake|serpente|مار|I'm afraid of snakes.
 spider|ragno|عنکبوت|There's a spider in the bath!
@@ -167,7 +167,7 @@ bee|ape|زنبور عسل|Bees make honey.
 butterfly|farfalla|پروانه|What a beautiful butterfly!
 #1|Come ti senti
 glad|contento|خوشحال|I'm glad you're here.
-sleepy|assonnato|خواب‌آلود|I'm sleepy, I'm going to bed.
+sleepy|assonnato|خواب‌آلود|I'm sleepy today.
 relaxed|rilassato|آرام، ریلکس|I feel relaxed on holiday.
 stressed|stressato|تحت فشار، استرسی|He's stressed about work.
 unhappy|infelice, scontento|ناراحت، ناخشنود|Why are you unhappy?
@@ -186,7 +186,7 @@ hurry|sbrigarsi|عجله کردن|Hurry up, we're late!
 knock|bussare|در زدن|Someone is knocking at the door.
 push|spingere|هل دادن|Push the door to open it.
 pull|tirare|کشیدن|Pull, don't push!
-lock|chiudere a chiave|قفل کردن|Did you lock the door?
+lock|chiudere a chiave|قفل کردن|Please lock the door.
 pick up|raccogliere, andare a prendere|برداشتن، دنبال کسی رفتن|I pick up the kids at four.
 hold|tenere (in mano)|نگه داشتن|Can you hold my bag?
 #1|Quanto spesso
@@ -218,7 +218,7 @@ waitress|cameriera|پیشخدمت (زن)|Ask the waitress for the bill.
 dessert|dolce, dessert|دسر|What's for dessert?
 dish|piatto (pietanza)|غذا، بشقاب|This is my favourite dish.
 tasty|gustoso|خوش‌مزه|The soup is very tasty.
-sweet|dolce|شیرین|This cake is too sweet.
+sweet|dolce|شیرین|This cake is very sweet.
 salty|salato|شور|The pasta is a bit salty.
 sour|aspro, acido|ترش|Lemons are sour.
 fried|fritto|سرخ‌کرده|I don't eat fried food.
@@ -274,7 +274,7 @@ tiny|minuscolo|خیلی کوچک|The kitchen is tiny.
 wide|largo|پهن، عریض|The river is very wide.
 narrow|stretto|باریک|The streets are narrow.
 soft|morbido|نرم|This bed is very soft.
-loud|forte (di suono)|بلند (صدا)|The music is too loud.
+loud|forte (di suono)|بلند (صدا)|The music is very loud.
 bright|luminoso, brillante|روشن، درخشان|The room is very bright.
 round|rotondo|گرد|We have a round table.
 high|alto (cose)|بلند، مرتفع|The mountain is very high.
@@ -291,7 +291,7 @@ quick|veloce, rapido|سریع|Can I ask you a quick question?
 shout|gridare|داد زدن|Don't shout, I can hear you.
 whisper|sussurrare|پچ‌پچ کردن|She whispered in my ear.
 chat|chiacchierare|گپ زدن|We chat on the phone every day.
-email|email|ایمیل|I'll send you an email.
+email|email|ایمیل|Send me an email, please.
 address|indirizzo|آدرس، نشانی|What's your address?
 accent|accento|لهجه|He has a strong accent.
 sentence|frase|جمله|Write a sentence with this word.
@@ -333,7 +333,7 @@ driver|autista|راننده|The bus driver is very kind.
 farmer|contadino, agricoltore|کشاورز|My grandfather was a farmer.
 police officer|poliziotto|مأمور پلیس|Ask a police officer.
 engineer|ingegnere|مهندس|She works as an engineer.
-lawyer|avvocato|وکیل|You should talk to a lawyer.
+lawyer|avvocato|وکیل|My cousin is a lawyer.
 shop assistant|commesso|فروشنده|The shop assistant was very helpful.
 manager|direttore, responsabile|مدیر|I want to speak to the manager.
 boss|capo|رئیس|My boss is very nice.
@@ -368,7 +368,7 @@ valley|valle|دره|The village is in a green valley.
 waterfall|cascata|آبشار|There's a beautiful waterfall near here.
 sunset|tramonto|غروب آفتاب|Let's watch the sunset on the beach.
 check in|fare il check-in|پذیرش گرفتن، چک‌این کردن|We can check in at two o'clock.
-check out|lasciare la camera|تحویل دادن اتاق، چک‌اوت کردن|We have to check out by eleven.
+check out|lasciare la camera|تحویل دادن اتاق، چک‌اوت کردن|We check out at eleven.
 land|atterrare|فرود آمدن|The plane will land in ten minutes.
 customs|dogana|گمرک|We waited an hour at customs.
 visa|visto|ویزا، روادید|Do I need a visa for Canada?

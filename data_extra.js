@@ -290,7 +290,7 @@ Do you have any questions for us?|Chiedi quando prenderanno una decisione.|بپ�
 Hi, how can I help you?|Di' che vuoi restituire queste scarpe.|بگو می‌خواهی این کفش‌ها را پس بدهی.|I'd like to return these shoes.|return/bring back/give back/take back;shoes
 What's the problem with them?|Di' che si sono rotte dopo una sola settimana.|بگو بعد از فقط یک هفته خراب شدند.|They broke after just one week.|broke/broken/fell apart/damaged/fall apart;week
 Do you have the receipt?|Di' di sì, ed eccolo.|بگو بله، بفرمایید.|Yes, here it is.|yes/here
-We can offer you a voucher.|Di' che preferiresti un rimborso.|بگو ترجیح می‌دهی پولت را پس بگیری.|I'd rather have a refund, please.|refund/money back
+We can offer you a voucher.|Di' che preferiresti un rimborso.|بگو ترجیح می‌دهی پولت را پس بگیری.|I'd like a refund, please.|refund/money back
 Let me check with my manager.|Chiedi quanto tempo ci vorrà.|بپرس چقدر طول می‌کشد.|How long will it take?|how long
 `;
   const out = []; let cur = null;

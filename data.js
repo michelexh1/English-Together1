@@ -15,7 +15,7 @@ const LEVELS = [
 const RAW_WORDS = [
 // ---------------- A2 ----------------
 `
-already|già|I've already eaten.
+already|già|It's already midnight!
 almost|quasi|It's almost midnight.
 enough|abbastanza|We don't have enough time.
 early|presto, in anticipo|I wake up early every day.
@@ -30,7 +30,7 @@ tired|stanco|I'm tired after work.
 bored|annoiato|I'm bored, let's go out.
 worried|preoccupato|She looks worried.
 angry|arrabbiato|Why are you angry with me?
-upset|turbato, dispiaciuto|He was upset about the news.
+upset|turbato, dispiaciuto|She is upset about the news.
 sure|sicuro|Are you sure?
 wrong|sbagliato|Sorry, wrong number.
 easy|facile|This exercise is easy.
@@ -57,16 +57,16 @@ understand|capire|Sorry, I don't understand.
 explain|spiegare|Can you explain that again?
 meet|incontrare, conoscere|Let's meet at the station.
 leave|partire, lasciare|What time do you leave work?
-arrive|arrivare|The train will arrive at six.
+arrive|arrivare|The train arrives at six.
 get up|alzarsi|I get up at seven.
-wake up|svegliarsi|I usually wake up early.
+wake up|svegliarsi|I wake up at six.
 turn on|accendere|Turn on the light, please.
 turn off|spegnere|Turn off your phone.
-look for|cercare|I always look for my keys.
+look for|cercare|I look for my keys every morning.
 put on|indossare, mettere|Put on your coat, it's cold.
 then|poi, allora|First we eat, then we go.
 because|perché (risposta)|I'm late because of the traffic.
-so|quindi, così|It was raining, so we stayed home.
+so|quindi, così|It's cold, so I need a coat.
 maybe|forse|Maybe we can go tomorrow.
 usually|di solito|I usually walk to work.
 sometimes|a volte|Sometimes I cook dinner.

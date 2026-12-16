@@ -5,37 +5,37 @@
 // > domanda per te|compito in italiano|compito in farsi|esempio di risposta
 const READINGS_SRC = `
 =r_hello|0|Saluti e cortesia|👋|At the café
-E Tom goes into a small café. "Good morning!" says the woman. "Good morning! A coffee, please," says Tom. "Here you are." "Thank you very much!" "You're welcome. Have a nice day!" "You too. Goodbye!"
-I Tom entra in un piccolo bar. "Buongiorno!" dice la donna. "Buongiorno! Un caffè, per favore," dice Tom. "Ecco a lei." "Grazie mille!" "Prego. Buona giornata!" "Anche a lei. Arrivederci!"
-F تام وارد یک کافهٔ کوچک می‌شود. زن می‌گوید: «صبح بخیر!» تام می‌گوید: «صبح بخیر! یک قهوه، لطفاً.» «بفرمایید.» «خیلی ممنون!» «خواهش می‌کنم. روز خوبی داشته باشید!» «شما هم همین‌طور. خداحافظ!»
-? What does Tom want?|A coffee|A tea|A sandwich
+E "Good morning, Tom!" "Good morning, Anna! How are you?" "I'm fine, thank you. And you?" "I'm tired, but I'm happy. A coffee, please." "Here you are." "Thank you very much!" "You're welcome. Have a nice day!" "You too. Goodbye!"
+I "Buongiorno, Tom!" "Buongiorno, Anna! Come stai?" "Bene, grazie. E tu?" "Sono stanco, ma sono contento. Un caffè, per favore." "Ecco a te." "Grazie mille!" "Prego. Buona giornata!" "Anche a te. Arrivederci!"
+F «صبح بخیر، تام!» «صبح بخیر، آنا! حالت چطور است؟» «خوبم، ممنون. تو چطوری؟» «خسته‌ام، اما خوشحالم. یک قهوه، لطفاً.» «بفرما.» «خیلی ممنون!» «خواهش می‌کنم. روز خوبی داشته باشی!» «تو هم همین‌طور. خداحافظ!»
+? How is Anna?|She is fine.|She is tired.|She is sad.
+? How is Tom?|He is tired, but happy.|He is sad.|He is hungry.
 ? What time of day is it?|Morning|Evening|Night
-? What does the woman say at the end?|Have a nice day!|Good night!|See you tomorrow!
-> How do you say hello to a friend in the morning?|Saluta un amico di mattina.|صبح به یک دوست سلام کن.|Good morning! How are you?
+> Good morning! How are you?|Rispondi al saluto e di' come stai.|جواب سلام را بده و بگو حالت چطور است.|Good morning! I'm fine, thank you. And you?
 =r_me|0|Io, tu e gli altri|🙋|My new friend
-E This is Maria. She is from Spain, but she lives in London. She is twenty-five. She is a student. Her brother Carlos is a doctor. He is from Spain too. Maria and Carlos are very nice.
-I Questa è Maria. È spagnola, ma vive a Londra. Ha venticinque anni. È una studentessa. Suo fratello Carlos è un medico. Anche lui è spagnolo. Maria e Carlos sono molto simpatici.
-F این ماریا است. او اهل اسپانیا است، اما در لندن زندگی می‌کند. او بیست‌وپنج سال دارد. او دانشجو است. برادرش کارلوس پزشک است. او هم اهل اسپانیا است. ماریا و کارلوس خیلی خوب هستند.
+E This is Maria. She is from Spain, but now she is in London. She is twenty-five. She is a student. Her brother Carlos is a doctor. He is from Spain too. Maria and Carlos are very nice.
+I Questa è Maria. È spagnola, ma adesso è a Londra. Ha venticinque anni. È una studentessa. Suo fratello Carlos è un medico. Anche lui è spagnolo. Maria e Carlos sono molto simpatici.
+F این ماریا است. او اهل اسپانیا است، اما الان در لندن است. او بیست‌وپنج سال دارد. او دانشجو است. برادرش کارلوس پزشک است. او هم اهل اسپانیا است. ماریا و کارلوس خیلی خوب هستند.
 ? Where is Maria from?|Spain|England|Italy
 ? What is Carlos's job?|He is a doctor.|He is a student.|He is a teacher.
 ? How old is Maria?|Twenty-five|Fifteen|Thirty-five
 > Who are you? Say your name, where you are from and how old you are.|Presentati: nome, provenienza ed età.|خودت را معرفی کن: اسم، اهل کجا و چند سال.|My name is Hasti. I'm from Iran and I'm thirty.
 =r_whose|0|Di chi è?|🎒|Whose bag is it?
-E "Is this your bag?" asks Anna. "No, it isn't my bag. My bag is black. That's Sam's bag," says Leo. "And these keys? Are they yours?" "Yes, they're my keys. Thank you!" "And whose phone is this?" "It's Anna's phone. It's her new phone."
-I "È tua questa borsa?" chiede Anna. "No, non è la mia borsa. La mia borsa è nera. Quella è la borsa di Sam," dice Leo. "E queste chiavi? Sono tue?" "Sì, sono le mie chiavi. Grazie!" "E di chi è questo telefono?" "È il telefono di Anna. È il suo telefono nuovo."
-F آنا می‌پرسد: «این کیف توست؟» لئو می‌گوید: «نه، کیف من نیست. کیف من مشکی است. آن کیف سم است.» «و این کلیدها؟ مال تو هستند؟» «بله، کلیدهای من هستند. ممنون!» «و این گوشی مال کیست؟» «گوشی آناست. گوشی جدیدش است.»
+E "Is this your bag, Leo?" "No, Anna, it isn't my bag. My bag is black. That's Sam's bag." "And these keys? Are they yours?" "Yes, they're my keys. Thank you!" "And whose phone is this?" "It's my phone, Leo. It's my new phone!"
+I "È tua questa borsa, Leo?" "No, Anna, non è la mia borsa. La mia borsa è nera. Quella è la borsa di Sam.""E queste chiavi? Sono tue?" "Sì, sono le mie chiavi. Grazie!" "E di chi è questo telefono?" "È il mio telefono, Leo. È il mio telefono nuovo!"
+F «لئو، این کیف توست؟» «نه آنا، کیف من نیست. کیف من مشکی است. آن کیف سم است.» «و این کلیدها؟ مال تو هستند؟» «بله، کلیدهای من هستند. ممنون!» «و این گوشی مال کیست؟» «گوشی من است، لئو. گوشی جدیدم است!»
 ? What colour is Leo's bag?|Black|Red|Blue
 ? Whose keys are they?|Leo's|Sam's|Anna's
 ? Whose is the new phone?|Anna's|Leo's|Sam's
 > What is in your bag today?|Di' cosa c'è nella tua borsa oggi.|بگو امروز چه چیزهایی در کیفت هست.|My phone, my keys and my wallet are in my bag.
 =r_numbers|0|I numeri|🔢|A phone number
-E "What's your phone number, Ben?" "It's 0-7-4-6, 3-8-2, 9-1-5." "Sorry, can you repeat, please?" "Of course: 0746 382 915." "Thanks! And how old are you?" "I'm nineteen. And you?" "I'm twenty-two."
-I "Qual è il tuo numero di telefono, Ben?" "È 0-7-4-6, 3-8-2, 9-1-5." "Scusa, puoi ripetere, per favore?" "Certo: 0746 382 915." "Grazie! E quanti anni hai?" "Ho diciannove anni. E tu?" "Io ne ho ventidue."
-F «شماره تلفنت چند است، بن؟» «۰۷۴۶، ۳۸۲، ۹۱۵.» «ببخشید، می‌شود تکرار کنی؟» «البته: ۰۷۴۶ ۳۸۲ ۹۱۵.» «ممنون! چند سالت است؟» «نوزده سال. تو چطور؟» «من بیست‌ودو سال دارم.»
+E "What's your phone number, Ben?" "It's 0-7-4-6, 3-8-2, 9-1-5." "Sorry, again, please?" "Of course: 0746 382 915." "Thanks! And how old are you?" "I'm nineteen. And you?" "I'm twenty-two."
+I "Qual è il tuo numero di telefono, Ben?" "È 0-7-4-6, 3-8-2, 9-1-5." "Scusa, di nuovo, per favore?" "Certo: 0746 382 915." "Grazie! E quanti anni hai?" "Ho diciannove anni. E tu?" "Io ne ho ventidue."
+F «شماره تلفنت چند است، بن؟» «۰۷۴۶، ۳۸۲، ۹۱۵.» «ببخشید، دوباره، لطفاً؟» «البته: ۰۷۴۶ ۳۸۲ ۹۱۵.» «ممنون! چند سالت است؟» «نوزده سال. تو چطور؟» «من بیست‌ودو سال دارم.»
 ? How old is Ben?|Nineteen|Twenty-two|Nine
 ? What are the last three numbers?|915|382|746
-? What does the girl ask Ben to do?|Repeat the number|Call her|Write the number
-> How old are you, and how many people are in your family?|Di' quanti anni hai e quante persone ci sono nella tua famiglia.|بگو چند سال داری و خانواده‌ات چند نفر هستند.|I'm thirty and there are four people in my family.
+? How old is the girl?|Twenty-two|Nineteen|Twelve
+> How old are you? And how old is your best friend?|Di' quanti anni hai tu e quanti ne ha il tuo migliore amico o la tua migliore amica.|بگو خودت چند سال داری و بهترین دوستت چند سال دارد.|I'm thirty and my best friend is twenty-eight.
 =r_family|0|La famiglia|👨‍👩‍👧|My family
 E I have a small family. My mum is a teacher and my dad is a cook. I have one sister. Her name is Sara and she has two children, a boy and a girl. My grandparents live near us. We have a dog too. His name is Max.
 I Ho una famiglia piccola. Mia mamma è un'insegnante e mio papà è un cuoco. Ho una sorella. Si chiama Sara e ha due figli, un maschio e una femmina. I miei nonni abitano vicino a noi. Abbiamo anche un cane. Si chiama Max.
@@ -53,13 +53,13 @@ F لوسی در یک مهمانی با عمر آشنا می‌شود. «اهل �
 ? How does Lucy know Kate?|They work together.|They are sisters.|They live together.
 > Ask me two questions about my life.|Fammi due domande sulla mia vita.|دو سؤال دربارهٔ زندگی‌ام از من بپرس.|Where do you live? What do you do?
 =r_objects|0|Colori e oggetti|🎨|In my room
-E On my desk there is a computer, a black phone and three pens: a red pen, a blue pen and a green pen. There are two books and a small yellow lamp. My bag is under the desk. It is old, but I love it.
-I Sulla mia scrivania ci sono un computer, un telefono nero e tre penne: una penna rossa, una penna blu e una penna verde. Ci sono due libri e una piccola lampada gialla. La mia borsa è sotto la scrivania. È vecchia, ma la adoro.
-F روی میز تحریرم یک کامپیوتر، یک گوشی مشکی و سه خودکار هست: یک خودکار قرمز، یک خودکار آبی و یک خودکار سبز. دو کتاب و یک چراغ کوچک زرد هم هست. کیفم زیر میز است. قدیمی است، اما خیلی دوستش دارم.
-? How many pens are there?|Three|Two|Four
+E My room is small. I have a desk, a chair and a lamp. The desk is brown and the lamp is yellow. I have three pens: a red pen, a blue pen and a green pen. These two books are new, but this bag is old. It is black, and I love it.
+I La mia stanza è piccola. Ho una scrivania, una sedia e una lampada. La scrivania è marrone e la lampada è gialla. Ho tre penne: una penna rossa, una penna blu e una penna verde. Questi due libri sono nuovi, ma questa borsa è vecchia. È nera e la adoro.
+F اتاقم کوچک است. یک میز تحریر، یک صندلی و یک چراغ دارم. میز قهوه‌ای و چراغ زرد است. سه خودکار دارم: یک خودکار قرمز، یک خودکار آبی و یک خودکار سبز. این دو کتاب نو هستند، اما این کیف قدیمی است. مشکی است و خیلی دوستش دارم.
+? How many pens are in the room?|Three|Two|Four
 ? What colour is the lamp?|Yellow|Green|Black
-? Where is the bag?|Under the desk|On the desk|On the bed
-> What is on your table now? Say the colours too.|Di' cosa c'è sul tuo tavolo adesso, con i colori.|بگو الان روی میزت چه چیزهایی هست، با رنگ‌هایشان.|There is a white cup and a black phone on my table.
+? What is old?|The bag|The books|The pens
+> What do you have in your bag? Say the colours too.|Di' cosa hai nella borsa, con i colori.|بگو در کیفت چه چیزهایی داری، با رنگ‌هایشان.|I have a black phone, a red wallet and two blue pens.
 =r_house|0|La casa|🏠|Our new flat
 E We have a new flat. It is on the third floor. There is a big living room with a sofa and a TV. The kitchen is small, but it has a window. There are two bedrooms and one bathroom. There isn't a garden, but there is a nice balcony.
 I Abbiamo un appartamento nuovo. È al terzo piano. C'è un grande soggiorno con un divano e una TV. La cucina è piccola, ma ha una finestra. Ci sono due camere da letto e un bagno. Non c'è un giardino, ma c'è un bel balcone.
@@ -85,13 +85,13 @@ F پل ساعت هفت بیدار می‌شود. دوش می‌گیرد و صب�
 ? What time does he go to bed?|At eleven|At ten|At twelve
 > What do you do every morning?|Racconta cosa fai ogni mattina.|بگو هر روز صبح چه کار می‌کنی.|I get up at seven, I have breakfast and I go to work.
 =r_food|0|Mangiare e bere|🍽️|Lunch with Nina
-E Nina is hungry. She opens the fridge. There is some cheese, some eggs and a bottle of milk. There isn't any bread. She makes an omelette with cheese and eats an apple. Then she drinks a cup of tea with honey. Nina loves tea, but she doesn't like coffee.
-I Nina ha fame. Apre il frigo. C'è del formaggio, ci sono delle uova e una bottiglia di latte. Non c'è pane. Fa una frittata con il formaggio e mangia una mela. Poi beve una tazza di tè con il miele. Nina adora il tè, ma non le piace il caffè.
-F نینا گرسنه است. یخچال را باز می‌کند. کمی پنیر، چند تخم‌مرغ و یک بطری شیر هست. نان نیست. یک املت با پنیر درست می‌کند و یک سیب می‌خورد. بعد یک فنجان چای با عسل می‌نوشد. نینا عاشق چای است، اما قهوه دوست ندارد.
-? What isn't there in the fridge?|Bread|Cheese|Eggs
+E Nina is hungry. She opens the fridge. There are three eggs, a tomato and a bottle of milk. There isn't a sandwich, so she makes an omelette with the tomato and eats an apple. Then she drinks a cup of tea with honey. Nina loves tea, but she doesn't like coffee.
+I Nina ha fame. Apre il frigo. Ci sono tre uova, un pomodoro e una bottiglia di latte. Non c'è un panino, quindi fa una frittata con il pomodoro e mangia una mela. Poi beve una tazza di tè con il miele. Nina adora il tè, ma non le piace il caffè.
+F نینا گرسنه است. یخچال را باز می‌کند. سه تخم‌مرغ، یک گوجه‌فرنگی و یک بطری شیر هست. ساندویچ نیست، پس یک املت با گوجه‌فرنگی درست می‌کند و یک سیب می‌خورد. بعد یک فنجان چای با عسل می‌نوشد. نینا عاشق چای است، اما قهوه دوست ندارد.
+? What isn't there in the fridge?|A sandwich|A tomato|Milk
 ? What does Nina make?|An omelette|A cake|A salad
 ? What doesn't Nina like?|Coffee|Tea|Honey
-> What do you usually eat for breakfast?|Di' cosa mangi di solito a colazione.|بگو معمولاً صبحانه چه می‌خوری.|I usually eat bread, cheese and drink tea.
+> What do you eat for breakfast?|Di' cosa mangi a colazione.|بگو صبحانه چه می‌خوری.|I eat bread and cheese and I drink tea.
 =r_body|0|Il corpo e l'aspetto|🧍|Who is it?
 E My best friend is tall and thin. He has short black hair and big brown eyes. He has a beard. He wears glasses. He has a big smile and small ears. He is very friendly. Today his back hurts, because he plays football a lot.
 I Il mio migliore amico è alto e magro. Ha i capelli neri corti e grandi occhi marroni. Ha la barba. Porta gli occhiali. Ha un grande sorriso e le orecchie piccole. È molto simpatico. Oggi gli fa male la schiena, perché gioca molto a calcio.
@@ -109,13 +109,13 @@ F برادر کوچکم جک هشت سال دارد. بلد است شنا کند
 ? What can't the writer do?|Sing|Speak languages|Swim
 > Say two things you can do and one thing you can't do.|Di' due cose che sai fare e una che non sai fare.|بگو دو کاری که بلدی و یک کاری که بلد نیستی.|I can cook and I can drive, but I can't swim.
 =r_clothes|0|Vestiti e tempo|🧥|What to wear
-E Today it is cold and windy. It is raining too. Emma wears a warm jumper, jeans and boots. She puts on a scarf and a coat and takes an umbrella. Tomorrow it is sunny and hot, so she can wear a dress and sunglasses.
+E Today it is cold and windy. It is rainy too. Emma wears a warm jumper, jeans and boots. She puts on a scarf and a coat and takes an umbrella. Tomorrow it is sunny and hot, so she can wear a dress and sunglasses.
 I Oggi fa freddo e c'è vento. Piove anche. Emma indossa un maglione caldo, i jeans e gli stivali. Mette una sciarpa e un cappotto e prende un ombrello. Domani c'è il sole e fa caldo, quindi può mettere un vestito e gli occhiali da sole.
 F امروز هوا سرد و باد است. باران هم می‌بارد. اِما یک ژاکت گرم، شلوار جین و چکمه می‌پوشد. شال‌گردن و پالتو می‌پوشد و چتر برمی‌دارد. فردا آفتابی و گرم است، پس می‌تواند پیراهن بپوشد و عینک آفتابی بزند.
 ? What is the weather like today?|Cold, windy and rainy|Hot and sunny|Snowy
 ? What does Emma take?|An umbrella|Sunglasses|A hat
 ? What can she wear tomorrow?|A dress|A coat|Boots
-> What are you wearing today?|Di' cosa indossi oggi.|بگو امروز چه پوشیده‌ای.|Today I'm wearing jeans, a white T-shirt and trainers.
+> What clothes do you wear in winter?|Di' che vestiti porti in inverno.|بگو در زمستان چه لباس‌هایی می‌پوشی.|In winter I wear jeans, a warm jumper and boots.
 =r_town|0|In città|🏙️|Excuse me, where is…?
 E "Excuse me, where is the post office?" "Go straight on and turn left at the traffic lights. The post office is next to the bank, opposite the bakery." "Is it far?" "No, it's about five minutes on foot." "Thank you!" "No problem. There is a bus stop on the corner too."
 I "Mi scusi, dov'è l'ufficio postale?" "Vada dritto e giri a sinistra al semaforo. L'ufficio postale è accanto alla banca, di fronte alla panetteria." "È lontano?" "No, sono circa cinque minuti a piedi." "Grazie!" "Di niente. C'è anche una fermata dell'autobus all'angolo."
@@ -133,21 +133,21 @@ F یکشنبه به باغ‌وحش می‌رویم. بچه‌ها عاشق می
 ? What does the son want at home?|A tiger|A monkey|A dog
 > What is your favourite animal, and why?|Di' qual è il tuo animale preferito e perché.|بگو حیوان مورد علاقه‌ات چیست و چرا.|My favourite animal is the cat because it is soft and quiet.
 =r_feel|1|Come ti senti|🤒|Not a good day
-E Yesterday Mark didn't feel well. He had a headache and a bad cough, and he was very tired. He called his boss and stayed at home. His wife made him some hot soup and tea with lemon. Today he feels better, but he is still a bit sleepy. He wants to go back to work tomorrow.
-I Ieri Mark non si sentiva bene. Aveva mal di testa e una brutta tosse, ed era molto stanco. Ha chiamato il suo capo ed è rimasto a casa. Sua moglie gli ha preparato una zuppa calda e un tè con il limone. Oggi si sente meglio, ma ha ancora un po' di sonno. Vuole tornare al lavoro domani.
-F دیروز حال مارک خوب نبود. سردرد و سرفهٔ بدی داشت و خیلی خسته بود. به رئیسش زنگ زد و در خانه ماند. همسرش برایش سوپ داغ و چای با لیمو درست کرد. امروز حالش بهتر است، اما هنوز کمی خواب‌آلود است. می‌خواهد فردا به سر کار برگردد.
-? What was wrong with Mark?|He had a headache and a cough.|He broke his leg.|He was sad.
-? What did his wife make?|Soup and tea|A cake|Coffee
-? When does he want to go back to work?|Tomorrow|Today|Next week
-> How do you feel today, and why?|Di' come ti senti oggi e perché.|بگو امروز چه حسی داری و چرا.|I feel a bit tired today because I didn't sleep well.
+E Mark isn't at work today. He has a headache and a bad cough, and he is very tired. At the moment he is sitting on the sofa and he is drinking tea with lemon. His wife is making hot soup for him. The children are playing in the bedroom, because their dad needs a quiet room. Get well soon, Mark!
+I Oggi Mark non è al lavoro. Ha mal di testa e una brutta tosse, ed è molto stanco. In questo momento è seduto sul divano e sta bevendo un tè con il limone. Sua moglie gli sta preparando una zuppa calda. I bambini stanno giocando in camera, perché il loro papà ha bisogno di una stanza tranquilla. Guarisci presto, Mark!
+F مارک امروز سر کار نیست. سردرد و سرفهٔ بدی دارد و خیلی خسته است. الان روی مبل نشسته و دارد چای با لیمو می‌نوشد. همسرش دارد برایش سوپ داغ درست می‌کند. بچه‌ها در اتاق خواب بازی می‌کنند، چون پدرشان به یک اتاق آرام نیاز دارد. زود خوب شو، مارک!
+? What is wrong with Mark?|He has a headache and a cough.|He is hungry.|He is sad.
+? What is his wife making?|Soup|A cake|Coffee
+? What are the children doing?|They are playing.|They are sleeping.|They are eating.
+> How do you feel today, and why?|Di' come ti senti oggi e perché.|بگو امروز چه حسی داری و چرا.|I feel a bit tired today because I'm working a lot this week.
 =r_actions|1|Le azioni di ogni giorno|🧹|Saturday jobs
-E Every Saturday morning our family cleans the house. My dad does the shopping and my mum irons the clothes. My sister feeds the cat and waters the plants. I make the beds and take out the rubbish. In the afternoon we are free, so we often go to the park together.
-I Ogni sabato mattina la nostra famiglia pulisce la casa. Mio papà fa la spesa e mia mamma stira i vestiti. Mia sorella dà da mangiare al gatto e annaffia le piante. Io rifaccio i letti e porto fuori la spazzatura. Il pomeriggio siamo liberi, quindi andiamo spesso al parco insieme.
-F هر شنبه صبح خانوادهٔ ما خانه را تمیز می‌کند. پدرم خرید خانه را انجام می‌دهد و مادرم لباس‌ها را اتو می‌کند. خواهرم به گربه غذا می‌دهد و به گیاهان آب می‌دهد. من تخت‌ها را مرتب می‌کنم و زباله را بیرون می‌برم. بعدازظهر آزادیم، پس اغلب با هم به پارک می‌رویم.
+E Every Saturday morning our family cleans the house. My dad does the shopping and my mum irons the clothes. My sister feeds the cat and waters the plants. I make the beds and take out the rubbish. In the afternoon we are free, so we go to the park together.
+I Ogni sabato mattina la nostra famiglia pulisce la casa. Mio papà fa la spesa e mia mamma stira i vestiti. Mia sorella dà da mangiare al gatto e annaffia le piante. Io rifaccio i letti e porto fuori la spazzatura. Il pomeriggio siamo liberi, quindi andiamo al parco insieme.
+F هر شنبه صبح خانوادهٔ ما خانه را تمیز می‌کند. پدرم خرید خانه را انجام می‌دهد و مادرم لباس‌ها را اتو می‌کند. خواهرم به گربه غذا می‌دهد و به گیاهان آب می‌دهد. من تخت‌ها را مرتب می‌کنم و زباله را بیرون می‌برم. بعدازظهر آزادیم، پس با هم به پارک می‌رویم.
 ? Who does the shopping?|The dad|The mum|The sister
 ? What does the writer do?|Makes the beds and takes out the rubbish|Irons the clothes|Feeds the cat
-? What do they often do in the afternoon?|Go to the park|Watch TV|Go shopping
-> Which jobs do you do at home?|Di' quali lavori di casa fai tu.|بگو چه کارهایی در خانه انجام می‌دهی.|I usually cook and I do the washing-up.
+? What do they do in the afternoon?|Go to the park|Watch TV|Go shopping
+> Which jobs do you do at home?|Di' quali lavori di casa fai tu.|بگو چه کارهایی در خانه انجام می‌دهی.|I cook and I do the washing-up.
 =r_often|1|Quanto spesso|🔁|Healthy habits
 E Lisa is very healthy. She always has breakfast and she never drinks fizzy drinks. She goes to the gym twice a week and she usually walks to work. She sometimes eats chocolate, but only on Sundays. She hardly ever watches TV. She reads a book every evening before bed.
 I Lisa è molto sana. Fa sempre colazione e non beve mai bibite gassate. Va in palestra due volte alla settimana e di solito va al lavoro a piedi. A volte mangia cioccolato, ma solo la domenica. Non guarda quasi mai la TV. Legge un libro ogni sera prima di dormire.
@@ -221,13 +221,13 @@ F علی پرستار است. در یک بیمارستان بزرگ کار می�
 ? What is going to happen next month?|The band is going to play at a festival.|Ali is going to change job.|Ali is going on holiday.
 > What is your job or your dream job, and what do you do in your free time?|Parla del tuo lavoro (o del lavoro dei sogni) e del tuo tempo libero.|از کارت (یا کار رؤیایی‌ات) و اوقات فراغتت بگو.|I'm a teacher. In my free time I like reading and walking in the park.
 =r_trip|2|Viaggi ed esperienze|🧳|A trip that went wrong
-E Have you ever had a holiday where everything went wrong? Last year Marco and his girlfriend booked a cheap hostel in Lisbon. When they arrived, the airline had lost their luggage. The hostel was noisy and the shower didn't work. But they decided to stay positive. They bought some clothes, went sightseeing and watched the sunset by the river. In the end, it became one of their best trips.
-I Ti è mai capitata una vacanza in cui è andato tutto storto? L'anno scorso Marco e la sua ragazza hanno prenotato un ostello economico a Lisbona. Quando sono arrivati, la compagnia aerea aveva perso i loro bagagli. L'ostello era rumoroso e la doccia non funzionava. Ma hanno deciso di restare positivi. Hanno comprato dei vestiti, hanno fatto un giro turistico e hanno guardato il tramonto sul fiume. Alla fine è diventato uno dei loro viaggi migliori.
-F آیا تا حالا تعطیلاتی داشته‌ای که همه چیزش خراب شود؟ پارسال مارکو و دوست‌دخترش یک مسافرخانهٔ ارزان در لیسبون رزرو کردند. وقتی رسیدند، شرکت هواپیمایی چمدان‌هایشان را گم کرده بود. مسافرخانه پرسروصدا بود و دوش کار نمی‌کرد. اما تصمیم گرفتند مثبت بمانند. چند لباس خریدند، به گشت و گذار رفتند و غروب آفتاب را کنار رودخانه تماشا کردند. در آخر، یکی از بهترین سفرهایشان شد.
-? What happened when they arrived?|Their luggage was lost.|The hostel was closed.|Their flight was cancelled.
+E Have you ever had a terrible holiday? Last year Marco and his girlfriend booked a cheap hostel in Lisbon. When they arrived, the airline lost their luggage. The hostel was noisy and the shower didn't work. But they decided to stay positive. They bought some clothes, went sightseeing and watched the sunset by the river. In the end, it became one of their best trips.
+I Ti è mai capitata una vacanza terribile? L'anno scorso Marco e la sua ragazza hanno prenotato un ostello economico a Lisbona. Quando sono arrivati, la compagnia aerea ha perso i loro bagagli. L'ostello era rumoroso e la doccia non funzionava. Ma hanno deciso di restare positivi. Hanno comprato dei vestiti, hanno fatto un giro turistico e hanno guardato il tramonto sul fiume. Alla fine è diventato uno dei loro viaggi migliori.
+F آیا تا حالا تعطیلات افتضاحی داشته‌ای؟ پارسال مارکو و دوست‌دخترش یک مسافرخانهٔ ارزان در لیسبون رزرو کردند. وقتی رسیدند، شرکت هواپیمایی چمدان‌هایشان را گم کرد. مسافرخانه پرسروصدا بود و دوش کار نمی‌کرد. اما تصمیم گرفتند مثبت بمانند. چند لباس خریدند، به گشت و گذار رفتند و غروب آفتاب را کنار رودخانه تماشا کردند. در آخر، یکی از بهترین سفرهایشان شد.
+? What happened when they arrived?|The airline lost their luggage.|The hostel was closed.|They missed their train.
 ? What was wrong with the hostel?|It was noisy and the shower didn't work.|It was expensive.|It was far from the centre.
 ? How did the trip end?|It became one of their best trips.|They went home early.|They changed hotel.
-> Have you ever had a problem on a trip? What happened?|Ti è mai successo un problema in viaggio? Cos'è successo?|تا حالا در سفر مشکلی برایت پیش آمده؟ چه شد؟|Yes, once I missed my train, so I had to wait three hours at the station.
+> Have you ever had a problem on a trip? What happened?|Ti è mai successo un problema in viaggio? Cos'è successo?|تا حالا در سفر مشکلی برایت پیش آمده؟ چه شد؟|Yes, once I missed my train, and I waited three hours at the station.
 =r_buy|2|Fare acquisti|🛍️|Online or in a shop?
 E These days many people buy almost everything online. It's quick, delivery is often free and you can compare prices easily. However, you can't try clothes on, and sending things back can be annoying. Some people still prefer shops because they like touching things before they buy them and asking a shop assistant for advice. What about you?
 I Oggigiorno molte persone comprano quasi tutto online. È veloce, la consegna spesso è gratuita e si possono confrontare i prezzi facilmente. Però non puoi provare i vestiti e rimandare indietro le cose può essere fastidioso. Alcune persone preferiscono ancora i negozi perché amano toccare le cose prima di comprarle e chiedere consiglio a un commesso. E tu?
@@ -237,9 +237,9 @@ F این روزها خیلی‌ها تقریباً همه چیز را آنلای
 ? Why do some people prefer shops?|They like touching things before buying.|Shops are cheaper.|Shops are faster.
 > Do you prefer shopping online or in shops? Why?|Preferisci comprare online o nei negozi? Perché?|خرید آنلاین را ترجیح می‌دهی یا از مغازه؟ چرا؟|I prefer shops for clothes because I want to try them on, but I buy books online.
 =r_people|2|Emozioni e carattere|🙂|Two very different sisters
-E My two sisters are completely different. Leila is sociable and talkative: she loves parties and makes friends everywhere. Mina is quieter and more creative. She would rather stay at home painting than go out. Leila is sometimes a bit moody, while Mina is very easy-going. They argue sometimes, but they are each other's best friends.
-I Le mie due sorelle sono completamente diverse. Leila è socievole e chiacchierona: adora le feste e fa amicizia ovunque. Mina è più tranquilla e più creativa. Preferisce stare a casa a dipingere piuttosto che uscire. Leila a volte è un po' lunatica, mentre Mina è molto tranquilla. A volte litigano, ma sono l'una la migliore amica dell'altra.
-F دو خواهرم کاملاً با هم فرق دارند. لیلا اجتماعی و پرحرف است: عاشق مهمانی است و همه جا دوست پیدا می‌کند. مینا آرام‌تر و خلاق‌تر است. ترجیح می‌دهد در خانه نقاشی کند تا اینکه بیرون برود. لیلا گاهی کمی دمدمی‌مزاج است، در حالی که مینا خیلی راحت است. گاهی بحثشان می‌شود، اما بهترین دوست همدیگرند.
+E My two sisters are completely different. Leila is sociable and talkative: she loves parties and makes friends everywhere. Mina is quieter and more creative. She loves painting at home and she doesn't like going out. Leila is sometimes a bit moody, while Mina is very easy-going. They argue sometimes, but they are each other's best friends.
+I Le mie due sorelle sono completamente diverse. Leila è socievole e chiacchierona: adora le feste e fa amicizia ovunque. Mina è più tranquilla e più creativa. Adora dipingere a casa e non le piace uscire. Leila a volte è un po' lunatica, mentre Mina è molto tranquilla. A volte litigano, ma sono l'una la migliore amica dell'altra.
+F دو خواهرم کاملاً با هم فرق دارند. لیلا اجتماعی و پرحرف است: عاشق مهمانی است و همه جا دوست پیدا می‌کند. مینا آرام‌تر و خلاق‌تر است. عاشق نقاشی کردن در خانه است و بیرون رفتن را دوست ندارد. لیلا گاهی کمی دمدمی‌مزاج است، در حالی که مینا خیلی راحت است. گاهی بحثشان می‌شود، اما بهترین دوست همدیگرند.
 ? Who loves parties?|Leila|Mina|Both sisters
 ? What does Mina like doing?|Painting at home|Going to parties|Talking a lot
 ? Who is sometimes moody?|Leila|Mina|The writer
@@ -301,13 +301,13 @@ F در محلهٔ ما گروهی از داوطلبان یک طرح ساده ر�
 ? What have they planted?|Thirty trees|Fifty flowers|A garden
 > What do you do to help the environment?|Cosa fai tu per aiutare l'ambiente?|تو برای کمک به محیط زیست چه کار می‌کنی؟|I recycle plastic and paper, and I try to walk instead of taking the car.
 =r_office|3|Al lavoro|💼|The four-day week
-E A software company in Manchester decided to try a four-day working week for six months. Staff worked the same hours as before, but they had Fridays off. The results surprised everyone: productivity went up by ten per cent, fewer people were off sick and clients were just as happy. The manager admitted she had been sceptical at first. "Now I can't imagine going back," she said.
-I Un'azienda di software di Manchester ha deciso di provare per sei mesi una settimana lavorativa di quattro giorni. Il personale lavorava lo stesso numero di ore di prima, ma aveva il venerdì libero. I risultati hanno sorpreso tutti: la produttività è salita del dieci per cento, meno persone si sono messe in malattia e i clienti erano soddisfatti come prima. La direttrice ha ammesso che all'inizio era scettica. "Ora non riesco a immaginare di tornare indietro," ha detto.
-F یک شرکت نرم‌افزاری در منچستر تصمیم گرفت شش ماه هفتهٔ کاری چهار روزه را امتحان کند. کارکنان همان ساعت‌های قبل را کار می‌کردند، اما جمعه‌ها تعطیل بودند. نتایج همه را غافلگیر کرد: بهره‌وری ده درصد بالا رفت، افراد کمتری مرخصی استعلاجی گرفتند و مشتری‌ها هم به همان اندازه راضی بودند. مدیر اعتراف کرد که اول بدبین بوده است. گفت: «حالا نمی‌توانم تصور کنم که برگردیم.»
+E A software company in Manchester decided to try a four-day working week for six months. Staff worked the same hours as before, but they had Fridays off. The results surprised everyone: productivity went up by ten per cent, fewer people were off sick and clients were just as happy. The manager was sceptical at first. "Now I can't imagine going back," she says.
+I Un'azienda di software di Manchester ha deciso di provare per sei mesi una settimana lavorativa di quattro giorni. Il personale lavorava lo stesso numero di ore di prima, ma aveva il venerdì libero. I risultati hanno sorpreso tutti: la produttività è salita del dieci per cento, meno persone si sono messe in malattia e i clienti erano soddisfatti come prima. All'inizio la direttrice era scettica. "Ora non riesco a immaginare di tornare indietro," dice.
+F یک شرکت نرم‌افزاری در منچستر تصمیم گرفت شش ماه هفتهٔ کاری چهار روزه را امتحان کند. کارکنان همان ساعت‌های قبل را کار می‌کردند، اما جمعه‌ها تعطیل بودند. نتایج همه را غافلگیر کرد: بهره‌وری ده درصد بالا رفت، افراد کمتری مرخصی استعلاجی گرفتند و مشتری‌ها هم به همان اندازه راضی بودند. مدیر اول بدبین بود. او می‌گوید: «حالا نمی‌توانم تصور کنم که برگردیم.»
 ? How long did the experiment last?|Six months|One year|Four weeks
 ? What happened to productivity?|It went up by ten per cent.|It went down.|It stayed the same.
 ? How did the manager feel at first?|Sceptical|Excited|Angry
-> Would you like a four-day working week? Why or why not?|Ti piacerebbe una settimana lavorativa di quattro giorni? Perché?|دوست داری هفتهٔ کاری چهار روزه داشته باشی؟ چرا؟|Yes, I would. I'd have more time for my family and I think I'd work better.
+> Would you like a four-day working week? Why or why not?|Ti piacerebbe una settimana lavorativa di quattro giorni? Perché?|دوست داری هفتهٔ کاری چهار روزه داشته باشی؟ چرا؟|Yes! I want more time for my family, and I work better when I'm not tired.
 =r_phone|3|Al telefono|📞|A message for Mr Patel
 E "Good morning, Green Design, Lucy speaking. How can I help?" "Hello, could I speak to Mr Patel, please?" "I'm afraid he's in a meeting at the moment. Would you like to leave a message?" "Yes, please. This is Ken Hall from City Bank. Could you ask him to call me back this afternoon? My number is 0161 496 0731." "Of course, Mr Hall. I'll give him the message."
 I "Buongiorno, Green Design, sono Lucy. Come posso aiutarla?" "Salve, potrei parlare con il signor Patel, per favore?" "Mi dispiace, al momento è in riunione. Vuole lasciare un messaggio?" "Sì, grazie. Sono Ken Hall della City Bank. Potrebbe chiedergli di richiamarmi oggi pomeriggio? Il mio numero è 0161 496 0731." "Certo, signor Hall. Gli darò il messaggio."
@@ -317,9 +317,9 @@ F «صبح بخیر، گرین دیزاین، لوسی هستم. چطور می�
 ? What does Ken want?|Mr Patel to call him back|To book a meeting|To speak to Lucy's boss
 > You call a shop, but the person you need isn't there. What do you say?|Chiami un negozio, ma la persona che cerchi non c'è. Cosa dici?|به یک مغازه زنگ می‌زنی، اما کسی که می‌خواهی نیست. چه می‌گویی؟|Could I leave a message, please? Could you ask her to call me back tomorrow?
 =r_then|3|Ieri e oggi|🕰️|When I was a child
-E When my grandmother was young, she used to walk three kilometres to school every day. There was no television in the village, so in the evenings the family used to sit together and tell stories. She told me she had never seen the sea until she got married. Nowadays she has a smartphone and video calls me every Sunday. "Life was harder back then," she says, "but people had more time for each other."
-I Quando mia nonna era giovane, ogni giorno andava a scuola a piedi per tre chilometri. Nel paese non c'era la televisione, quindi la sera la famiglia si sedeva insieme a raccontare storie. Mi ha detto che non aveva mai visto il mare finché non si era sposata. Oggigiorno ha uno smartphone e mi fa una videochiamata ogni domenica. "A quei tempi la vita era più dura," dice, "ma la gente aveva più tempo gli uni per gli altri."
-F وقتی مادربزرگم جوان بود، هر روز سه کیلومتر پیاده تا مدرسه می‌رفت. در روستا تلویزیون نبود، پس شب‌ها خانواده دور هم می‌نشستند و قصه تعریف می‌کردند. به من گفت که تا وقتی ازدواج کرد هرگز دریا را ندیده بود. امروزه گوشی هوشمند دارد و هر یکشنبه با من تماس تصویری می‌گیرد. می‌گوید: «آن موقع زندگی سخت‌تر بود، اما مردم برای همدیگر وقت بیشتری داشتند.»
+E When my grandmother was young, she used to walk three kilometres to school every day. There was no television in the village, so in the evenings the family used to sit together and tell stories. She had never seen the sea before she got married. Nowadays she has a smartphone and video calls me every Sunday. "Life was harder back then," she says, "but people had more time for each other."
+I Quando mia nonna era giovane, ogni giorno andava a scuola a piedi per tre chilometri. Nel paese non c'era la televisione, quindi la sera la famiglia si sedeva insieme a raccontare storie. Prima di sposarsi non aveva mai visto il mare. Oggigiorno ha uno smartphone e mi fa una videochiamata ogni domenica. "A quei tempi la vita era più dura," dice, "ma la gente aveva più tempo gli uni per gli altri."
+F وقتی مادربزرگم جوان بود، هر روز سه کیلومتر پیاده تا مدرسه می‌رفت. در روستا تلویزیون نبود، پس شب‌ها خانواده دور هم می‌نشستند و قصه تعریف می‌کردند. قبل از ازدواج هرگز دریا را ندیده بود. امروزه گوشی هوشمند دارد و هر یکشنبه با من تماس تصویری می‌گیرد. می‌گوید: «آن موقع زندگی سخت‌تر بود، اما مردم برای همدیگر وقت بیشتری داشتند.»
 ? How did the grandmother go to school?|She walked three kilometres.|By bus|Her father drove her.
 ? What did the family do in the evenings?|They told stories.|They watched TV.|They went out.
 ? When did she see the sea for the first time?|After she got married|As a child|Last year
@@ -357,12 +357,12 @@ F سگی که سه هفته گم شده بود، دیروز جلوی خانهٔ 
 ? Who told the family?|A neighbour|The police|A journalist
 > Tell me a piece of news you heard recently.|Raccontami una notizia che hai sentito di recente.|خبری را که اخیراً شنیدی تعریف کن.|I read that a new metro line was opened in my city last week.
 =r_goals|4|Obiettivi e lavoro|🎯|By the time I'm forty
-E I've been working in the same company for eight years, and lately I've been feeling stuck. So I've started planning. By the end of this year I'll have finished my online course in project management. By next summer I'll have saved enough money to take three months off. And by the time I'm forty, I hope I'll be running my own small business. Ambitious? Maybe. But I'd rather try and fail than never try at all.
-I Lavoro nella stessa azienda da otto anni e ultimamente mi sento bloccato. Così ho iniziato a pianificare. Entro la fine di quest'anno avrò finito il mio corso online di project management. Entro la prossima estate avrò messo da parte abbastanza soldi per prendermi tre mesi di pausa. E per quando avrò quarant'anni, spero di gestire una mia piccola attività. Ambizioso? Forse. Ma preferisco provare e fallire che non provarci mai.
-F هشت سال است که در یک شرکت کار می‌کنم و اخیراً احساس می‌کنم درجا می‌زنم. پس شروع به برنامه‌ریزی کرده‌ام. تا آخر امسال دورهٔ آنلاین مدیریت پروژه‌ام را تمام کرده‌ام. تا تابستان آینده آن‌قدر پول پس‌انداز کرده‌ام که سه ماه مرخصی بگیرم. و تا وقتی چهل ساله شوم، امیدوارم کسب‌وکار کوچک خودم را اداره کنم. بلندپروازانه است؟ شاید. اما ترجیح می‌دهم امتحان کنم و شکست بخورم تا اینکه هرگز امتحان نکنم.
+E I've been working in the same company for eight years, and lately I've been feeling stuck. So I've started planning. By the end of this year I'll have finished my online course in project management. By next summer I'll have saved enough money to take three months off. And by the time I'm forty, I hope I'll be running my own small business. Ambitious? Maybe. But it's better to try and fail than never to try at all.
+I Lavoro nella stessa azienda da otto anni e ultimamente mi sento bloccato. Così ho iniziato a pianificare. Entro la fine di quest'anno avrò finito il mio corso online di project management. Entro la prossima estate avrò messo da parte abbastanza soldi per prendermi tre mesi di pausa. E per quando avrò quarant'anni, spero di gestire una mia piccola attività. Ambizioso? Forse. Ma è meglio provare e fallire che non provarci mai.
+F هشت سال است که در یک شرکت کار می‌کنم و اخیراً احساس می‌کنم درجا می‌زنم. پس شروع به برنامه‌ریزی کرده‌ام. تا آخر امسال دورهٔ آنلاین مدیریت پروژه‌ام را تمام کرده‌ام. تا تابستان آینده آن‌قدر پول پس‌انداز کرده‌ام که سه ماه مرخصی بگیرم. و تا وقتی چهل ساله شوم، امیدوارم کسب‌وکار کوچک خودم را اداره کنم. بلندپروازانه است؟ شاید. اما بهتر است امتحان کنی و شکست بخوری تا اینکه هرگز امتحان نکنی.
 ? How long has the writer been working in the company?|Eight years|Forty years|Three months
 ? What will he have done by the end of the year?|Finished an online course|Opened a business|Taken three months off
-? What is his attitude?|He'd rather try and fail than never try.|He wants to stay in his job.|He's afraid of change.
+? What is his attitude?|He thinks it's better to try, even if he fails.|He wants to stay in his job.|He's afraid of change.
 > Where do you see yourself in five years?|Dove ti vedi tra cinque anni?|پنج سال دیگر خودت را کجا می‌بینی؟|In five years I'll have finished my studies and I hope I'll be living abroad.
 =r_bonds|4|Emozioni e rapporti|💖|Long-distance love
 E For two years Sina and Laura lived in different countries. They used to say that the hardest part wasn't the distance but the time difference: when one was waking up, the other was going to bed. They found small ways to stay close: watching the same film at the same time, cooking the same recipe, sending voice messages instead of texts. "It taught us to really listen to each other," Laura says.
@@ -381,8 +381,8 @@ F بعضی مدرسه‌ها تصمیم گرفته‌اند به بچه‌های
 ? What is the writer's conclusion?|Less homework, but better homework|No homework at all|More homework
 > Give one argument for and one against homework.|Dai un argomento a favore e uno contro i compiti.|یک دلیل موافق و یک دلیل مخالف تکلیف بگو.|On the one hand, homework helps you practise. On the other hand, children need free time.
 =r_conflict|4|Conflitti e problemi|⚖️|The noisy neighbours
-E For months, the Rossis had been arguing with their new neighbours about noise. The music started at midnight and didn't stop until three. They left notes, complained to the landlord and even threatened to call the police. Then one day Mrs Rossi knocked on the door with a cake. She discovered that the young man worked night shifts and had no idea the walls were so thin. If she had talked to him earlier, months of stress could have been avoided.
-I Per mesi i Rossi avevano litigato con i nuovi vicini per il rumore. La musica iniziava a mezzanotte e non finiva fino alle tre. Avevano lasciato biglietti, si erano lamentati con il padrone di casa e avevano persino minacciato di chiamare la polizia. Poi un giorno la signora Rossi ha bussato alla porta con una torta. Ha scoperto che il ragazzo faceva i turni di notte e non aveva idea che i muri fossero così sottili. Se gli avesse parlato prima, si sarebbero potuti evitare mesi di stress.
+E For months, the Rossis argued with their new neighbours about noise. The music started at midnight and didn't stop until three. They left notes, complained to the landlord and even threatened to call the police. Then one day Mrs Rossi knocked on the door with a cake. She discovered that the young man worked night shifts and had no idea the walls were so thin. If she had talked to him earlier, months of stress could have been avoided.
+I Per mesi i Rossi hanno litigato con i nuovi vicini per il rumore. La musica iniziava a mezzanotte e non finiva fino alle tre. Avevano lasciato biglietti, si erano lamentati con il padrone di casa e avevano persino minacciato di chiamare la polizia. Poi un giorno la signora Rossi ha bussato alla porta con una torta. Ha scoperto che il ragazzo faceva i turni di notte e non aveva idea che i muri fossero così sottili. Se gli avesse parlato prima, si sarebbero potuti evitare mesi di stress.
 F خانوادهٔ روسی ماه‌ها با همسایه‌های جدیدشان سر سروصدا دعوا داشتند. موسیقی نیمه‌شب شروع می‌شد و تا ساعت سه قطع نمی‌شد. یادداشت گذاشتند، به صاحب‌خانه شکایت کردند و حتی تهدید کردند که به پلیس زنگ می‌زنند. بعد یک روز خانم روسی با یک کیک در خانه‌شان را زد. فهمید که مرد جوان شیفت شب کار می‌کند و اصلاً نمی‌دانست دیوارها این‌قدر نازک‌اند. اگر زودتر با او صحبت کرده بود، می‌شد از ماه‌ها استرس جلوگیری کرد.
 ? When did the music usually start?|At midnight|At ten|In the afternoon
 ? What did Mrs Rossi bring?|A cake|A letter from the police|Flowers
@@ -397,7 +397,7 @@ F فرید در چهل‌وپنج سالگی تصمیم گرفت کار امنش
 ? What does Farid wish?|That he had done it earlier|That he had stayed at the bank|That he had more money
 > Is there something you wish you had done differently?|C'è qualcosa che vorresti aver fatto diversamente?|چیزی هست که کاش جور دیگری انجامش داده بودی؟|I wish I had started learning English earlier, when I was at school.
 =r_character|5|Carattere e modi di fare|🧩|Introverts at work
-E For a long time, offices were designed for outgoing people: open spaces, endless meetings, team-building days. Yet roughly a third of us are introverts, who recharge by being alone rather than with others. Being introverted isn't the same as being shy; many introverts are confident speakers. They simply prefer deep conversations to small talk, and they often do their best thinking in silence. Had companies understood this earlier, they might have kept some of their most thoughtful employees.
+E For a long time, offices were designed for outgoing people: open spaces, endless meetings, team-building days. Yet roughly a third of us are introverts, who recharge by being alone rather than with others. Being introverted isn't the same as being shy; many introverts are confident speakers. They simply prefer deep conversations to small talk, and they often do their best thinking in silence. If companies had understood this earlier, they might have kept some of their most thoughtful employees.
 I Per molto tempo gli uffici sono stati progettati per le persone estroverse: open space, riunioni infinite, giornate di team building. Eppure circa un terzo di noi è introverso, cioè si ricarica stando da solo piuttosto che con gli altri. Essere introversi non è la stessa cosa che essere timidi; molti introversi parlano in pubblico con sicurezza. Semplicemente preferiscono le conversazioni profonde alle chiacchiere di circostanza, e spesso pensano meglio nel silenzio. Se le aziende l'avessero capito prima, avrebbero potuto tenersi alcuni dei loro dipendenti più riflessivi.
 F مدت‌ها دفترهای کار برای آدم‌های برون‌گرا طراحی می‌شدند: فضاهای باز، جلسه‌های بی‌پایان، روزهای تیم‌سازی. با این حال حدود یک‌سوم ما درون‌گرا هستیم، یعنی با تنها بودن انرژی می‌گیریم نه با بودن کنار دیگران. درون‌گرا بودن با خجالتی بودن یکی نیست؛ بسیاری از درون‌گراها با اعتمادبه‌نفس صحبت می‌کنند. فقط گفت‌وگوی عمیق را به گپ‌های معمولی ترجیح می‌دهند و اغلب در سکوت بهتر فکر می‌کنند. اگر شرکت‌ها زودتر این را فهمیده بودند، شاید بعضی از متفکرترین کارمندانشان را از دست نمی‌دادند.
 ? How do introverts recharge?|By being alone|By meeting people|By working more

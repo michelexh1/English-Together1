@@ -1023,4 +1023,6 @@ Scopri come aiutarci => ببین چطور می‌توانی کمک کنی
 No grazie => نه، ممنون
 Complimenti per il livello {l}! => تبریک برای سطح {l}!
 {n} giorni di fila: bravissimo! => {n} روز پشت سر هم: آفرین!
+Nel livello {l} ci sono lezioni nuove da fare: {n} => در سطح {l} درس‌های جدیدی برای انجام هست: {n}
+Vai => برو به
 `.trim().split('\n').forEach(l => { const i = l.indexOf(' => '); if (i > 0) FA[l.slice(0, i)] = l.slice(i + 4); });

@@ -2,21 +2,21 @@
 // parole: inglese | italiano | farsi | esempio — frasi: inglese | italiano | farsi
 const A1_CATS = [{ id: 'first', icon: '👋', name: 'Primi passi', lv: 0 }];
 const A1_WORDS = `
-hello|ciao, salve|سلام|Hello, my name is Sara.
+hello|ciao, salve|سلام|Hello, I'm Sara.
 goodbye|arrivederci|خداحافظ|Goodbye, see you tomorrow!
 please|per favore|لطفاً|A coffee, please.
 thank you|grazie|متشکرم، ممنون|Thank you for the gift.
 sorry|scusa, mi dispiace|ببخشید، متأسفم|Sorry, I'm late.
-yes|sì|بله، آره|Yes, I like it.
+yes|sì|بله، آره|Yes, I'm ready.
 no|no|نخیر|No, thank you.
 excuse me|mi scusi|ببخشید (برای صدا زدن)|Excuse me, where is the station?
-welcome|benvenuto|خوش آمدی|Welcome to our house!
-OK|va bene|باشه|OK, let's go.
+welcome|benvenuto|خوش آمدی|Welcome to Italy!
+OK|va bene|باشه|OK, thank you!
 I|io|من|I am Italian.
 you|tu, voi|تو، شما|Are you tired?
-he|lui|او (مرد)|He is my brother.
+he|lui|او (مرد)|He is a student.
 she|lei|او (زن)|She is a teacher.
-we|noi|ما|We live in Rome.
+we|noi|ما|We are Italian.
 they|loro|آن‌ها|They are at home.
 my|mio, mia|مال من|This is my bag.
 your|tuo, tua|مال تو|Is this your phone?
@@ -27,7 +27,7 @@ this|questo|این|This is my friend.
 that|quello|آن|That house is very big.
 these|questi|این‌ها|These shoes are new.
 those|quelli|آن‌ها (اشاره به دور)|Those apples are good.
-be|essere|بودن|I want to be a doctor.
+be|essere|بودن|It's nice to be here.
 have|avere|داشتن|I have a sister.
 can|potere, sapere (fare)|توانستن|I can swim.
 go to bed|andare a letto|به رختخواب رفتن|I go to bed at eleven.
@@ -42,28 +42,28 @@ cut|tagliare|بریدن|Cut the bread, please.
 show|mostrare|نشان دادن|Show me your photos.
 go out|uscire|بیرون رفتن|We go out on Saturday night.
 come back|tornare|برگشتن|Come back soon!
-zero|zero|صفر|My phone number starts with zero.
-one|uno|یک|I have one brother.
+zero|zero|صفر|It's zero degrees today.
+one|uno|یک|One coffee, please.
 two|due|دو|Two coffees, please.
-three|tre|سه|We have three children.
-four|quattro|چهار|The table has four chairs.
-five|cinque|پنج|I work five days a week.
-six|sei|شش|I get up at six.
-seven|sette|هفت|A week has seven days.
-eight|otto|هشت|The shop opens at eight.
-nine|nove|عدد نُه|The film starts at nine.
-ten|dieci|ده|It costs ten euros.
+three|tre|سه|Three teas, please.
+four|quattro|چهار|My son is four.
+five|cinque|پنج|It's five o'clock.
+six|sei|شش|It's six o'clock.
+seven|sette|هفت|My daughter is seven.
+eight|otto|هشت|It's eight o'clock.
+nine|nove|عدد نُه|The film is at nine.
+ten|dieci|ده|It's ten euros.
 eleven|undici|یازده|My son is eleven.
-twelve|dodici|دوازده|A year has twelve months.
-fifteen|quindici|پانزده|Wait fifteen minutes, please.
+twelve|dodici|دوازده|It's twelve o'clock.
+fifteen|quindici|پانزده|My cousin is fifteen.
 twenty|venti|بیست|She is twenty years old.
-thirty|trenta|سی|April has thirty days.
+thirty|trenta|سی|My teacher is thirty.
 fifty|cinquanta|پنجاه|My father is fifty.
-hundred|cento|صد|It costs a hundred euros.
-thousand|mille|هزار|A thousand people live in this village.
+hundred|cento|صد|It's a hundred euros.
+thousand|mille|هزار|It's a thousand euros.
 first|primo|اول|This is my first time in London.
-second|secondo|دوم|Take the second street on the left.
-third|terzo|سوم|We live on the third floor.
+second|secondo|دوم|This is my second coffee.
+third|terzo|سوم|This is the third lesson.
 half|metà, mezzo|نصف، نیم|Half a kilo of apples, please.
 red|rosso|قرمز|I love your red dress.
 blue|blu, azzurro|آبی|The sky is blue today.
@@ -73,7 +73,7 @@ black|nero|سیاه، مشکی|I have a black cat.
 white|bianco|سفید|Snow is white.
 brown|marrone|قهوه‌ای|He has brown eyes.
 pink|rosa (colore)|صورتی|She has a pink bag.
-orange|arancione, arancia|نارنجی، پرتقال|I'd like an orange juice.
+orange|arancione, arancia|نارنجی، پرتقال|This bag is orange.
 grey|grigio|خاکستری|The sky is grey this morning.
 colour|colore|رنگ|What colour is your car?
 Monday|lunedì|دوشنبه|I start work on Monday.
@@ -92,7 +92,7 @@ June|giugno|ژوئن|School finishes in June.
 July|luglio|ژوئیه|It's very hot in July.
 August|agosto|اوت|Many shops close in August.
 September|settembre|سپتامبر|School starts in September.
-October|ottobre|اکتبر|It often rains in October.
+October|ottobre|اکتبر|It's cold and rainy in October.
 November|novembre|نوامبر|November is cold and grey.
 December|dicembre|دسامبر|Christmas is in December.
 spring|primavera|بهار|Flowers grow in spring.
@@ -107,19 +107,19 @@ grandfather|nonno|پدربزرگ|My grandfather is ninety.
 uncle|zio|عمو، دایی|My uncle lives in Milan.
 aunt|zia|عمه، خاله|My aunt has two dogs.
 cousin|cugino, cugina|پسرعمو، دخترخاله، …|My cousin is my best friend.
-boy|ragazzo, bambino|پسر|The boy is playing football.
-girl|ragazza, bambina|دختر|The girl has long hair.
+boy|ragazzo, bambino|پسر|The boy is five years old.
+girl|ragazza, bambina|دختر|The girl is very nice.
 teacher|insegnante|معلم|My teacher is very kind.
 student|studente|دانش‌آموز، دانشجو|I am a student.
 face|viso|صورت|Wash your face.
 nose|naso|بینی|My nose is cold.
 mouth|bocca|دهان|Open your mouth, please.
 ear|orecchio|گوش|My ear hurts.
-arm|braccio|بازو|He broke his arm.
-leg|gamba|ساق پا|My leg hurts after running.
+arm|braccio|بازو|My arm hurts.
+leg|gamba|ساق پا|My leg hurts today.
 foot|piede|پا، کف پا|My foot is cold.
 tooth|dente|دندان|I have a bad tooth.
-finger|dito|انگشت|I cut my finger.
+finger|dito|انگشت|My finger hurts.
 body|corpo|بدن|Sport is good for your body.
 banana|banana|موز|I eat a banana every morning.
 tomato|pomodoro|گوجه‌فرنگی|I need tomatoes for the sauce.
@@ -128,7 +128,7 @@ soup|zuppa|سوپ|This soup is very hot.
 juice|succo|آبمیوه|A glass of juice, please.
 wine|vino|شراب|Red wine or white wine?
 beer|birra|آبجو|Two beers, please.
-cake|torta|کیک|I made a cake for your birthday.
+cake|torta|کیک|This cake is for you.
 pizza|pizza|پیتزا|Let's order a pizza tonight.
 pasta|pasta|ماکارونی، پاستا|Italians eat a lot of pasta.
 salad|insalata|سالاد|A green salad, please.
@@ -151,17 +151,17 @@ stairs|scale|پله‌ها|Take the stairs, the lift is broken.
 flat|appartamento|آپارتمان|Our flat has two bedrooms.
 box|scatola|جعبه|Put the books in the box.
 clock|orologio (da muro)|ساعت دیواری|The clock in the kitchen is slow.
-pen|penna|خودکار|Can I use your pen?
+pen|penna|خودکار|I need a pen.
 paper|carta|کاغذ|I need a piece of paper.
 desk|scrivania|میز تحریر|My computer is on the desk.
-trousers|pantaloni|شلوار|These trousers are too long.
-jeans|jeans|شلوار جین|I usually wear jeans.
+trousers|pantaloni|شلوار|These trousers are very long.
+jeans|jeans|شلوار جین|I wear jeans at the weekend.
 skirt|gonna|دامن|She has a red skirt.
 T-shirt|maglietta|تی‌شرت|It's hot: wear a T-shirt.
 hat|cappello|کلاه|Take a hat, it's sunny.
 jacket|giacca|کاپشن، کت|Take your jacket, it's cold.
 socks|calzini|جوراب|I need new socks.
-glasses|occhiali|عینک|I can't read without my glasses.
+glasses|occhiali|عینک|My glasses are on the table.
 supermarket|supermercato|سوپرمارکت|I go to the supermarket on Saturday.
 restaurant|ristorante|رستوران|Let's go to a restaurant tonight.
 museum|museo|موزه|The museum is closed on Monday.
@@ -186,9 +186,9 @@ sunny|soleggiato|آفتابی|It's sunny today.
 cloudy|nuvoloso|ابری|It's cloudy and grey.
 windy|ventoso|بادی، طوفانی|It's very windy today.
 rainy|piovoso|بارانی|I don't like rainy days.
-bird|uccello|پرنده|A bird is singing in the garden.
+bird|uccello|پرنده|There is a bird in the garden.
 horse|cavallo|اسب|Can you ride a horse?
-cow|mucca|گاو|The cow is eating grass.
+cow|mucca|گاو|The cow eats grass.
 mouse|topo|موش|There is a mouse in the kitchen!
 rabbit|coniglio|خرگوش|My daughter has a white rabbit.
 what|cosa, che cosa|چه، چی|What is your name?
@@ -201,7 +201,7 @@ on|su, sopra|روی|The book is on the table.
 under|sotto|زیر|The cat is under the bed.
 next to|accanto a|کنار|The bank is next to the station.
 behind|dietro|پشت|The garden is behind the house.
-in front of|davanti a|جلوی|I'll wait in front of the cinema.
+in front of|davanti a|جلوی|The bus stop is in front of the cinema.
 between|tra, fra|بین|The shop is between the bank and the bar.
 from|da (provenienza)|از|I am from Italy.
 to|a, verso|به|I go to work by bus.
@@ -209,11 +209,11 @@ at|a (ora, luogo)|در (زمان یا مکان)|See you at seven.
 and|e|و|Tea and milk, please.
 there is|c'è|هست، وجود دارد|There is a bank near here.
 there are|ci sono|هستند، وجود دارند|There are two beds in the room.
-Italy|Italia|ایتالیا|I live in Italy.
+Italy|Italia|ایتالیا|Rome is in Italy.
 Iran|Iran|ایران|She is from Iran.
-Italian|italiano|ایتالیایی|I speak Italian.
-Persian|persiano (farsi)|فارسی|She speaks Persian.
-English|inglese|انگلیسی|We are learning English together.
+Italian|italiano|ایتالیایی|My friend is Italian.
+Persian|persiano (farsi)|فارسی|My teacher is Persian.
+English|inglese|انگلیسی|This is my English book.
 `;
 const A1_PHRASES = `
 Hi, how are you?|Ciao, come stai?|سلام، حالت چطوره؟

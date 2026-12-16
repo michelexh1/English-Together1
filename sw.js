@@ -1,5 +1,5 @@
 // generato da build_telefono.py: non modificare a mano
-const V = 'et-20261215-202150';
+const V = 'et-20261216-205226';
 const FILES = [
 "./",
 "app.js",
