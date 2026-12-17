@@ -350,6 +350,75 @@ function addToReview(key) {
   save();
 }
 
+// ================= parole aggiunte a mano =================
+// P.mine = [{ k: chiave, at: quando, en, m }]: en e m (significato) solo per le parole che l'app non ha
+function loadMine() { // le parole scritte dall'utente esistono solo nel suo profilo
+  Object.keys(ITEM).forEach(k => { if (ITEM[k].mine) delete ITEM[k]; });
+  (P?.mine || []).forEach(x => { if (x.m) ITEM[x.k] = { key: x.k, type: 'w', en: x.en, it: x.m, fa: x.m, lv: 0, i: 0, ex: '', blank: null, mine: true }; });
+}
+const mineList = () => (P.mine || []).filter(x => ITEM[x.k]).map(x => ITEM[x.k]);
+// tutto quello che può tornare nel ripasso: parole fino al tuo livello, frasi, e quelle aggiunte a mano (anche di livelli più alti)
+const revPool = () => [...wordPool(), ...PHRASES, ...mineList().filter(x => x.mine || (x.type === 'w' && x.lv > P.level))];
+// «Ripassale»: prima le parole aggiunte a mano (da più tempo non viste), poi quelle che sbagli di più
+function reviewList() {
+  const mine = mineList().map(x => [x.key, P.cards[x.key]]).filter(([, c]) => c && !c.known).sort((a, b) => (a[1].last || 0) - (b[1].last || 0)), has = new Set(mine.map(([k]) => k));
+  return [...mine, ...myHardList().filter(([k]) => !has.has(k))];
+}
+function addMine(en, m) { // m vuoto = parola che l'app ha già
+  en = en.trim().replace(/\s+/g, ' '); m = (m || '').trim().replace(/\s+/g, ' ');
+  const own = m ? null : findApp(en); if (!m && !own) return null;
+  const k = own ? own.key : 'm:' + en.toLowerCase();
+  P.mine = [m ? { k, at: Date.now(), en, m } : { k, at: Date.now() }, ...(P.mine || []).filter(x => x.k !== k)];
+  loadMine(); addToReview(k); delete P.cards[k].known; save(); return ITEM[k];
+}
+function delMine(k) {
+  const own = ITEM[k] && ITEM[k].mine, c = P.cards[k];
+  P.mine = (P.mine || []).filter(x => x.k !== k);
+  if (c && (own || (!c.r && !c.w))) delete P.cards[k]; // una parola dell'app già studiata tiene i suoi progressi
+  loadMine(); save();
+}
+const findApp = s => { const n = norm(s); return n ? [...WORDS, ...PHRASES].find(x => norm(x.en) === n) : null; };
+function suggestApp(s) { // cerca in inglese e nel significato
+  const n = norm(s), q = s.trim().toLowerCase(); if (q.length < 2) return [];
+  const sc = x => { const e = norm(x.en), m = mean(x).toLowerCase(); return n && e === n ? 0 : m.split(/\s*[,;،]\s*/).includes(q) ? 1 : n && e.startsWith(n) ? 2 : m.startsWith(q) ? 3 : x.type === 'p' && n.length > 3 && e.includes(n) ? 5 : 9; };
+  const seen = new Set(), all = [...WORDS, ...PHRASES].map(x => [sc(x), x]).filter(([k]) => k < 9), some = all.some(([k]) => k < 5);
+  return all.filter(([k]) => k < 5 || !some) // le frasi che contengono la parola solo se non c'è di meglio
+   .sort((a, b) => a[0] - b[0] || a[1].en.length - b[1].en.length).map(([, x]) => x).filter(x => !seen.has(x.key) && seen.add(x.key)).slice(0, 5);
+}
+function mineModal() {
+  const m = modal(`<h2>➕ ${t('Aggiungi parole da ripassare')}</h2>
+    <div class="formgrid"><label class="wide">${t('Parola o frase in inglese')}<input class="txt" id="mw" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></label>
+      <div class="wide minesug" id="ms"><span class="muted">${t('Se non sai come si dice, scrivila nella tua lingua: la cerco tra le parole dell\'app.')}</span></div>
+      <label class="wide">${t('Cosa significa')}<input class="txt" id="mm" dir="auto" autocomplete="off" maxlength="120" placeholder="${t('Solo se la parola non è tra quelle proposte')}"></label></div>
+    <div class="feedback" id="mf"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn primary" id="ma">➕ ${t('Aggiungi')}</button></div><div id="ml"></div>`);
+  const w = m.querySelector('#mw'), tr = m.querySelector('#mm'), fb = m.querySelector('#mf'), sug = m.querySelector('#ms'), hint = sug.innerHTML;
+  const say = (txt, ok) => { fb.className = 'feedback ' + (ok ? 'ok' : 'ko'); fb.innerHTML = txt; };
+  const home = () => { const c = $('.hardmini'); if (c) { c.outerHTML = hardMini(); candify($('.hardmini')); } };
+  const list = () => {
+    const xs = mineList();
+    m.querySelector('#ml').innerHTML = xs.length ? `<h3 style="margin:14px 0 8px">✍️ ${t('Le tue parole')} (${xs.length})</h3><div class="plist minelist">${xs.map(x => `<div class="prow"><div style="min-width:0;flex:1"><div class="en" dir="ltr">${esc(x.en)}</div><div class="it" dir="auto">${esc(mean(x))}</div></div><span class="st">${P.cards[x.key]?.known ? '✅ ' : ''}<button class="btn ghost sm" data-del="${esc(x.key)}" title="${t('Togli dalla lista')}" aria-label="${t('Togli dalla lista')}">🗑️</button></span></div>`).join('')}</div>` : '';
+    m.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { delMine(b.dataset.del); list(); home(); });
+    candify(m.querySelector('#ml'));
+  };
+  const add = (en, mm) => {
+    const x = addMine(en, mm); if (!x) return false;
+    sfx('ok'); say('✓ ' + t('Aggiunta: {w}', { w: E(x.en) + ' = ' + M(mean(x)) }), true); w.value = tr.value = ''; sug.innerHTML = hint; list(); home(); w.focus(); return true;
+  };
+  w.oninput = () => {
+    fb.textContent = ''; const xs = suggestApp(w.value);
+    sug.innerHTML = xs.length ? xs.map((x, i) => `<button class="btn sm" data-s="${i}">➕ <span dir="ltr">${esc(x.en)}</span> · <span class="muted" dir="auto">${esc(mean(x))}</span></button>`).join('') : w.value.trim().length < 2 ? hint : `<span class="muted">${t('Questa non è nell\'app: scrivi tu cosa significa.')}</span>`;
+    candify(sug); sug.querySelectorAll('[data-s]').forEach(b => b.onclick = () => add(xs[+b.dataset.s].en, ''));
+  };
+  const go_ = () => {
+    if (!w.value.trim()) { say(t('Scrivi prima la parola.')); return w.focus(); }
+    if (!/[a-z]/i.test(w.value)) { say(t('Qui serve la parola in inglese.')); return w.focus(); }
+    if (!add(w.value, tr.value)) { say(t('Scrivi anche cosa significa.')); tr.focus(); }
+  };
+  m.querySelector('#ma').onclick = go_; w.onkeydown = tr.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go_(); } };
+  list(); w.focus();
+}
+
 // ================= valori derivati =================
 const learnedOf = (p, type) => Object.entries(p.cards).filter(([k, c]) => c.box >= 3 && (!type || k[0] === type)).length;
 const learned = type => learnedOf(P, type);
@@ -1343,7 +1412,7 @@ VIEWS.profiles = () => {
 function setUiLang(l) { UI_LANG = l; localStorage.setItem('et_ui', l); go('profiles'); }
 function login(id) {
   const p = store.load(id); if (!p) return toast(t('Profilo non trovato'));
-  P = Object.assign(newProfile('', ''), p);
+  P = Object.assign(newProfile('', ''), p); loadMine();
   if (P.lastExport === undefined) P.lastExport = Date.now(); // profili creati prima di questa versione
   const d = today(); P.newLog = { [d]: P.newLog?.[d] || 0 };
   localStorage.setItem('et_last', id); save(); checkBadges();
@@ -1372,7 +1441,7 @@ VIEWS.createName = () => {
   </div></div>`);
   $$('.avatars button').forEach(b => b.onclick = () => { av = b.dataset.a; $$('.avatars button').forEach(x => x.classList.toggle('sel', x === b)); });
   $$('.varbtn').forEach(b => b.onclick = () => { var_ = b.dataset.v; $$('.varbtn').forEach(x => x.classList.toggle('sel', x === b)); });
-  const ok = () => { const n = $('#nm').value.trim(); if (!n) return toast(t('Scrivi il tuo nome')); P = newProfile(n, av, UI_LANG); P.variant = var_; save(); localStorage.setItem('et_last', P.id); applyVariant(var_); loadVoices(); go('levelchoice'); };
+  const ok = () => { const n = $('#nm').value.trim(); if (!n) return toast(t('Scrivi il tuo nome')); P = newProfile(n, av, UI_LANG); P.variant = var_; loadMine(); save(); localStorage.setItem('et_last', P.id); applyVariant(var_); loadVoices(); go('levelchoice'); };
   $('#ok').onclick = ok; $('#nm').onkeydown = e => { if (e.key === 'Enter') ok(); };
 };
 VIEWS.levelchoice = () => {
@@ -1519,7 +1588,7 @@ VIEWS.home = () => {
     ${todayCard(dx)}
     ${pathSection()}
     ${gramCard()}${backupTip()}${pendingDuelsTip()}
-    ${myHardList().length ? hardMini() : wotdCard()}
+    ${hardMini()}${reviewList().length ? '' : wotdCard()}
     ${unsentCard()}${P.partner ? coupleMini() : `<div class="card tip" style="cursor:pointer" onclick="go('together')">👥 ${t('Nella sezione Insieme puoi collegare il tuo partner o i tuoi amici: vedete i progressi degli altri e vi sfidate.')}</div>`}`);
 };
 
@@ -1530,7 +1599,7 @@ const TODAY_GAMES = ['mc', 'match', 'fill', 'spell', 'order', 'trans', 'hang', '
 function todayPlan() {
   if (!P.daily || P.daily.d !== today()) P.daily = { d: today(), done: {} };
   const D = P.daily.done, steps = [];
-  const pool = wordPool(), due = dueCount([...pool, ...PHRASES]), nw = newAvail(pool);
+  const pool = wordPool(), due = dueCount(revPool()), nw = newAvail(pool);
   steps.push({ id: 'review', icon: '🧠', name: t('Ripasso'), done: !!D.review || !(due + nw),
     info: D.review ? t('Fatto!') : due + nw ? t('{a} da ripassare · {b} nuove', { a: due, b: nw }) : t('Niente da ripassare oggi'), go: () => go('review') });
   const lv = P.level, nx = nextLesson(lv);
@@ -1564,10 +1633,10 @@ function todayCard(dx) {
 }
 
 function hardMini() {
-  const hard = myHardList();
-  return `<div class="card hardmini"><div class="spread"><div style="min-width:0"><b>🆘 ${t('Le parole che sbagli di più')}</b>
-    <div class="muted" dir="ltr">${hard.slice(0, 4).map(([k]) => esc(ITEM[k].en)).join(' · ')}${hard.length > 4 ? ' …' : ''}</div></div>
-    <button class="btn primary sm" onclick="reviewHard()">🧠 ${t('Ripassale')} (${Math.min(hard.length, SESSION)})</button></div></div>`;
+  const ls = reviewList(), mine = mineList().length;
+  return `<div class="card hardmini"><div style="min-width:0"><b>🆘 ${mine || !ls.length ? t('Parole da ripassare') : t('Le parole che sbagli di più')}</b>
+    <div class="muted" ${ls.length ? 'dir="ltr"' : 'dir="auto"'}>${ls.length ? ls.slice(0, 4).map(([k]) => esc(ITEM[k].en)).join(' · ') + (ls.length > 4 ? ' …' : '') : t('Aggiungi tu quelle che vuoi ricordare')}</div></div>
+    <div class="row">${ls.length ? `<button class="btn primary sm" onclick="reviewHard()">🧠 ${t('Ripassale')} (${Math.min(ls.length, SESSION)})</button>` : ''}<button class="btn sm" onclick="mineModal()">➕ ${t('Aggiungi parole')}</button></div></div>`;
 }
 function wordOfDay() { const pool = wordPool(); let h = 7; for (const c of today()) h = (h * 31 + c.charCodeAt(0)) >>> 0; return pool[h % pool.length]; }
 function wotdCard() {
@@ -1602,7 +1671,7 @@ function buildQueue(pool, newPool, extra = 0) {
   return q;
 }
 VIEWS.review = (extra = 0) => {
-  const q = buildQueue([...wordPool(), ...PHRASES], wordPool(), extra).slice(0, SESSION);
+  const q = buildQueue(revPool(), wordPool(), extra).slice(0, SESSION);
   if (!q.length) {
     return html(`<div class="play"><div class="card result"><div class="emo">🌟</div><h1>${t('Niente da ripassare adesso')}</h1>
       <p class="muted">${t('Hai fatto tutto il ripasso di oggi. Le prossime parole torneranno nei prossimi giorni.')}</p>
@@ -1637,7 +1706,7 @@ function flashSession(queue, title, back, exercise) {
     html(`<div class="play"><div class="playhead"><button class="btn ghost" onclick="go('${back}')">${BACK()} ${t('Esci')}</button><b>${title}</b><span class="muted">${S.i + 1}/${S.q.length}</span></div>
       <div class="progress"><div style="width:${S.i / S.q.length * 100}%"></div></div>
       <div class="card flash">
-        <div>${cur.isNew ? `<span class="tag new">${t('Nuova')}</span>` : ''} <span class="tag" style="background:${LEVELS[it.lv].color}22;color:${LEVELS[it.lv].color}">${LEVELS[it.lv].code}</span></div>
+        <div>${cur.isNew ? `<span class="tag new">${t('Nuova')}</span>` : ''} ${it.mine ? `<span class="tag">✍️ ${t('Aggiunta da te')}</span>` : `<span class="tag" style="background:${LEVELS[it.lv].color}22;color:${LEVELS[it.lv].color}">${LEVELS[it.lv].code}</span>`}</div>
         ${front}
         ${S.flip ? `<hr>${backSide}${ex}` : ''}
       </div>
@@ -1670,7 +1739,7 @@ function flashSession(queue, title, back, exercise) {
     const tot = S.ok + S.ko;
     html(`<div class="play"><div class="card result"><div class="emo">${S.ko === 0 ? '🏆' : '💪'}</div><h1>${t('Ripasso completato!')}</h1>
       <div class="score">+${S.xp} XP</div><p class="muted">${t('{a} giuste su {b}', { a: S.ok, b: tot })} · ${t('{n} parole e frasi imparate', { n: learned() })}</p>
-      <div class="row" style="justify-content:center;margin-top:18px">${todayNext()}${back === 'home' && (dueCount([...wordPool(), ...PHRASES]) + newAvail(wordPool())) ? `<button class="btn primary" onclick="REVIEW_GO=1;go('review')">▶️ ${t('Continua il ripasso')} (${Math.min(SESSION, dueCount([...wordPool(), ...PHRASES]) + newAvail(wordPool()))})</button>` : ''}
+      <div class="row" style="justify-content:center;margin-top:18px">${todayNext()}${back === 'home' && (dueCount(revPool()) + newAvail(wordPool())) ? `<button class="btn primary" onclick="REVIEW_GO=1;go('review')">▶️ ${t('Continua il ripasso')} (${Math.min(SESSION, dueCount(revPool()) + newAvail(wordPool()))})</button>` : ''}
       ${exercise ? `<button class="btn primary" id="exgo">✏️ ${t('Esercitati su queste frasi')}</button>` : ''}
       <button class="btn ${back === 'home' || exercise ? '' : 'primary'}" onclick="go('home')">🏠 ${t('Home')}</button>
       <button class="btn" onclick="go('games')">🎮 ${t('Ora un gioco')}</button></div></div></div>`);
@@ -2671,7 +2740,7 @@ function barChart(map, color, unit) {
 const tile = (big, small) => `<div class="newstile"><b>${big}</b><span>${small}</span></div>`;
 function hardList(p) { return Object.entries(p.cards || {}).filter(([k, c]) => c.w > 0 && c.box < 3).sort((a, b) => b[1].w - a[1].w).slice(0, 10).map(([k, c]) => ({ k, w: c.w })); }
 VIEWS.stats = () => VIEWS.profile(); // ora è tutto nel Profilo
-function reviewHard() { const q = myHardList().slice(0, SESSION).map(([k]) => ({ item: ITEM[k] })); q.hard = true; flashSession(q, t('Parole difficili'), currentView === 'home' ? 'home' : 'profile'); }
+function reviewHard() { const q = reviewList().slice(0, SESSION).map(([k]) => ({ item: ITEM[k] })); if (!q.length) return; q.hard = true; flashSession(q, t(mineList().length ? 'Parole da ripassare' : 'Parole difficili'), currentView === 'home' ? 'home' : 'profile'); }
 
 // ================= tema scuro =================
 function applyTheme() {
@@ -3515,7 +3584,7 @@ VIEWS.profile = () => {
     <div class="card"><h2>🧠 ${t('Le tue carte')}</h2><p>${t('{a} in studio · {b} imparate', { a: cards.length, b: learned() })} · ${t('{n} frasi imparate', { n: learned('p') })}</p>
       <p>🎯 ${acc} ${t('risposte giuste')} · ${t('{a} carte ripassate · {b} quiz perfetti', { a: P.stats.reviews, b: P.stats.perfect })}</p>
       <p class="muted">${t('Una parola è "imparata" quando l\'hai indovinata più volte a giorni di distanza.')}</p></div>
-    <div class="card"><div class="spread"><h2>🆘 ${t('Le parole che sbagli di più')}</h2>${hard.length ? `<button class="btn primary" onclick="reviewHard()">🧠 ${t('Ripassale ora')}</button>` : ''}</div>
+    <div class="card"><div class="spread"><h2>🆘 ${t('Le parole che sbagli di più')}</h2><div class="row"><button class="btn" onclick="mineModal()">➕ ${t('Aggiungi parole')}</button>${hard.length ? `<button class="btn primary" onclick="reviewHard()">🧠 ${t('Ripassale ora')}</button>` : ''}</div></div>
       ${hard.length ? `<div class="plist">${hard.map(([k, c]) => { const x = ITEM[k];
         return `<div class="prow">${sayBtn(x.en)}<div><div class="en" dir="ltr">${esc(x.en)}</div><div class="it" dir="auto">${esc(mean(x))}</div></div><span class="st"><span class="res l">✗ ${c.w}</span> <span class="res w">✓ ${c.r}</span></span></div>`; }).join('')}</div>`
         : `<p class="muted">${t("Ancora nessun errore registrato. Gioca un po' e torna qui!")}</p>`}</div>
@@ -3576,7 +3645,7 @@ VIEWS.settings = () => {
   $('#svn').onclick = () => { const n = $('#nm').value.trim(); if (n) { P.name = n; save(); toast(t('Salvato')); stay(); } };
 
 };
-const APP_VERSION = '1.13.0', APP_DATE = '2026-12-17'; // aggiornati da build_telefono.py
+const APP_VERSION = '1.14.0', APP_DATE = '2026-12-17'; // aggiornati da build_telefono.py
 const versionLabel = () => `v${APP_VERSION} · ${new Date(APP_DATE + 'T12:00').toLocaleDateString(lang() === 'fa' ? 'fa-IR' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}`;
 const APP_URL = 'https://michelexh1.github.io/English-Together1/';
 const appLink = () => location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, '') : APP_URL;
@@ -3602,7 +3671,7 @@ function resetProfile() {
   m.querySelector('#ok').onclick = () => {
     if (!armed) { armed = true; m.querySelector('#ok').textContent = '⚠️ ' + t('Sei sicuro? Premi di nuovo'); return; }
     const keep = { id: P.id, created: P.created, goal: P.goal, newPerDay: P.newPerDay, voice: P.voice, sounds: P.sounds, theme: P.theme, partner: P.partner, coupleWeekly: P.coupleWeekly, resetAt: Date.now() };
-    P = Object.assign(newProfile(P.name, P.avatar, P.lang), keep);
+    P = Object.assign(newProfile(P.name, P.avatar, P.lang), keep); loadMine();
     save(); m.remove(); toast('🔄 ' + t('Progressi azzerati: si riparte!')); go('levelchoice');
   };
 }

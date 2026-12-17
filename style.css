@@ -674,6 +674,11 @@ html.dark .tchip.done { background: rgba(34,197,94,.18); color: #86efac; }
 .hardmini { padding: 12px 14px; }
 .hardmini .muted { font-size: .85rem; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hardmini .btn { flex: none; }
+.hardmini .row { margin-top: 10px; }
+.minesug { display: flex; flex-wrap: wrap; gap: 6px; font-size: .9rem; }
+.minesug .btn { max-width: 100%; white-space: normal; text-align: start; }
+.minelist { max-height: 34vh; overflow-y: auto; }
+.minelist .st { flex: none; }
 /* parola selezionata: fondo chiaro anche col tema scuro, quindi scritta scura */
 .mbtn.sel, .avatars button.sel { color: #1a1d29; }
 .lessons .unit { grid-column: 1 / -1; margin: 10px 0 -2px; font-size: .92rem; color: var(--c); border-bottom: 1px solid var(--line); padding-bottom: 5px; }
