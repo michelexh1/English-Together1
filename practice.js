@@ -720,31 +720,41 @@ I used to live near the sea.|Una volta vivevo vicino al mare.|قبلاً نزد�
 Where did you use to work?|Dove lavoravi prima?|قبلاً کجا کار می‌کردی؟
 She didn't use to drink coffee.|Prima non beveva caffè.|قبلاً قهوه نمی‌خورد.
 We used to write letters.|Una volta scrivevamo lettere.|قبلاً نامه می‌نوشتیم.
-I'm used to getting up early now.|Ormai sono abituato ad alzarmi presto.|دیگر به زود بیدار شدن عادت کرده‌ام.
+A|What did you use to do as a child?|Di' una cosa che facevi da bambino.|بگو در کودکی چه کار می‌کردی.|I used to|I used to play in the garden every day.
+A||Di' che una volta non ti piaceva il caffè.|بگو قبلاً قهوه دوست نداشتی.|didn't use to;coffee|I didn't use to like coffee.
 #pastperf
 The train had already left when I arrived.|Il treno era già partito quando sono arrivato.|وقتی رسیدم قطار رفته بود.
 I had never seen snow before.|Non avevo mai visto la neve prima.|تا آن موقع برف ندیده بودم.
 She was sad because she had lost her ring.|Era triste perché aveva perso l'anello.|ناراحت بود چون انگشترش را گم کرده بود.
 Had you met him before the party?|Lo avevi conosciuto prima della festa?|قبل از مهمانی او را دیده بودی؟
 I couldn't get in because I had forgotten the keys.|Non potevo entrare perché avevo dimenticato le chiavi.|نمی‌توانستم وارد شوم چون کلیدها را فراموش کرده بودم.
+A|Why were you sad?|Di' che eri triste perché avevi perso il telefono.|بگو ناراحت بودی چون گوشی‌ات را گم کرده بودی.|had lost;phone|I was sad because I had lost my phone.
+A||Di' che il treno era già partito.|بگو قطار قبلاً رفته بود.|train;had already left/had left|The train had already left.
 #cond2
 If I were you, I would call her.|Se fossi in te, la chiamerei.|اگر جای تو بودم، به او زنگ می‌زدم.
 What would you do if you won a lot of money?|Cosa faresti se vincessi molti soldi?|اگر پول زیادی می‌بردی چه می‌کردی؟
 If we had a car, we could go to the lake.|Se avessimo una macchina, potremmo andare al lago.|اگر ماشین داشتیم، می‌توانستیم به دریاچه برویم.
 I wouldn't say that if I were you.|Al posto tuo non lo direi.|اگر جای تو بودم این را نمی‌گفتم.
 Where would you live if you could choose?|Dove vivresti se potessi scegliere?|اگر می‌توانستی انتخاب کنی، کجا زندگی می‌کردی؟
+A|What would you do if you were rich?|Di' cosa faresti se fossi ricco.|بگو اگر پولدار بودی چه می‌کردی.|I'd/I would|If I were rich, I'd travel around the world.
+A||Di' a un amico: al posto tuo aspetterei.|به دوستت بگو: اگر جای تو بودم صبر می‌کردم.|if I were you;wait|If I were you, I'd wait.
 #reported
 He told me he didn't like his job.|Mi ha detto che non gli piaceva il suo lavoro.|به من گفت کارش را دوست ندارد.
-They asked me where I worked.|Mi hanno chiesto dove lavoravo.|از من پرسیدند کجا کار می‌کنم.
 My boss said we could go home.|Il mio capo ha detto che potevamo andare a casa.|رئیسم گفت می‌توانیم به خانه برویم.
 She said she was leaving.|Ha detto che stava andando via.|گفت دارد می‌رود.
-He asked if I was married.|Ha chiesto se ero sposato.|پرسید آیا ازدواج کرده‌ام.
+He said he was tired.|Ha detto che era stanco.|گفت خسته است.
+She told me she would call later.|Mi ha detto che avrebbe chiamato più tardi.|به من گفت بعداً زنگ می‌زند.
+They said they had lost the match.|Hanno detto che avevano perso la partita.|گفتند مسابقه را باخته‌اند.
+A||Racconta che Anna ha detto che era malata.|تعریف کن که آنا گفت مریض است.|said/told;was|Anna said she was ill.
+A||Racconta che Tom ti ha detto che non poteva venire.|تعریف کن که تام به تو گفت نمی‌تواند بیاید.|told me;couldn't/could not|Tom told me he couldn't come.
 #tags
 It's a beautiful day, isn't it?|È una bella giornata, vero?|روز قشنگی است، نه؟
 You speak Persian, don't you?|Parli persiano, vero?|فارسی حرف می‌زنی، نه؟
 She didn't call, did she?|Non ha chiamato, vero?|زنگ نزد، مگر نه؟
 They can swim, can't they?|Sanno nuotare, no?|شنا بلدند، مگر نه؟
 You won't forget, will you?|Non te ne dimenticherai, vero?|فراموش نمی‌کنی، نه؟
+A||Di' che fa freddo e chiedi conferma.|بگو سرد است و تأیید بخواه.|cold;isn't it|It's cold, isn't it?
+A||Di' a qualcuno che parla inglese e chiedi conferma.|به کسی بگو انگلیسی حرف می‌زند و تأیید بخواه.|English;don't you|You speak English, don't you?
 #ppc
 How long have you been studying English?|Da quanto tempo studi inglese?|چند وقت است انگلیسی می‌خوانی؟
 It's been raining all day.|È tutto il giorno che piove.|تمام روز دارد باران می‌آید.
@@ -935,7 +945,7 @@ We decided ___ the train.|to take;taking;take;took|Dopo decide: to + verbo.|بع
 The woman ___ called you is my boss.|who;which;where;whose|Una persona: who.|برای آدم: who.
 I'm not sure, but she ___ be French.|might;will;might to;is|Non sei sicuro: might.|مطمئن نیستی: might.
 I finished ___ the book last night.|reading;to read;read;reads|Dopo finish: -ing.|بعد از finish: ing.
-It's a film ___ made me cry.|that;who;where;what|Una cosa: that.|برای چیز: that.
+It's a film ___ won a big prize.|that;who;where;what|Una cosa: that.|برای چیز: that.
 If you ask her, she ___ you.|will help;helps yesterday;helped;help|If + presente, will.|if + حال، will.
 They ___ to us since Christmas.|haven't written;don't write;didn't write;aren't writing|Con since: present perfect.|با since: حال کامل.
 *z19
@@ -983,6 +993,168 @@ It's an exciting game and the kids are excited.|È una partita emozionante e i b
 He has told me an interesting story.|Mi ha raccontato una storia interessante.|داستان جالبی برایم تعریف کرده است.
 A|What are you interested in?|Di' che cosa ti interessa.|بگو به چه چیزی علاقه داری.|interested in|I'm interested in history.
 A||Di' una cosa che trovi noiosa.|چیزی را بگو که به نظرت خسته‌کننده است.|boring|I think football is boring.
+#timecl
+I'll call you when I get home.|Ti chiamerò quando arrivo a casa.|وقتی به خانه برسم به تو زنگ می‌زنم.
+As soon as it stops raining, we'll go out.|Appena smette di piovere usciremo.|به محض اینکه باران بند بیاید بیرون می‌رویم.
+We'll wait here until you come back.|Aspetteremo qui finché non torni.|تا وقتی برگردی اینجا صبر می‌کنیم.
+Will you feed the cat before you leave?|Darai da mangiare al gatto prima di partire?|قبل از رفتن به گربه غذا می‌دهی؟
+After I finish this book, I'll lend it to you.|Dopo aver finito questo libro te lo presterò.|بعد از تمام کردن این کتاب آن را به تو قرض می‌دهم.
+She'll be happy when she sees you.|Sarà felice quando ti vedrà.|وقتی تو را ببیند خوشحال می‌شود.
+A|What will you do when you get home today?|Di' cosa farai quando arriverai a casa.|بگو وقتی به خانه برسی چه می‌کنی.|when I get;I'll/will|When I get home, I'll have a shower.
+A||Di' a un amico che lo chiamerai appena sarai pronto.|به دوستت بگو به محض آماده شدن به او زنگ می‌زنی.|as soon as;call|I'll call you as soon as I'm ready.
+#ableto
+I'll be able to help you tomorrow.|Domani potrò aiutarti.|فردا می‌توانم کمکت کنم.
+We were able to find a cheap hotel.|Siamo riusciti a trovare un hotel economico.|توانستیم هتل ارزانی پیدا کنیم.
+She hasn't been able to sleep this week.|Questa settimana non è riuscita a dormire.|این هفته نتوانسته بخوابد.
+Will you be able to come on Sunday?|Potrai venire domenica?|یکشنبه می‌توانی بیایی؟
+He won't be able to drive for a month.|Non potrà guidare per un mese.|یک ماه نمی‌تواند رانندگی کند.
+I'd like to be able to speak Persian.|Vorrei saper parlare persiano.|دوست دارم بتوانم فارسی حرف بزنم.
+A||Di' che sabato non potrai venire.|بگو شنبه نمی‌توانی بیایی.|won't be able to|I won't be able to come on Saturday.
+A|What would you like to be able to do?|Di' una cosa che vorresti saper fare.|بگو دوست داری چه کاری بلد باشی.|be able to|I'd like to be able to play the piano.
+#purpose
+I went out to buy some milk.|Sono uscito per comprare del latte.|بیرون رفتم تا شیر بخرم.
+She's saving money to visit her sister.|Risparmia per andare a trovare sua sorella.|پول پس‌انداز می‌کند تا به دیدن خواهرش برود.
+Speak slowly so that I can understand you.|Parla lentamente, così ti capisco.|آهسته حرف بزن تا بفهمم.
+We left early in order to avoid the traffic.|Siamo partiti presto per evitare il traffico.|زود راه افتادیم تا به ترافیک نخوریم.
+He moved closer so that he could hear.|Si è avvicinato per poter sentire.|نزدیک‌تر آمد تا بتواند بشنود.
+Did you come here to study?|Sei venuto qui per studiare?|برای درس خواندن به اینجا آمدی؟
+A|Why are you learning English?|Di' perché impari l'inglese, usando to.|با to بگو چرا انگلیسی یاد می‌گیری.|to|I'm learning English to find a better job.
+A||Chiedi a qualcuno di parlare lentamente, così capisci.|از کسی بخواه آهسته حرف بزند تا بفهمی.|slowly;so that|Please speak slowly so that I can understand.
+#indq
+Could you tell me where the toilet is?|Può dirmi dov'è il bagno?|می‌شود بگویید دستشویی کجاست؟
+Do you know what time the bank opens?|Sai a che ora apre la banca?|می‌دانی بانک چه ساعتی باز می‌شود؟
+Do you know if there's a pharmacy near here?|Sai se c'è una farmacia qui vicino?|می‌دانی این نزدیکی داروخانه هست؟
+Could you tell me how much this costs?|Può dirmi quanto costa questo?|می‌شود بگویید این چند است؟
+I don't know where she lives.|Non so dove abita.|نمی‌دانم کجا زندگی می‌کند.
+Can you tell me why you're late?|Puoi dirmi perché sei in ritardo?|می‌شود بگویی چرا دیر کردی؟
+A||Chiedi con gentilezza dov'è la stazione.|مؤدبانه بپرس ایستگاه کجاست.|where the station is|Could you tell me where the station is, please?
+A||Chiedi a che ora parte il treno, cominciando con Do you know.|با Do you know بپرس قطار چه ساعتی حرکت می‌کند.|do you know;train leaves|Do you know what time the train leaves?
+#usedto2
+I'm used to working at night.|Sono abituato a lavorare di notte.|به شب کار کردن عادت دارم.
+She's getting used to her new school.|Si sta abituando alla nuova scuola.|دارد به مدرسه جدیدش عادت می‌کند.
+We aren't used to this cold weather.|Non siamo abituati a questo freddo.|به این هوای سرد عادت نداریم.
+Are you used to living alone?|Sei abituato a vivere da solo?|به تنها زندگی کردن عادت داری؟
+I'll never get used to getting up at five!|Non mi abituerò mai ad alzarmi alle cinque!|هیچ وقت به ساعت پنج بیدار شدن عادت نمی‌کنم!
+He used to eat meat, but now he's used to vegetables.|Una volta mangiava carne, ma ora è abituato alle verdure.|قبلاً گوشت می‌خورد، ولی حالا به سبزیجات عادت دارد.
+A|What are you used to doing every morning?|Di' una cosa che sei abituato a fare la mattina.|بگو صبح‌ها به چه کاری عادت داری.|used to|I'm used to having coffee at seven.
+A||Di' che ti stai abituando al nuovo lavoro.|بگو داری به کار جدیدت عادت می‌کنی.|getting used to;job|I'm getting used to my new job.
+#pastperf_cf
+When we got to the station, the train had left.|Quando siamo arrivati in stazione il treno era partito.|وقتی به ایستگاه رسیدیم قطار رفته بود.
+He opened the window and looked outside.|Ha aperto la finestra e ha guardato fuori.|پنجره را باز کرد و بیرون را نگاه کرد.
+I wasn't hungry because I had already eaten.|Non avevo fame perché avevo già mangiato.|گرسنه نبودم چون قبلاً غذا خورده بودم.
+She told me what had happened.|Mi ha raccontato cosa era successo.|برایم تعریف کرد چه اتفاقی افتاده بود.
+She turned off the light and went to bed.|Ha spento la luce ed è andata a letto.|چراغ را خاموش کرد و به رختخواب رفت.
+He failed because he hadn't studied.|Non ha passato l'esame perché non aveva studiato.|رد شد چون درس نخوانده بود.
+A|Why were you tired yesterday?|Di' che eri stanco perché avevi dormito male.|بگو خسته بودی چون بد خوابیده بودی.|because;had slept/hadn't slept|I was tired because I had slept badly.
+A||Di' che quando sei arrivato, loro avevano già mangiato.|بگو وقتی رسیدی آن‌ها قبلاً غذا خورده بودند.|when;had/they'd;eaten|When I arrived, they had already eaten.
+#letmake
+You always make me laugh.|Mi fai sempre ridere.|همیشه مرا می‌خندانی.
+My parents didn't let me have a dog.|I miei genitori non mi lasciavano avere un cane.|پدر و مادرم نمی‌گذاشتند سگ داشته باشم.
+I want you to come with me.|Voglio che tu venga con me.|می‌خواهم با من بیایی.
+She asked me to close the door.|Mi ha chiesto di chiudere la porta.|از من خواست در را ببندم.
+Let me help you with that box.|Lascia che ti aiuti con quella scatola.|بگذار با آن جعبه کمکت کنم.
+What makes you happy?|Cosa ti rende felice?|چه چیزی خوشحالت می‌کند؟
+A|What makes you laugh?|Di' che cosa ti fa ridere.|بگو چه چیزی تو را می‌خنداند.|makes me/make me|My dog makes me laugh.
+A||Di' a un amico che vuoi che resti.|به دوستت بگو می‌خواهی بماند.|want you to|I want you to stay.
+#sosuch
+It's so hot today!|Fa così caldo oggi!|امروز چقدر گرم است!
+She's such a nice person!|È una persona così gentile!|چه آدم مهربانی است!
+I was so tired that I fell asleep on the sofa.|Ero così stanco che mi sono addormentato sul divano.|آن‌قدر خسته بودم که روی مبل خوابم برد.
+It was such a good book that I finished it in a day.|Era un libro così bello che l'ho finito in un giorno.|آن‌قدر کتاب خوبی بود که یک‌روزه تمامش کردم.
+There were so many people that we couldn't get in.|C'era così tanta gente che non siamo riusciti a entrare.|آن‌قدر شلوغ بود که نتوانستیم وارد شویم.
+Why are you so late?|Perché sei così in ritardo?|چرا این‌قدر دیر کردی؟
+A||Di' che è una casa così bella!|بگو چه خانه قشنگی است!|such a;house|It's such a beautiful house!
+A|How was your day?|Di' che eri così stanco che sei andato a letto presto.|بگو آن‌قدر خسته بودی که زود خوابیدی.|so;that|I was so tired that I went to bed early.
+#cond12
+If I have time tonight, I'll cook.|Se stasera ho tempo, cucino.|اگر امشب وقت داشته باشم آشپزی می‌کنم.
+If I had more time, I'd cook every day.|Se avessi più tempo cucinerei ogni giorno.|اگر وقت بیشتری داشتم هر روز آشپزی می‌کردم.
+If she calls, tell her I'm out.|Se chiama, dille che sono fuori.|اگر زنگ زد بگو بیرونم.
+I'd help you if I could.|Ti aiuterei se potessi.|اگر می‌توانستم کمکت می‌کردم.
+Will you be angry if I'm late?|Ti arrabbierai se faccio tardi?|اگر دیر کنم عصبانی می‌شوی؟
+What would you say if you met him?|Cosa diresti se lo incontrassi?|اگر او را می‌دیدی چه می‌گفتی؟
+A|What will you do if it rains on Sunday?|Di' cosa farai se domenica piove.|بگو اگر یکشنبه باران ببارد چه می‌کنی.|I'll/I will/we'll|If it rains, I'll stay at home.
+A|Where would you go if you could fly?|Di' dove andresti se potessi volare.|بگو اگر می‌توانستی پرواز کنی کجا می‌رفتی.|I'd/I would|I'd fly to my family in Iran.
+#contrast
+Although it was raining, we went for a walk.|Anche se pioveva, siamo andati a fare una passeggiata.|با اینکه باران می‌آمد، قدم زدیم.
+Despite the cold, the kids are playing outside.|Nonostante il freddo, i bambini giocano fuori.|با وجود سرما، بچه‌ها بیرون بازی می‌کنند.
+I like the flat. However, it's far from work.|L'appartamento mi piace. Tuttavia è lontano dal lavoro.|از آپارتمان خوشم می‌آید. با این حال از محل کار دور است.
+He didn't say anything although he was angry.|Non ha detto niente anche se era arrabbiato.|با اینکه عصبانی بود چیزی نگفت.
+Despite being very rich, she lives in a small house.|Nonostante sia molto ricca, vive in una casa piccola.|با اینکه خیلی پولدار است، در خانه کوچکی زندگی می‌کند.
+Despite our problems, we're happy.|Nonostante i nostri problemi, siamo felici.|با وجود مشکلاتمان خوشحالیم.
+A||Di' che sei uscito nonostante la pioggia.|بگو با وجود باران بیرون رفتی.|despite the rain|I went out despite the rain.
+A||Di' che lavori anche se sei stanco.|بگو با اینکه خسته‌ای کار می‌کنی.|although|I'm working although I'm tired.
+#passive_more
+My phone has been stolen!|Mi hanno rubato il telefono!|گوشی‌ام را دزدیده‌اند!
+The new school will be opened in May.|La nuova scuola sarà aperta a maggio.|مدرسه جدید در ماه مه باز می‌شود.
+This can't be washed at sixty degrees.|Questo non si può lavare a sessanta gradi.|این را نمی‌شود در شصت درجه شست.
+Both windows have been closed.|Tutte e due le finestre sono state chiuse.|هر دو پنجره بسته شده‌اند.
+The form must be signed here.|Il modulo deve essere firmato qui.|فرم باید اینجا امضا شود.
+Has the problem been solved?|Il problema è stato risolto?|مشکل حل شده است؟
+A||Di' che la riunione è stata cancellata.|بگو جلسه لغو شده است.|meeting;has been|The meeting has been cancelled.
+A||Di' che il lavoro sarà finito domani.|بگو کار فردا تمام می‌شود.|will be;tomorrow|The work will be finished tomorrow.
+#fewlittle
+I'll be back in a few minutes.|Torno tra qualche minuto.|چند دقیقه دیگر برمی‌گردم.
+There's a little soup left.|È rimasta un po' di zuppa.|کمی سوپ مانده است.
+Few people speak this language.|Poche persone parlano questa lingua.|آدم‌های کمی به این زبان حرف می‌زنند.
+We have very little money this month.|Questo mese abbiamo pochissimi soldi.|این ماه پول خیلی کمی داریم.
+Would you like a little more cake?|Vuoi ancora un po' di torta?|کمی دیگر کیک می‌خواهی؟
+I've got a few of her books.|Ho alcuni dei suoi libri.|چند تا از کتاب‌هایش را دارم.
+A|How many people do you know here?|Di' che conosci qualche persona.|بگو چند نفر را می‌شناسی.|a few|I know a few people here.
+A|Do you speak Spanish?|Di' che parli un po' di spagnolo.|بگو کمی اسپانیایی بلدی.|a little|Yes, I speak a little Spanish.
+#reported_q
+She asked me where I worked.|Mi ha chiesto dove lavoravo.|از من پرسید کجا کار می‌کنم.
+He asked if I was married.|Ha chiesto se ero sposato.|پرسید آیا ازدواج کرده‌ام.
+They asked me how old I was.|Mi hanno chiesto quanti anni avevo.|از من پرسیدند چند سال دارم.
+The doctor told me to rest.|Il medico mi ha detto di riposare.|دکتر به من گفت استراحت کنم.
+I asked her what she wanted.|Le ho chiesto cosa voleva.|از او پرسیدم چه می‌خواهد.
+She told us not to worry.|Ci ha detto di non preoccuparci.|به ما گفت نگران نباشیم.
+A||Racconta che ti hanno chiesto il tuo nome (what my name…).|تعریف کن که اسمت را پرسیدند (what my name…).|asked;my name was|They asked me what my name was.
+A||Racconta che il medico ti ha detto di bere più acqua.|تعریف کن که دکتر به تو گفت آب بیشتری بنوشی.|told me to;water|The doctor told me to drink more water.
+#cf_b1p
+I used to be shy, but I've changed.|Una volta ero timido, ma sono cambiato.|قبلاً خجالتی بودم، ولی عوض شده‌ام.
+She said she had never been to Italy.|Ha detto che non era mai stata in Italia.|گفت هیچ وقت به ایتالیا نرفته است.
+If I were you, I'd tell him the truth.|Se fossi in te gli direi la verità.|اگر جای تو بودم حقیقت را به او می‌گفتم.
+As soon as I finish, I'll help you.|Appena finisco ti aiuto.|به محض اینکه تمام کنم کمکت می‌کنم.
+The tickets have already been sold.|I biglietti sono già stati venduti.|بلیت‌ها قبلاً فروخته شده‌اند.
+It was such a long trip that we slept all day.|È stato un viaggio così lungo che abbiamo dormito tutto il giorno.|سفر آن‌قدر طولانی بود که تمام روز خوابیدیم.
+A|What did you use to like when you were ten?|Di' cosa ti piaceva a dieci anni.|بگو در ده سالگی چه چیزی دوست داشتی.|used to|I used to like cartoons.
+A|What would you change in your life if you could?|Di' cosa cambieresti nella tua vita.|بگو در زندگی‌ات چه چیزی را عوض می‌کردی.|I'd/I would|I'd work less and travel more.
+*z20
+I'll call you as soon as I ___ home.|get;will get;got;getting|As soon as + presente.|as soon as + حال ساده.
+He won't ___ come tomorrow.|be able to;can;able to;could|Futuro: be able to.|آینده: be able to.
+I opened the window ___ some air.|to get;for get;so that;for to get|Scopo: to + verbo.|هدف: to + فعل.
+Could you tell me where ___?|the lift is;is the lift;does the lift;the lift|Ordine normale: the lift is.|ترتیب معمولی: the lift is.
+We sat near the window so that we ___ see the sea.|could;to;for;in order|So that + soggetto + verbo.|so that + فاعل + فعل.
+We'll wait ___ the bus comes.|until;so that;for;to|Finché non: until.|تا وقتی که: until.
+Do you know what time it ___?|starts;does start;start;is start|Does sparisce: it starts.|does حذف می‌شود: it starts.
+I'm reading a book ___ by a doctor.|written;wrote;writing;write|Scritto da: written.|نوشته‌شده توسط: written.
+*z21
+There ___ to be a shop here.|used;use;was used;uses|C'era una volta: there used to be.|قبلاً بود: there used to be.
+She's used to ___ alone.|living;live;lived;lives|Be used to + -ing.|be used to + ing.
+I was late because I ___ the bus.|had missed;have missed;miss;am missing|Successo prima: had missed.|قبل‌تر اتفاق افتاده: had missed.
+My boss made me ___ late.|work;to work;working;worked|Make + persona + verbo.|make + شخص + فعل.
+I want you ___ careful.|to be;be;being;that you are|Want + persona + to + verbo.|want + شخص + to + فعل.
+Let me ___ you something.|show;to show;showing;showed|Let + persona + verbo.|let + شخص + فعل.
+When he called, I ___ dinner, so I wasn't hungry.|had already had;already have;have already;am already having|Era già successo: had had.|قبلاً اتفاق افتاده بود: had had.
+Did you ___ to live in Rome?|use;used;using;uses|Con did: use.|با did: use.
+*z22
+It was ___ good food that we ate everything.|such;so;such a;so a|Food non si conta: such.|food غیرقابل شمارش است: such.
+If I ___ the answer, I'd tell you.|knew;know;will know;would know|Immaginario: passato.|خیالی: گذشته.
+If it's sunny tomorrow, we ___ to the beach.|'ll go;'d go;went;goes|Possibile: will.|ممکن: will.
+___ the rain, the match started.|Despite;Although;However;Because|Davanti a un nome: despite.|قبل از اسم: despite.
+He was ___ tired that he couldn't talk.|so;such;such a;too much|Solo aggettivo: so.|فقط صفت: so.
+I'd take the train if I ___ you.|were;am;will be;be|If I were you.|If I were you.
+___ she's young, she knows a lot.|Although;Despite;However;So|Soggetto e verbo: although.|فاعل و فعل: although.
+You should ___ a doctor.|see;to see;seeing;saw|Should + verbo.|should + فعل.
+*z23
+The work will ___ finished on Friday.|be;been;is;being|Will be + participio.|will be + اسم مفعول.
+I have ___ questions for you.|a few;a little;little;much|Si contano: a few.|قابل شمارش: a few.
+She said she ___ tired.|was;is;be;has|Un passo indietro: was.|یک قدم به گذشته: was.
+He asked me where I ___.|worked;do work;did work;work do|Ordine normale: I worked.|ترتیب معمولی: I worked.
+She ___ us to wait.|told;said;spoke;talked|Con la persona: told.|با شخص: told.
+There's very ___ water in the bottle.|little;few;a few;many|Non si conta: little.|غیرقابل شمارش: little.
+You're from Italy, ___?|aren't you;are you;don't you;isn't it|Frase affermativa con are: aren't you?|جمله مثبت با are: aren't you?
+My car has ___ repaired.|been;be;was;being|Has been + participio.|has been + اسم مفعول.
 `;
 const PRACTICE = {}, ASKS = {}, RECAP = {};
 { let id = '', z = false; PRACTICE_SRC.trim().split('\n').forEach(l => {

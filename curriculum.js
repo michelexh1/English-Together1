@@ -586,68 +586,158 @@ Z|z19
 
 @3
 U|💼|Al lavoro|سر کار
-W|commute,schedule,set up,in charge of,cancel,delay,put off,show up,straight away,immediately,urgent
-W|budget,fee,charge,account,contract,employ,quit,raise,deliver,demand
-W|efficient,reliable,flexible,responsible,capable,ability,expert,require,process,progress,produce,achievement
-W|aim,purpose,focus,intend,manage to,attempt,work out,come up with,keep up with,take part in
-W|client,conference,deal,invoice,launch,objective,presentation,profit,promotion,proposal
-W|recruit,report,sales,strategy,target,workload,freelance,entrepreneur,headquarters,branch
+G|timecl
+X|timecl
+C|f1
+C|f2
+M|g1
 P|I'll get back to you.;I'll get back to you by Friday.;Let's schedule a meeting.;I have a meeting at ten.;Can we reschedule the meeting?;Let's discuss it after lunch.;What's the deadline?
+G|ableto
+X|ableto
+C|f3
+C|f4
 P|Could you send me the details?;Could you send me the file?;I'm working on it.;I'll take care of it.;That works for me.;Can we go over this again?;Sorry for the late reply.;I'm running late.
+R|r_office
+V|bp_lavoro
+U|🚀|Progetti e obiettivi|پروژه‌ها و هدف‌ها
+G|purpose
+X|purpose
+C|f5
+C|f6
+M|g2
+C|f7
+C|f8
+M|g3
 P|I'm working from home today.;I've got a job interview tomorrow.;My boss gave me a pay rise.;I need a day off.;Let's call it a day.;Let's keep in touch.
 S|interview
-R|r_office
+R|r_launch
+V|bp_progetti
 U|📞|Al telefono|پشت تلفن
+G|indq
+X|indq
 P|Hello, this is Marco speaking.;Could I speak to Anna, please?;Hold on a second.;I'll put you through.;Can I leave a message?;Could you speak a bit slower?
 P|Sorry, you're breaking up.;The line is really bad.;Can I call you back?;Can I call you back later?;My battery is about to die.;Send me a message when you arrive.;Sorry, I missed your call.
 R|r_phone
+V|bp_telefono
+Z|z20
 U|🕰️|Ieri e oggi|گذشته و امروز
-W|used to,get used to,former,previous,originally,generation,tradition,afterwards,gradually,suddenly
-W|nearly,rarely,occasionally,currently,temporary,permanent,miss,lose,disappear,drop,find out,notice,recognize
-W|childhood,teenager,century,decade,ancestors,invention,nowadays,in the past,back then
 G|usedto
 X|usedto
+C|f9
+C|f10
+G|usedto2
+X|usedto2
+C|f11
+M|g4
+V|bp_ieri
+U|📜|Storie del passato|داستان‌های گذشته
 G|pastperf
 X|pastperf
+C|f12
+C|f13
+M|g5
 R|r_then
-U|💞|Relazioni e sentimenti|رابطه‌ها و احساسات
-W|break up,cheat on,engaged,romantic,loyal,respect,admire,appreciate,count on,rely on,support,encourage
-W|share,compromise,apologize,excuse,blame,fault,guilty,regret,offend,disturb,ignore,treat
-W|behavior,character,attitude,mature,independent,sensitive,sensible,wise,strict,fair,impatient,patience,courage
-W|afraid,fear of,amazed,amazing,shocked,confused,depressed,frustrated,exhausted,curious,determined
-W|crazy,mad,mood swings,hate it when,relief,pleasure,satisfied,scary,disappointing,willing,dare,enjoy
-W|affection,betray,bond,crush,envy,flirt,gossip
-W|heartbroken,jealousy,make friends,upbringing,sibling,in-laws,acquaintance
+G|pastperf_cf
+X|pastperf_cf
+R|r_trouble
+V|bp_storie
+U|💞|Amicizia e amore|دوستی و عشق
+G|letmake
+X|letmake
+C|f14
+C|f15
+M|g6
+C|f16
+C|f17
+M|g7
 R|r_love
+V|bp_amore
+Z|z21
+U|🎭|Carattere ed emozioni|شخصیت و احساسات
+G|sosuch
+X|sosuch
+C|f18
+C|f19
+M|g8
+C|f20
+C|f21
+M|g9
+C|f22
+C|f23
+M|g10
+R|r_date
+V|bp_carattere
 U|🗣️|Opinioni|نظرها
-W|opinion,view,belief,argument,disagree,doubt,suppose,assume,consider,expect,admit,insist,wonder
-W|mention,point out,bring up,judge,predict,likely,certain,apparent,obviously,absolutely,actually,anyway,advice
-W|however,otherwise,whether,even though,fortunately,unfortunately,necessarily,totally,extremely,pretty,properly,according to
-W|advantage,alternative,consequence,effect,effective,positive,impression,influence,convenient,suitable,specific,various,unique,entire,brief,value
-W|debate,perspective,prejudice,stereotype,pros and cons,overall,in general,surely,honestly,basically,in fact,on the other hand
 G|cond2
 X|cond2
+C|f24
+C|f25
+M|g11
+G|cond12
+X|cond12
+C|f26
 P|In my opinion, it's a great idea.;What do you think about it?;I totally agree with you.;That's a good point.;You have a point.;I see your point, but I disagree.;I'm not sure about that.;It depends on the situation.
-P|On the one hand it's cheap, on the other hand it's far.;I've changed my mind.;It's not worth it.;As far as I know, the shop is closed.;It makes sense.;That doesn't make any sense.
 R|r_opinion
+V|bp_opinioni
+U|🌐|Discutere e convincere|بحث و قانع کردن
+G|contrast
+X|contrast
+C|f27
+C|f28
+M|g12
+C|f29
+C|f30
+M|g13
+P|On the one hand it's cheap, on the other hand it's far.;I've changed my mind.;It's not worth it.;As far as I know, the shop is closed.;It makes sense.;That doesn't make any sense.
+C|f31
+M|g14
+R|r_abroad
+V|bp_discutere
+Z|z22
 U|🆘|Problemi e soluzioni|مشکل‌ها و راه‌حل‌ها
-W|issue,concern,risk,threat,emergency,escape,survive,victim,violent,harm,lack,limit
-W|cope,cope with,overcome,struggle,handle,solution,get rid of,remove,replace,reduce,refuse,react
-W|tough,loose,supposed to,tend to,depend on,cause,control,force,lead,involve,contain,surround
-W|separate,distance,access,freedom,exchange,claim back,bargain,calculate,spare,store,tidy up,take off
-W|stand for,approach,beyond,surface,private,local,community,economy,wealthy,trend
-W|complaint,repair,rescue,stuck,alarm,burglar,panic,warning,flat tyre
-R|r_trouble
+G|passive_more
+X|passive_more
+C|f32
+C|f33
+M|g15
+C|f34
+C|f35
+M|g16
+V|bp_problemi
+U|🏘️|Vivere insieme|زندگی با هم
+G|fewlittle
+X|fewlittle
+C|f36
+C|f37
+M|g17
+C|f38
+C|f39
+M|g18
+R|r_street
+V|bp_insieme
 U|📰|Notizie e racconti|خبرها و روایت‌ها
-W|announcement,audience,author,entertainment,express,reveal,signal,source,sight,silence
-W|translate,invent,introduce,perform,research,experiment,crowd,attract,contact,connection,contribute,gain,arrangement
-W|headline,article,journalist,reporter,broadcast,the news,rumour,scandal,celebrity,politician
-W|president,prime minister,campaign,survey,statistics,arrest,trial,court,murder
 G|reported
 X|reported
+C|f40
+G|reported_q
+X|reported_q
+C|f41
+M|g19
+C|f42
+C|f43
+M|g20
+C|f44
+C|f45
+M|g21
+R|r_news
+V|bp_notizie
+U|🏁|Conversare|گفت‌وگو
 G|tags
 X|tags
-R|r_news
+G|cf_b1p
+X|cf_b1p
+V|bp_conversare
+Z|z23
 
 @4
 U|🎯|Obiettivi e lavoro|هدف‌ها و کار
@@ -776,6 +866,7 @@ R|r_causes
 `;
 // parole che arrivano prima della regola usata nel loro esempio: la frase di esempio compare solo dopo quella regola
 const EX_AFTER = {
+  letmake: 'laugh',
   art_a: 'please,Mrs,he,she,it,good,great,beautiful,person',
   art_the: 'bad,cold,man,woman,boy,girl,people,baby,kid',
   should: 'elderly',

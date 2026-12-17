@@ -183,7 +183,7 @@ Q|What are you ___ (do) on Saturday?|=doing|Programma già fissato: are you doin
 X|Il primo condizionale parla di situazioni possibili nel futuro: If + present simple, will + verbo. If it rains, I'll stay at home. Dopo if NON si usa will.|شرطی نوع اول برای موقعیت‌های ممکن در آینده است: If + حال ساده، will + فعل. بعد از if از will استفاده نمی‌کنیم.
 U|Condizionale zero (if + presente, presente): fatti sempre veri, leggi naturali|شرطی صفر (if + حال، حال): حقایق همیشگی|If you heat ice, it melts.|Se scaldi il ghiaccio, si scioglie.|اگر یخ را گرم کنی، آب می‌شود.
 U|Primo condizionale (if + presente, will): possibilità reali nel futuro|شرطی نوع اول (if + حال، will): احتمال واقعی در آینده|If it rains, we'll cancel the trip.|Se piove, annulleremo la gita.|اگر باران بیاید، سفر را لغو می‌کنیم.
-U|Stessa regola con unless (= se non), when, as soon as|همین قاعده با unless (= اگر نه)، when، as soon as|I'll call you as soon as I arrive.|Ti chiamo appena arrivo.|به محض اینکه برسم بهت زنگ می‌زنم.
+U|La parte con if può stare anche alla fine, senza virgola|قسمت if می‌تواند آخر جمله هم بیاید، بدون ویرگول|I'll call you if I'm late.|Ti chiamo se faccio tardi.|اگر دیر کنم به تو زنگ می‌زنم.
 T|+|If + present, will + verbo|If you study, you'll pass.
 T|-|If + present, won't + verbo|If we don't hurry, we'll miss the train.
 T|?|What will you do if…?|What will you do if it rains?
@@ -223,21 +223,6 @@ Q|She was sad because she ___ her job.|had lost;has lost;loses;was losing|Ha per
 Q|By the time I got home, everyone ___ to bed.|had gone;has gone;goes;go|By the time + passato: l'altra azione è avvenuta prima, had gone.|by the time + گذشته: کار دیگر قبلاً انجام شده، had gone.
 Q|___ you finished your homework before the film started?|Had;Have;Did;Were|Domanda al past perfect: Had + soggetto + participio?|سؤال گذشته کامل: Had + فاعل + اسم مفعول?
 Q|They were hungry because they ___ eaten all day.|=hadn't/had not|Negazione: hadn't + participio.|منفی: hadn't + اسم مفعول.
-#usedto|3|📻|Used to: abitudini del passato|Used to: عادت‌های گذشته
-X|Used to + verbo indica abitudini o stati del passato che oggi non ci sono più: I used to smoke (ora non più). Negazione: didn't use to. Domanda: Did you use to…?|used to + فعل عادت‌ها یا حالت‌های گذشته را نشان می‌دهد که دیگر وجود ندارند. منفی: didn't use to. سؤال: Did you use to…?
-U|Used to + verbo: abitudine passata che oggi non c'è più|used to + فعل: عادت گذشته که دیگر نیست|I used to smoke.|Fumavo (ora non più).|قبلاً سیگار می‌کشیدم (دیگر نه).
-U|Be used to + -ing o nome: essere abituati a qualcosa|be used to + ing یا اسم: عادت داشتن به چیزی|I'm used to getting up early.|Sono abituato ad alzarmi presto.|به زود بیدار شدن عادت دارم.
-U|Get used to + -ing o nome: abituarsi a qualcosa di nuovo|get used to + ing یا اسم: عادت کردن به چیزی تازه|I'm getting used to driving on the left.|Mi sto abituando a guidare a sinistra.|دارم به رانندگی در سمت چپ عادت می‌کنم.
-K|no longer, any more, when I was young, in the past
-T|+|I/he used to + verbo|I used to live in Naples.
-T|-|I didn't use to + verbo|She didn't use to like coffee.
-T|?|Did you use to…?|Did you use to play football?
-Q|When I was a child, I ___ play in the street.|used to;use to;was used to;used|Abitudine passata finita: used to + verbo.|عادت تمام‌شده در گذشته: used to + فعل.
-Q|He used to ___ a lot, but he stopped.|smoke;smoking;smoked;smokes|Dopo used to il verbo è base.|بعد از used to فعل ساده می‌آید.
-Q|Did you ___ to have long hair?|use;used;using;uses|Nella domanda con did si scrive use (senza -d).|در سؤال با did می‌نویسیم use (بدون d).
-Q|I ___ like vegetables, but now I love them.|didn't use to;used not;don't use to;wasn't used to|Negazione: didn't use to.|منفی: didn't use to.
-Q|There ___ to be a cinema here.|used;use;was used;uses|Uno stato del passato: there used to be.|حالت گذشته: there used to be.
-Q|My grandfather used to ___ (walk) to work.|=walk|Used to + verbo base.|used to + فعل ساده.
 #cond2|3|💭|Secondo condizionale: situazioni immaginarie|شرطی نوع دوم: موقعیت‌های خیالی
 X|Il secondo condizionale parla di situazioni immaginarie o poco probabili: If + past simple, would + verbo. If I had more money, I would travel. Con to be si usa spesso were: If I were you…|شرطی نوع دوم برای موقعیت‌های خیالی یا کم‌احتمال است: If + گذشته ساده، would + فعل. با to be اغلب were به کار می‌رود: If I were you…
 U|Situazioni immaginarie o poco probabili nel presente o nel futuro|موقعیت‌های خیالی یا کم‌احتمال در حال یا آینده|If I won the lottery, I would travel the world.|Se vincessi alla lotteria, girerei il mondo.|اگر لاتاری می‌بردم، دور دنیا سفر می‌کردم.
@@ -264,21 +249,6 @@ Q|The rooms are cleaned ___ my uncle.|by;from;of;with|Chi fa l'azione: by.|ان�
 Q|Rice ___ in this area.|isn't grown;doesn't grown;isn't grow;aren't grown|Negativa: isn't + participio.|منفی: isn't + اسم مفعول.
 Q|___ breakfast served in the room?|Is;Does;Are;Do|Breakfast è singolare: Is.|breakfast مفرد است: Is.
 Q|Stamps ___ (sell) here.|=are sold|Plurale: are + sold.|جمع: are + sold.
-#reported|3|🗨️|Il discorso indiretto|نقل قول غیرمستقیم
-X|Nel discorso indiretto il tempo verbale di solito «torna indietro»: am → was, will → would, present → past. «I'm tired» → She said (that) she was tired. Say non vuole la persona, tell sì: He told me…|در نقل قول غیرمستقیم زمان فعل معمولاً یک قدم به عقب می‌رود: am → was، will → would. say مفعول شخصی نمی‌گیرد ولی tell می‌گیرد: He told me…
-U|Present simple → past simple|حال ساده ← گذشته ساده|"I work here." → He said he worked there.|«Lavoro qui» → Ha detto che lavorava lì.|«اینجا کار می‌کنم» ← گفت که آنجا کار می‌کند.
-U|Present continuous → past continuous|حال استمراری ← گذشته استمراری|"I'm studying." → She said she was studying.|«Sto studiando» → Ha detto che stava studiando.|«دارم درس می‌خوانم» ← گفت که دارد درس می‌خواند.
-U|Past simple e present perfect → past perfect|گذشته ساده و حال کامل ← گذشته کامل|"I lost my keys." → He said he had lost his keys.|«Ho perso le chiavi» → Ha detto che aveva perso le chiavi.|«کلیدهایم را گم کردم» ← گفت که کلیدهایش را گم کرده بود.
-U|Will → would|will ← would|"I'll call you." → She said she would call me.|«Ti chiamo io» → Ha detto che mi avrebbe chiamato.|«بهت زنگ می‌زنم» ← گفت که به من زنگ می‌زند.
-T|"I am…"|he said he was…|He said he was busy.
-T|"I will…"|she said she would…|She said she would call.
-T|"Do you…?"|he asked if I…|He asked if I smoked.
-Q|"I'm hungry." → She said she ___ hungry.|was;is;were;has been|Am/is diventa was.|am/is تبدیل به was می‌شود.
-Q|"I will help you." → He said he ___ help me.|would;will;can;did|Will diventa would.|will تبدیل به would می‌شود.
-Q|She ___ me that she was leaving.|told;said;asked;spoke|Con la persona (me) si usa tell: told.|با مفعول شخصی (me) از tell استفاده می‌شود.
-Q|He ___ that he was tired.|said;told;asked;talked|Senza la persona si usa said.|بدون مفعول شخصی از said استفاده می‌شود.
-Q|"Where do you live?" → She asked me where I ___.|lived;live;did live;do live|Nelle domande indirette niente inversione e il tempo va indietro: where I lived.|در سؤال غیرمستقیم ترتیب عادی است و زمان عقب می‌رود.
-Q|"Do you like jazz?" → He asked ___ I liked jazz.|=if/whether|Domande sì/no indirette: asked if (o whether).|سؤال بله/خیر غیرمستقیم: asked if.
 #ppc|4|⌛|Present perfect continuous: da quanto tempo|حال کامل استمراری: از چه مدت
 X|Il present perfect continuous sottolinea la durata di un'azione iniziata nel passato e ancora in corso, o appena finita con effetti visibili: I've been waiting for an hour. Si forma con have/has been + -ing.|حال کامل استمراری روی مدت کاری تأکید دارد که در گذشته شروع شده و هنوز ادامه دارد، یا تازه تمام شده و اثرش پیداست. ساختار: have/has been + ing.
 U|Sottolineare quanto dura un'azione che continua ancora|تأکید بر مدت کاری که هنوز ادامه دارد|I've been studying for three hours.|Studio da tre ore (e sto ancora studiando).|سه ساعت است که دارم درس می‌خوانم.
@@ -1163,6 +1133,211 @@ Q|We were ___ when we heard the news.|surprised;surprising;surprise;surprises|Co
 Q|It was a very ___ day. I need a bed!|tiring;tired;tires;tire|Com'era la giornata: -ing.|روز چطور بود: ing.
 Q|The kids are ___ about the party.|excited;exciting;excites;excite|Come si sentono: -ed.|چه حسی دارند: ed.
 Q|That noise is very ___ (annoy).|=annoying|Com'è il rumore: -ing.|صدا چطور است: ing.
+#timecl|3|⏳|When, as soon as, until + presente: il futuro|when، as soon as و until + حال: آینده
+X|Quando parli del futuro, dopo when, as soon as, before, after e until si usa il presente, non will: I'll call you when I arrive (ti chiamerò quando arriverò). In italiano usiamo il futuro due volte, in inglese una sola.|وقتی درباره آینده حرف می‌زنی، بعد از when، as soon as، before، after و until زمان حال می‌آید، نه will: I'll call you when I arrive (وقتی برسم به تو زنگ می‌زنم).
+T|quando|will … when + presente|I'll call you when I arrive.
+T|appena|will … as soon as + presente|I'll tell you as soon as I know.
+T|finché non|will … until + presente|We'll wait until the rain stops.
+T|prima / dopo|will … before / after + presente|I'll eat before I go out.
+!|Will va solo nell'altra parte della frase: When I get home, I'll have a shower.|will فقط در قسمت دیگر جمله می‌آید: When I get home, I'll have a shower.
+Q|I'll call you when I ___ home.|get;will get;got;am get|Dopo when, parlando del futuro: presente.|بعد از when درباره آینده: حال ساده.
+Q|As soon as she ___, we'll eat.|arrives;will arrive;arrive;arrived|As soon as + presente, con la -s.|as soon as + حال ساده، با s.
+Q|We ___ here until you come back.|will wait;waited;wait yet;waits|Nell'altra parte c'è will.|در قسمت دیگر will می‌آید.
+Q|Turn off the light before you ___ to bed.|go;will go;went;going|Before + presente.|before + حال ساده.
+Q|I'll help you after I ___ my coffee.|finish;will finish;finishing;am finish|After + presente.|after + حال ساده.
+Q|When it ___ (stop) raining, we'll go out.|=stops|When + presente: stops.|when + حال ساده: stops.
+#ableto|3|💪|Be able to: riuscire, essere in grado|be able to: توانستن
+X|Can ha solo il presente e could per il passato. Per tutti gli altri tempi si usa be able to: I'll be able to help you tomorrow (domani potrò aiutarti). Vuol dire «essere in grado, riuscire, potere».|can فقط شکل حال دارد و could برای گذشته است. برای زمان‌های دیگر be able to می‌آید: I'll be able to help you tomorrow (فردا می‌توانم کمکت کنم).
+T|presente|am / is / are able to + verbo|She's able to walk again.
+T|futuro|will be able to + verbo|I'll be able to come on Friday.
+T|passato|was / were able to + verbo|We were able to find a taxi.
+T|fino a adesso|have / has been able to + verbo|I haven't been able to sleep.
+!|Will e can non stanno mai insieme: I'll be able to come (non «I will can come»).|will و can هیچ وقت کنار هم نمی‌آیند: I'll be able to come (نه «I will can come»).
+Q|I ___ come to your party next week.|will be able to;will can;can to;am able|Futuro: will be able to.|آینده: will be able to.
+Q|She hasn't ___ to find her keys.|been able;be able;can;could|Con hasn't: been able to.|با hasn't: been able to.
+Q|We were ___ to buy the last tickets.|able;can;could;be able|Were able to + verbo.|were able to + فعل.
+Q|He isn't able ___ the box.|to lift;lift;lifting;lifts|Able vuole to + verbo.|بعد از able می‌آید to + فعل.
+Q|___ you be able to help me tomorrow?|Will;Are;Can;Do|Domanda al futuro: will you be able to…?|سؤال آینده: will you be able to…؟
+Q|I'm sorry, I won't be ___ to come.|=able|Won't be able to: non potrò.|won't be able to: نمی‌توانم.
+#purpose|3|🎯|Per fare cosa? To, in order to, so that|برای چه؟ to، in order to، so that
+X|Per dire lo scopo di un'azione si usa to + verbo: I went out to buy milk (sono uscito per comprare il latte). In order to è più formale. So that è seguito da una frase con il soggetto: I'll write it down so that I don't forget.|برای گفتن هدف یک کار to + فعل می‌آید: I went out to buy milk (بیرون رفتم تا شیر بخرم). in order to رسمی‌تر است. بعد از so that یک جمله با فاعل می‌آید: I'll write it down so that I don't forget.
+T|scopo|to + verbo|She's saving money to buy a car.
+T|più formale|in order to + verbo|We met in order to discuss the plan.
+T|con il soggetto|so that + soggetto + can / could…|Speak slowly so that I can understand.
+T|con un nome|for + nome|I went to the shop for some bread.
+!|For non va mai davanti al verbo: I came to help (non «for help you»).|for هیچ وقت قبل از فعل نمی‌آید: I came to help (نه «for help you»).
+Q|I went to the station ___ my sister.|to meet;for meet;for to meet;meeting|Scopo: to + verbo.|هدف: to + فعل.
+Q|He turned on the light ___ he could read.|so that;to;for;in order to|C'è un soggetto (he): so that.|فاعل (he) هست: so that.
+Q|She's studying hard ___ pass the exam.|in order to;so that;for;because|Davanti al verbo: in order to.|قبل از فعل: in order to.
+Q|We stopped ___ a coffee.|for;to;so that;in order to|Davanti a un nome: for.|قبل از اسم: for.
+Q|Write it down so that you ___ forget.|don't;not;to not;no|So that + soggetto + verbo: you don't.|so that + فاعل + فعل: you don't.
+Q|I'm calling ___ ask you something.|=to/in order to|Scopo: to + verbo.|هدف: to + فعل.
+#indq|3|🙏|Domande gentili: Could you tell me where…?|سؤال مؤدبانه: Could you tell me where…؟
+X|Per chiedere in modo più gentile si comincia con Could you tell me…? o Do you know…? Dopo, l'ordine è quello di una frase normale: Could you tell me where the bank is? (non «where is the bank»).|برای سؤال مؤدبانه‌تر با Could you tell me…؟ یا Do you know…؟ شروع می‌کنیم. بعد از آن ترتیب کلمه‌ها مثل جمله معمولی است: Could you tell me where the bank is? (نه «where is the bank»).
+T|con to be|where / what / who + soggetto + is|Do you know where the station is?
+T|con un altro verbo|when / how… + soggetto + verbo|Could you tell me when it opens?
+T|sì o no|if + soggetto + verbo|Do you know if she's at home?
+!|Do, does e did spariscono: Where does he live? diventa Do you know where he lives?|do، does و did حذف می‌شوند: Where does he live? می‌شود Do you know where he lives?
+Q|Could you tell me where ___?|the bank is;is the bank;the bank;does the bank|Prima il soggetto, poi is.|اول فاعل، بعد is.
+Q|Do you know what time the shop ___?|opens;does open;open;is open the|Does sparisce e torna la -s: opens.|does حذف می‌شود و s برمی‌گردد: opens.
+Q|Do you know ___ he's married?|if;that he;does;what|Domanda da sì o no: if.|سؤال بله یا خیر: if.
+Q|Could you tell me how much ___?|it costs;does it cost;costs it;is it cost|Ordine normale: it costs.|ترتیب معمولی: it costs.
+Q|Do you know why she ___?|left;did leave;did she leave;leaving|Did sparisce: she left.|did حذف می‌شود: she left.
+Q|Could you tell ___ where the lift is?|=me|Could you tell me…?|Could you tell me…؟
+#usedto|3|🕰️|Used to: com'era una volta|used to: قبلاً چطور بود
+X|Used to + verbo parla di qualcosa che succedeva spesso, o che era vero, nel passato e adesso non lo è più: I used to smoke (una volta fumavo, adesso no). In italiano usiamo l'imperfetto.|used to + فعل درباره کاری است که قبلاً زیاد اتفاق می‌افتاد یا درست بود و حالا دیگر نیست: I used to smoke (قبلاً سیگار می‌کشیدم، حالا نه).
+T|+|used to + verbo|I used to live in Naples.
+T|-|didn't use to + verbo|She didn't use to like coffee.
+T|?|Did … use to + verbo?|Did you use to play football?
+T|c'era|there used to be|There used to be a park here.
+!|Con did si scrive use, senza la d: Did you use to…? I didn't use to…|با did می‌نویسیم use، بدون d: Did you use to…? I didn't use to…
+Q|When I was a child, I ___ play in the street.|used to;use to;was used to;used|Abitudine passata finita: used to + verbo.|عادت تمام‌شده در گذشته: used to + فعل.
+Q|He used to ___ a lot, but he stopped.|smoke;smoking;smoked;smokes|Dopo used to il verbo è base.|بعد از used to فعل ساده می‌آید.
+Q|Did you ___ to have long hair?|use;used;using;uses|Nella domanda con did si scrive use (senza -d).|در سؤال با did می‌نویسیم use (بدون d).
+Q|I ___ like vegetables, but now I love them.|didn't use to;used not;don't use to;wasn't used to|Negazione: didn't use to.|منفی: didn't use to.
+Q|There ___ to be a cinema here.|used;use;was used;uses|Uno stato del passato: there used to be.|حالت گذشته: there used to be.
+Q|My grandfather used to ___ (walk) to work.|=walk|Used to + verbo base.|used to + فعل ساده.
+#usedto2|3|🌱|Get used to, be used to: abituarsi|get used to و be used to: عادت کردن
+X|Be used to vuol dire «essere abituato a», get used to «abituarsi a». Dopo c'è un nome o un verbo in -ing: I'm used to getting up early. Non confonderli con used to + verbo, che parla del passato.|be used to یعنی «عادت داشتن به» و get used to یعنی «عادت کردن به». بعد از آن‌ها اسم یا فعل با ing می‌آید: I'm used to getting up early. با used to + فعل که درباره گذشته است اشتباه نکن.
+T|sono abituato|am / is / are used to + -ing|I'm used to driving in the snow.
+T|mi sto abituando|am getting used to + -ing|She's getting used to living alone.
+T|con un nome|used to + nome|I'm not used to the cold.
+T|una volta (passato)|used to + verbo|I used to live in Naples.
+!|I used to drive = una volta guidavo. I'm used to driving = sono abituato a guidare.|I used to drive یعنی قبلاً رانندگی می‌کردم. I'm used to driving یعنی به رانندگی عادت دارم.
+Q|I'm used to ___ early.|getting up;get up;got up;gets up|Be used to + -ing.|be used to + ing.
+Q|She's getting used ___ alone.|to living;to live;living;live|Get used to + -ing.|get used to + ing.
+Q|I ___ live in Rome, but I moved.|used to;am used to;get used to;was used|Una volta, adesso no: used to + verbo.|قبلاً، حالا نه: used to + فعل.
+Q|He isn't used to ___.|the cold;be cold;cold is;is cold|Used to + nome.|used to + اسم.
+Q|Don't worry, you'll ___ used to it.|get;be get;used;getting|Ti abituerai: you'll get used to it.|عادت می‌کنی: you'll get used to it.
+Q|We're used to ___ (eat) late.|=eating|Be used to + -ing: eating.|be used to + ing: eating.
+#pastperf_cf|3|🧭|Quale è successo prima? Had done o did|کدام اول بود؟ had done یا did
+X|In un racconto al passato, il past simple manda avanti la storia e il past perfect torna a quello che era successo prima. When I arrived, she left: sono arrivato, poi è andata via. When I arrived, she had left: non c'era già più.|در تعریف یک داستان، گذشته ساده داستان را جلو می‌برد و گذشته کامل به چیزی برمی‌گردد که قبل‌تر اتفاق افتاده بود. When I arrived, she left: رسیدم، بعد او رفت. When I arrived, she had left: قبلاً رفته بود.
+T|uno dopo l'altro|past simple + past simple|When he came in, I stood up.
+T|successo prima|had + participio|When he came in, I had finished.
+T|il motivo|because + had + participio|I was tired because I had slept badly.
+!|Se before o after dicono già l'ordine, basta il past simple: She called me before she left.|اگر before یا after ترتیب را نشان بدهد، گذشته ساده کافی است: She called me before she left.
+Q|I was hungry because I ___ lunch.|hadn't had;haven't had;don't have;didn't had|Prima di avere fame: hadn't had.|قبل از گرسنه شدن: hadn't had.
+Q|She opened the door and ___ in.|came;had come;has come;comes|Uno dopo l'altro: past simple.|یکی بعد از دیگری: گذشته ساده.
+Q|The film ___ when we got there, so we missed the start.|had begun;begins;has begun;begin|Era già cominciato: had begun.|قبلاً شروع شده بود: had begun.
+Q|He was happy because he ___ a new job.|had found;has found;finds;find|Prima di essere felice: had found.|قبل از خوشحال شدن: had found.
+Q|We had dinner and then we ___ a film.|watched;had watched;have watched;watch|Poi, dopo: past simple.|بعد از آن: گذشته ساده.
+Q|When I got home, they had already ___ (eat).|=eaten|Had already + participio: eaten.|had already + اسم مفعول: eaten.
+#letmake|3|🫱|Make, let, want: far fare, lasciar fare, volere che|make، let، want: وادار کردن، اجازه دادن، خواستن
+X|Make e let vogliono la persona e il verbo senza to: She made me laugh (mi ha fatto ridere), He let me go (mi ha lasciato andare). Want, ask, tell e help vogliono la persona e to + verbo: I want you to come (voglio che tu venga).|بعد از make و let شخص و فعل بدون to می‌آید: She made me laugh (مرا خنداند)، He let me go (گذاشت بروم). بعد از want، ask و tell شخص و to + فعل می‌آید: I want you to come (می‌خواهم بیایی).
+T|far fare|make + persona + verbo|This song makes me cry.
+T|lasciar fare|let + persona + verbo|My parents let me go out.
+T|volere che|want + persona + to + verbo|I want you to listen.
+T|chiedere, dire di|ask / tell + persona + to + verbo|She asked me to help her.
+!|«Voglio che tu» non si traduce con that: I want you to stay (non «I want that you stay»).|«می‌خواهم که تو» با that ترجمه نمی‌شود: I want you to stay (نه «I want that you stay»).
+Q|My mum made me ___ my room.|clean;to clean;cleaning;cleaned|Make + persona + verbo senza to.|make + شخص + فعل بدون to.
+Q|I want you ___ happy.|to be;be;are;that you are|Want + persona + to + verbo.|want + شخص + to + فعل.
+Q|She doesn't let her kids ___ coffee.|drink;to drink;drinking;drinks|Let + persona + verbo senza to.|let + شخص + فعل بدون to.
+Q|He asked me ___ for him.|to wait;wait;waiting;that I wait|Ask + persona + to + verbo.|ask + شخص + to + فعل.
+Q|That film ___ me laugh.|made;did;let to;wanted|Far ridere: make, al passato made.|خنداندن: make، گذشته‌اش made.
+Q|Please let me ___ (go).|=go|Let me + verbo senza to.|let me + فعل بدون to.
+#sosuch|3|😮|So e such: così… che|so و such: آن‌قدر… که
+X|So va davanti a un aggettivo da solo: It was so cold. Such va davanti a un nome, anche con l'aggettivo: It was such a cold day. Con that dici la conseguenza: I was so tired that I fell asleep (così stanco che mi sono addormentato).|so قبل از صفت تنها می‌آید: It was so cold. such قبل از اسم می‌آید، حتی اگر صفت هم باشد: It was such a cold day. با that نتیجه را می‌گویی: I was so tired that I fell asleep (آن‌قدر خسته بودم که خوابم برد).
+T|aggettivo o avverbio|so + aggettivo|You're so kind!
+T|nome singolare|such a / an + aggettivo + nome|It's such a nice house!
+T|plurale o non contabile|such + aggettivo + nome|They're such nice people!
+T|conseguenza|so / such … that|It was so hot that we swam.
+!|Con much e many si usa so: so much noise, so many people.|با much و many از so استفاده می‌شود: so much noise، so many people.
+Q|The film was ___ boring that I left.|so;such;such a;too much|Solo aggettivo: so.|فقط صفت: so.
+Q|It was ___ beautiful day!|such a;so;so a;such|Aggettivo + nome singolare: such a.|صفت + اسم مفرد: such a.
+Q|They're ___ good friends!|such;so;such a;so a|Nome plurale: such.|اسم جمع: such.
+Q|I was so tired ___ I went to bed at eight.|that;than;so;because|So … that: la conseguenza.|so … that: نتیجه.
+Q|There were ___ many people!|so;such;such a;very|Con many: so.|با many: so.
+Q|She's ___ a nice person!|=such|Con a + aggettivo + nome: such.|با a + صفت + اسم: such.
+#cond12|3|⚖️|A confronto: if I have o if I had?|مقایسه: if I have یا if I had؟
+X|Se una cosa è possibile e può succedere davvero: If I have time, I'll call you (se ho tempo ti chiamo). Se è solo immaginata o improbabile: If I had time, I'd call you (se avessi tempo ti chiamerei, ma non ne ho).|اگر چیزی ممکن است و واقعاً شاید اتفاق بیفتد: If I have time, I'll call you. اگر فقط خیالی یا بعید است: If I had time, I'd call you (اگر وقت داشتم به تو زنگ می‌زدم، ولی ندارم).
+T|possibile|If + presente, will + verbo|If it rains, we'll stay in.
+T|immaginario|If + past simple, would + verbo|If I were rich, I'd travel.
+T|consiglio|If I were you, I'd…|If I were you, I'd wait.
+!|Non mescolarli: presente con will, passato con would.|قاطی نکن: حال با will، گذشته با would.
+Q|If I see Tom tomorrow, I ___ him.|'ll tell;'d tell;told;tell to|Possibile: presente + will.|ممکن: حال + will.
+Q|If I ___ a bird, I'd fly to you.|were;am;will be;be|Immaginario: past simple, were.|خیالی: گذشته، were.
+Q|If it ___ tomorrow, we'll stay at home.|rains;rained;will rain;would rain|Può succedere davvero: rains.|واقعاً ممکن است: rains.
+Q|I'd buy that house if it ___ cheaper.|were;is;will be;would be|Con would: past, were.|با would: گذشته، were.
+Q|What ___ you do if you saw a lion?|would;will;do;did|Immaginario: would.|خیالی: would.
+Q|If you don't hurry, we ___ miss the bus.|=will/'ll|Possibile: will.|ممکن: will.
+#contrast|3|🔀|Although, despite, however: anche se|although، despite، however: با اینکه
+X|Servono a unire due idee in contrasto. Dopo although (anche se) c'è una frase con soggetto e verbo. Dopo despite (nonostante) c'è un nome o un verbo in -ing. However (tuttavia) comincia una frase nuova ed è seguito dalla virgola.|برای وصل کردن دو فکر متضاد به کار می‌روند. بعد از although (با اینکه) جمله با فاعل و فعل می‌آید. بعد از despite (با وجود) اسم یا فعل با ing می‌آید. however (با این حال) جمله تازه‌ای را شروع می‌کند و بعدش ویرگول می‌آید.
+T|anche se|although + soggetto + verbo|Although it was late, we went out.
+T|nonostante|despite + nome / -ing|Despite the rain, we went out.
+T|tuttavia|However, + frase|It's small. However, it's nice.
+!|Non si dice «despite of»: despite the cold.|نمی‌گوییم «despite of»: despite the cold.
+Q|___ it was cold, he went swimming.|Although;Despite;However;But|C'è soggetto e verbo: although.|فاعل و فعل هست: although.
+Q|___ the noise, I slept well.|Despite;Although;However;Because|C'è solo un nome: despite.|فقط اسم هست: despite.
+Q|I like this coat. ___, it's too expensive.|However;Although;Despite;So|Frase nuova con la virgola: however.|جمله تازه با ویرگول: however.
+Q|Despite ___ tired, she finished the work.|being;she was;was;be|Despite + -ing.|despite + ing.
+Q|We went out although it ___.|was raining;the rain;raining;to rain|Although + soggetto + verbo.|although + فاعل + فعل.
+Q|___ the traffic, we arrived on time.|=Despite|Davanti a un nome: despite.|قبل از اسم: despite.
+#passive_more|3|🧰|Il passivo con altri tempi: has been, will be, can be|مجهول در زمان‌های دیگر: has been، will be، can be
+X|Il passivo funziona con tutti i tempi: cambia solo il verbo be. It is done, it was done, it has been done, it will be done, it can be done. Il participio resta sempre uguale.|مجهول در همه زمان‌ها کار می‌کند: فقط فعل be عوض می‌شود. It is done، it was done، it has been done، it will be done، it can be done. اسم مفعول همیشه همان است.
+T|è stato fatto|has / have been + participio|My car has been stolen.
+T|sarà fatto|will be + participio|The winner will be announced tomorrow.
+T|può essere fatto|can be + participio|This can be recycled.
+T|deve essere fatto|must be + participio|The form must be signed.
+!|Dopo will, can e must c'è sempre be: it will be finished (non «it will finished»).|بعد از will، can و must همیشه be می‌آید: it will be finished (نه «it will finished»).
+Q|The road ___ closed since Monday.|has been;is been;has;will|Con since: has been + participio.|با since: has been + اسم مفعول.
+Q|The results will ___ tomorrow.|be announced;announced;been announced;announce|Will be + participio.|will be + اسم مفعول.
+Q|This water can't ___.|be drunk;drunk;drink;been drunk|Can't be + participio.|can't be + اسم مفعول.
+Q|My bike has been ___!|stolen;stole;steal;stealing|Has been + participio: stolen.|has been + اسم مفعول: stolen.
+Q|The door must ___ locked at night.|be;been;is;to be|Must be + participio.|must be + اسم مفعول.
+Q|The letter has ___ sent.|=been|Has been sent: è stata mandata.|has been sent: فرستاده شده است.
+#fewlittle|3|🤏|A few, few, a little, little|a few، few، a little، little
+X|Con le cose che si contano: a few (alcuni, qualche) e few (pochi, non abbastanza). Con quelle che non si contano: a little (un po' di) e little (poco). Con a il senso è positivo, senza a è negativo.|برای چیزهای قابل شمارش: a few (چند تا) و few (کم، ناکافی). برای چیزهای غیرقابل شمارش: a little (کمی) و little (خیلی کم). با a معنی مثبت است و بدون a منفی.
+T|alcuni|a few + plurale|I have a few friends here.
+T|pochi|few + plurale|Few people know this.
+T|un po' di|a little + nome|There's a little milk.
+T|poco|little + nome|We have little time.
+!|Nel parlato, al posto di few e little si dice spesso not many e not much.|در گفتار به جای few و little اغلب می‌گویند not many و not much.
+Q|I'll be ready in ___ minutes.|a few;a little;little;much|Minutes si conta: a few.|minutes قابل شمارش است: a few.
+Q|There's ___ milk in the fridge, enough for two.|a little;a few;few;many|Milk non si conta: a little.|milk قابل شمارش نیست: a little.
+Q|He's lonely. He has ___ friends.|few;little;a little;much|Pochi, senso negativo: few.|کم، معنی منفی: few.
+Q|Hurry! We have very ___ time.|little;few;a few;many|Poco, non si conta: little.|کم، غیرقابل شمارش: little.
+Q|Can I ask you ___ questions?|a few;a little;little;much|Alcune domande: a few.|چند سؤال: a few.
+Q|I speak a ___ Spanish.|=little|Un po' di: a little.|کمی: a little.
+#reported|3|🗨️|Riferire cosa ha detto qualcuno: he said that…|نقل حرف دیگران: he said that…
+X|Quando racconti cosa ha detto qualcuno, il verbo di solito fa un passo indietro: am → was, live → lived, will → would, can → could, have done → had done. «I'm tired» → She said (that) she was tired.|وقتی حرف کسی را نقل می‌کنی، فعل معمولاً یک قدم به گذشته می‌رود: am → was، live → lived، will → would، can → could، have done → had done. «I'm tired» ← She said (that) she was tired.
+T|"I am…"|he said he was…|He said he was busy.
+T|"I work…"|she said she worked…|She said she worked there.
+T|"I will / can…"|he said he would / could…|He said he would call.
+T|"I lost / I have lost…"|she said she had lost…|She said she had lost her keys.
+!|Dopo tell c'è sempre la persona, dopo say no: He told me, he said (non «he said me»).|بعد از tell همیشه شخص می‌آید و بعد از say نه: He told me، he said (نه «he said me»).
+Q|"I'm hungry." → She said she ___ hungry.|was;is;were;has been|Am/is diventa was.|am/is تبدیل به was می‌شود.
+Q|"I will help you." → He said he ___ help me.|would;will;can;did|Will diventa would.|will تبدیل به would می‌شود.
+Q|She ___ me that she was leaving.|told;said;asked;spoke|Con la persona (me) si usa tell: told.|با مفعول شخصی (me) از tell استفاده می‌شود.
+Q|He ___ that he was tired.|said;told;asked;talked|Senza la persona si usa said.|بدون مفعول شخصی از said استفاده می‌شود.
+Q|"I can swim." → He said he ___ swim.|could;can;would can;was|Can diventa could.|can تبدیل به could می‌شود.
+Q|"I have finished." → She said she ___ finished.|=had|Have diventa had.|have تبدیل به had می‌شود.
+#reported_q|3|❔|Riferire una domanda: she asked me where…|نقل یک سؤال: she asked me where…
+X|Quando riferisci una domanda, l'ordine torna quello di una frase normale e il verbo fa un passo indietro: «Where do you live?» → She asked me where I lived. Se la domanda è da sì o no, si usa if: He asked if I was tired.|وقتی سؤالی را نقل می‌کنی، ترتیب کلمه‌ها مثل جمله معمولی می‌شود و فعل یک قدم به گذشته می‌رود: «Where do you live?» ← She asked me where I lived. برای سؤال بله یا خیر if می‌آید: He asked if I was tired.
+T|"Where is…?"|asked where … was|He asked where the bank was.
+T|"Where do you…?"|asked where I + passato|She asked where I worked.
+T|"Do you…?"|asked if I + passato|They asked if I smoked.
+T|un ordine|told me to + verbo|She told me to wait.
+!|Niente do e niente punto di domanda: He asked what I wanted.|نه do می‌آید و نه علامت سؤال: He asked what I wanted.
+Q|"Where do you live?" → She asked me where I ___.|lived;live;did live;do live|Ordine normale e un passo indietro: I lived.|ترتیب معمولی و یک قدم به گذشته: I lived.
+Q|"Are you tired?" → He asked me ___ I was tired.|if;that;what;do|Domanda da sì o no: if.|سؤال بله یا خیر: if.
+Q|"What time is it?" → She asked what time ___.|it was;was it;is it;did it|Prima il soggetto: it was.|اول فاعل: it was.
+Q|"Sit down!" → He told me ___ down.|to sit;sit;sitting;that sit|Un ordine: told me to + verbo.|دستور: told me to + فعل.
+Q|"Can you drive?" → They asked if I ___ drive.|could;can;do;am|Can diventa could.|can تبدیل به could می‌شود.
+Q|"Do you like jazz?" → He asked ___ I liked jazz.|=if/whether|Domande sì/no indirette: asked if (o whether).|سؤال بله/خیر غیرمستقیم: asked if.
+#cf_b1p|3|🧠|Le strutture del B1+ insieme|ساختارهای B1+ با هم
+X|Per scegliere, chiediti cosa vuoi dire: com'era una volta (used to), cosa era successo prima (had done), una situazione immaginaria (if + passato, would), le parole di un altro (he said he was) o qualcosa che è stato fatto (has been done).|برای انتخاب بپرس چه می‌خواهی بگویی: قبلاً چطور بود (used to)، چه چیزی قبل‌تر اتفاق افتاده بود (had done)، موقعیتی خیالی (if + گذشته، would)، حرف کس دیگر (he said he was) یا کاری که انجام شده (has been done).
+T|com'era una volta|used to + verbo|I used to live here.
+T|successo prima|had + participio|She had already left.
+T|immaginario|If + past simple, would|If I had wings, I'd fly.
+T|parole di un altro|said + passato|He said he was busy.
+T|è stato fatto|has been + participio|The car has been sold.
+!|Dopo when e as soon as, parlando del futuro, resta il presente: I'll call you when I arrive.|بعد از when و as soon as درباره آینده، زمان حال می‌ماند: I'll call you when I arrive.
+Q|If I ___ more money, I'd buy a boat.|had;have;will have;would have|Immaginario: if + passato.|خیالی: if + گذشته.
+Q|She said she ___ come, but she didn't.|would;will;can;is|Parole riferite: will diventa would.|نقل قول: will تبدیل به would می‌شود.
+Q|I ___ play tennis, but now I prefer yoga.|used to;am used to;use to;was used|Una volta, adesso no: used to.|قبلاً، حالا نه: used to.
+Q|When we got to the cinema, the film ___.|had started;has started;starts;start|Era successo prima: had started.|قبلاً اتفاق افتاده بود: had started.
+Q|The match has been ___.|cancelled;cancel;cancelling;to cancel|Has been + participio.|has been + اسم مفعول.
+Q|I'll text you as soon as I ___ (get) there.|=get|As soon as + presente.|as soon as + حال ساده.
 `;
 const GRAMMAR = [];
 GRAMMAR_SRC.trim().split('\n').forEach(line => {

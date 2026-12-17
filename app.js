@@ -38,7 +38,7 @@ const VOCAB_US = [
   [/\bto the cinema\b/gi, 'to the movies', 1], [/\bcinemas\b/gi, 'movie theaters', 1], [/\bcinema\b/gi, 'movie theater', 1],
   [/\bfilms\b/gi, 'movies', 1], [/\bfilm\b/gi, 'movie', 1], [/\bfootball\b/gi, 'soccer', 1],
   [/\bon holiday\b/gi, 'on vacation'], [/\bholidays\b/gi, 'vacations'], [/\bholiday\b/gi, 'vacation'],
-  [/\ba flat\b/gi, 'an apartment'], [/\bflats\b/gi, 'apartments'], [/\bflat\b/gi, 'apartment'],
+  [/\ba flat\b(?! t[yi]re)/gi, 'an apartment'], [/\bflats\b/gi, 'apartments'], [/\bflat\b(?! t[yi]re)/gi, 'apartment'],
   [/\bmums\b/gi, 'moms'], [/\bmum\b/gi, 'mom'], [/\bthe lift\b/gi, 'the elevator'], [/\brubbish\b/gi, 'trash'], [/\btrousers\b/gi, 'pants'],
   [/\bin autumn\b/gi, 'in the fall'], [/\bautumn\b/gi, 'fall'], [/\bmotorway\b/gi, 'highway'], [/\bjumpers?\b/gi, m => m.endsWith('s') ? 'sweaters' : 'sweater'],
   [/\b(have|split|get|bring) the bill\b/gi, '$1 the check'], [/\bthe toilet\b/gi, 'the restroom'], [/\bat the weekend\b/gi, 'on the weekend'],
@@ -291,6 +291,12 @@ function migrateProfile(p) {
     'pp pp_just pp_past|pastcont pastcont_when|modals should might|passive passive_past|gerinf ger|rel rel2'.split('|').map(x => x.split(' ')).forEach(([a, ...bs]) => bs.forEach(b => { if (l['g:' + a] && !l['g:' + b]) l['g:' + b] = l['g:' + a]; }));
     LESSONS[2].forEach(x => { if (x.kind === 'c' && !l[x.id] && x.items.every(it => cards[it.key])) l[x.id] = 2; });
     p.lessons = l; p.lsv = 8; localStorage.setItem('et_p_' + p.id, JSON.stringify(p));
+  }
+  if (!(p.lsv >= 9)) { // B1+ rifatto come il B1. Quello che era già fatto resta fatto
+    const l = p.lessons || {}, cards = p.cards || {};
+    'usedto usedto2|pastperf pastperf_cf|cond2 cond12|reported reported_q'.split('|').map(x => x.split(' ')).forEach(([a, b]) => { if (l['g:' + a] && !l['g:' + b]) l['g:' + b] = l['g:' + a]; });
+    LESSONS[3].forEach(x => { if (x.kind === 'c' && !l[x.id] && x.items.every(it => cards[it.key])) l[x.id] = 2; });
+    p.lessons = l; p.lsv = 9; localStorage.setItem('et_p_' + p.id, JSON.stringify(p));
   }
   return p;
 }
@@ -957,8 +963,8 @@ const GFORM_FA = [['frase affermativa, tag negativa', 'جمله مثبت، tag �
   ['ore e momenti', 'ساعت‌ها و لحظه‌ها'], ['giorni e date', 'روزها و تاریخ‌ها'], ['mesi, stagioni, anni', 'ماه‌ها، فصل‌ها، سال‌ها'], ['vicino', 'نزدیک'], ['lontano', 'دور'],
   ['aggettivo', 'صفت'], ['avverbio', 'قید'], ['preposizione', 'حرف اضافه'], ['nome', 'اسم'], ['cosa', 'چیز'], ['participio passato', 'اسم مفعول'], ['participio', 'اسم مفعول'], ['verbo base', 'فعل ساده'], ['verbo in -ing', 'فعل + ing'], ['verbo al passato', 'فعل گذشته'], ['verbo', 'فعل'],
   ['soggetto', 'فاعل'], ['ausiliare', 'فعل کمکی'], ['persona', 'شخص'], ['numero', 'عدد'], ['parte in risalto', 'بخش مورد تأکید'], ['mentre / perché', 'وقتی / چون'], ['dopo aver…', 'بعد از اینکه…'], ['passivo', 'مجهول']];
-const GFORM_FA_ALL = { 'an + a, e, i, o, u': 'an + a, e, i, o, u', 'nome al plurale': 'اسم جمع', 'have/has + participio + for + durata': 'have/has + اسم مفعول + for + مدت', 'have/has + participio + since + inizio': 'have/has + اسم مفعول + since + شروع', 'was / were + -ing + when + passato': 'was / were + ing + when + گذشته', 'While + was / were + -ing, passato': 'While + was / were + ing، گذشته', 'If + presente, will': 'If + حال، will', 'a lot of + tutto': 'a lot of + همه چیز', "wasn't / weren't (senza did)": "wasn't / weren't (بدون did)", 'fino a quando': 'تا وقتی که', 'quando': 'وقتی', 'prima / dopo': 'قبل / بعد', 'mentre': 'در حالی که', 'verso / da': 'به سمت / از', "da un lato all'altro": 'از یک طرف به طرف دیگر', 'lungo': 'در امتداد', 'attraverso / intorno': 'از میان / دور', 'il motivo': 'دلیل', 'il risultato': 'نتیجه', 'ma / oppure': 'اما / یا', 'se': 'اگر', '-ed / verbo irregolare': '-ed / فعل بی‌قاعده' };
-const gForm = f => lang() === 'fa' ? GFORM_FA_ALL[f] || GFORM_FA.reduce((s, [a, b]) => s.split(a).join(b), f) : f;
+const GFORM_FA_ALL = { 'will … when + presente': 'will … when + حال', 'will … as soon as + presente': 'will … as soon as + حال', 'will … until + presente': 'will … until + حال', 'will … before / after + presente': 'will … before / after + حال', 'am / is / are able to + verbo': 'am / is / are able to + فعل', 'will be able to + verbo': 'will be able to + فعل', 'was / were able to + verbo': 'was / were able to + فعل', 'have / has been able to + verbo': 'have / has been able to + فعل', 'so that + soggetto + can / could…': 'so that + فاعل + can / could…', 'where / what / who + soggetto + is': 'where / what / who + فاعل + is', 'when / how… + soggetto + verbo': 'when / how… + فاعل + فعل', 'if + soggetto + verbo': 'if + فاعل + فعل', 'am / is / are used to + -ing': 'am / is / are used to + ing', 'am getting used to + -ing': 'am getting used to + ing', 'past simple + past simple': 'گذشته ساده + گذشته ساده', 'because + had + participio': 'because + had + اسم مفعول', 'make + persona + verbo': 'make + شخص + فعل', 'let + persona + verbo': 'let + شخص + فعل', 'want + persona + to + verbo': 'want + شخص + to + فعل', 'ask / tell + persona + to + verbo': 'ask / tell + شخص + to + فعل', 'so + aggettivo': 'so + صفت', 'such a / an + aggettivo + nome': 'such a / an + صفت + اسم', 'such + aggettivo + nome': 'such + صفت + اسم', 'If + presente, will + verbo': 'If + حال، will + فعل', 'although + soggetto + verbo': 'although + فاعل + فعل', 'despite + nome / -ing': 'despite + اسم / ing', 'However, + frase': 'However, + جمله', 'has / have been + participio': 'has / have been + اسم مفعول', 'a few + plurale': 'a few + اسم جمع', 'few + plurale': 'few + اسم جمع', 'asked where I + passato': 'asked where I + گذشته', 'asked if I + passato': 'asked if I + گذشته', 'said + passato': 'said + گذشته', 'an + a, e, i, o, u': 'an + a, e, i, o, u', 'nome al plurale': 'اسم جمع', 'have/has + participio + for + durata': 'have/has + اسم مفعول + for + مدت', 'have/has + participio + since + inizio': 'have/has + اسم مفعول + since + شروع', 'was / were + -ing + when + passato': 'was / were + ing + when + گذشته', 'While + was / were + -ing, passato': 'While + was / were + ing، گذشته', 'If + presente, will': 'If + حال، will', 'a lot of + tutto': 'a lot of + همه چیز', "wasn't / weren't (senza did)": "wasn't / weren't (بدون did)", 'fino a quando': 'تا وقتی که', 'quando': 'وقتی', 'prima / dopo': 'قبل / بعد', 'mentre': 'در حالی که', 'verso / da': 'به سمت / از', "da un lato all'altro": 'از یک طرف به طرف دیگر', 'lungo': 'در امتداد', 'attraverso / intorno': 'از میان / دور', 'il motivo': 'دلیل', 'il risultato': 'نتیجه', 'ma / oppure': 'اما / یا', 'se': 'اگر', '-ed / verbo irregolare': '-ed / فعل بی‌قاعده' };
+const gForm = f => lang() === 'fa' ? (GFORM_FA_ALL[f] || GFORM_FA.reduce((s, [a, b]) => s.split(a).join(b), f)).replace(/ ([+/]) /g, '\u200e $1 \u200e') : f; // \u200e: i pezzi restano nell'ordine inglese, da sinistra a destra
 const gLabel = l => l === '+' ? '✅ ' + t('Affermativa') : l === '-' ? '❌ ' + t('Negativa') : l === '?' ? '❓ ' + t('Domanda') : esc(t(l));
 function gTheoryHtml(g) {
   return `<h2>${g.icon} ${esc(gTitle(g))}</h2><p dir="auto" style="line-height:1.7;margin-top:8px">${esc(gTx(g.x))}</p>
@@ -3703,7 +3709,7 @@ VIEWS.settings = () => {
   $('#svn').onclick = () => { const n = $('#nm').value.trim(); if (n) { P.name = n; save(); toast(t('Salvato')); stay(); } };
 
 };
-const APP_VERSION = '1.16.0', APP_DATE = '2026-12-17'; // aggiornati da build_telefono.py
+const APP_VERSION = '1.17.0', APP_DATE = '2026-12-17'; // aggiornati da build_telefono.py
 const versionLabel = () => `v${APP_VERSION} · ${new Date(APP_DATE + 'T12:00').toLocaleDateString(lang() === 'fa' ? 'fa-IR' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}`;
 const APP_URL = 'https://michelexh1.github.io/English-Together1/';
 const appLink = () => location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, '') : APP_URL;
