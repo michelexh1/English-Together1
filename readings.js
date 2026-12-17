@@ -324,6 +324,14 @@ F این روزها خیلی‌ها تقریباً همه چیز را آنلای
 ? What can be annoying online?|Sending things back|Paying|Finding products
 ? Why do some people prefer shops?|They like touching things before buying.|Shops are cheaper.|Shops are faster.
 > Do you prefer shopping online or in shops? Why?|Preferisci comprare online o nei negozi? Perché?|خرید آنلاین را ترجیح می‌دهی یا از مغازه؟ چرا؟|I prefer shops for clothes because I want to try them on, but I buy books online.
+=r_firstday|2|Emozioni e carattere|🏫|The first day
+E Sam has had a new job since Monday. On the first day he was nervous and a bit scared. He arrived early, but nobody was there, and he felt lonely. Then a cheerful woman came in and gave him a coffee. "Don't be shy," she said. "I was anxious on my first day too!" She was kind and patient, and after an hour Sam was calm. He has been there for four days now, and he's already proud of his work.
+I Sam ha un nuovo lavoro da lunedì. Il primo giorno era agitato e un po' spaventato. È arrivato presto, ma non c'era nessuno e si è sentito solo. Poi è entrata una donna allegra e gli ha dato un caffè. «Non essere timido», ha detto. «Anch'io ero in ansia il mio primo giorno!» È stata gentile e paziente, e dopo un'ora Sam era calmo. Ormai è lì da quattro giorni ed è già orgoglioso del suo lavoro.
+F سام از دوشنبه کار جدیدی دارد. روز اول مضطرب و کمی ترسیده بود. زود رسید، ولی کسی آنجا نبود و احساس تنهایی کرد. بعد زنی سرحال وارد شد و به او یک قهوه داد. گفت: «خجالتی نباش. من هم روز اولم نگران بودم!» مهربان و صبور بود و بعد از یک ساعت سام آرام شد. حالا چهار روز است آنجاست و از همین حالا به کارش افتخار می‌کند.
+? How did Sam feel on the first day?|Nervous and a bit scared|Bored|Angry
+? What did the woman give him?|A coffee|A book|A phone
+? How long has he been there?|For four days|For a month|Since yesterday
+> How did you feel on your first day at work or at school?|Come ti sei sentito il primo giorno di lavoro o di scuola?|روز اول کار یا مدرسه چه حسی داشتی؟|I was nervous, but the other people were kind and friendly.
 =r_people|2|Emozioni e carattere|🙂|Two very different sisters
 E My two sisters are completely different. Leila is sociable and talkative: she loves parties and makes friends everywhere. Mina is quieter and more creative. She loves painting at home and she doesn't like going out. Leila is sometimes a bit moody, while Mina is very easy-going. They argue sometimes, but they are each other's best friends.
 I Le mie due sorelle sono completamente diverse. Leila è socievole e chiacchierona: adora le feste e fa amicizia ovunque. Mina è più tranquilla e più creativa. Adora dipingere a casa e non le piace uscire. Leila a volte è un po' lunatica, mentre Mina è molto tranquilla. A volte litigano, ma sono l'una la migliore amica dell'altra.

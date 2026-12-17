@@ -903,6 +903,10 @@ const LESSONS = LEVELS.map(() => []);
       const items = (PRACTICE[f[0]] || []).map((x, j) => ({ key: 'p:' + x.en, type: 'p', en: x.en, it: x.it, fa: x.fa, cat: 'path', lv, i: 900 + j }));
       items.forEach(x => { PHRASES.push(x); ITEM[x.key] = x; }); if (items.length) LESSONS[lv].push({ kind: 'p', mix: f[0], asks: ASKS[f[0]] || [], items, id: 'x:' + f[0], unit: u }); return;
     }
+    if (k === 'M') { // parole già imparate in frasi nuove
+      const ctx = (typeof CONTEXT !== 'undefined' && CONTEXT[f[0]] || []).filter(x => (x.w = byEn.get(x.head)));
+      if (ctx.length) LESSONS[lv].push({ kind: 'm', ctx, rule, items: [], id: 'm:' + f[0], unit: u }); return;
+    }
     if (k === 'C') { // parole nuove dentro gli esercizi: ogni parola ha la sua frase con la regola appena spiegata
       const ctx = (typeof CONTEXT !== 'undefined' && CONTEXT[f[0]] || []).filter(x => (x.w = byEn.get(x.head))), items = ctx.map(x => x.w);
       items.forEach(x => { x.lv = lv; (byKey.get(x.key) || []).forEach(y => { y.lv = lv; }); });
@@ -932,26 +936,28 @@ const ctxPlain = c => ctxSplit(c.en).map(x => ctxRight(x.s)).join('');
 const ctxHtml = (c, gap) => ctxSplit(c.en).map(x => { // gap: 'w' = manca la parola nuova, 'g' = manca la forma del verbo
   if (x.w && gap === 'w') return '<span class="blank">_____</span>';
   const h = x.s.split(/(\[[^\]]*\])/).map(y => y[0] === '[' ? (gap === 'g' ? '<span class="blank">_____</span>' : esc(ctxRight(y))) : esc(y)).join('');
-  return x.w ? `<mark class="neww">${h}</mark>` : h; }).join('');
+  return x.w ? `<mark class="neww">${h}</mark>` : h; }).join('').replace(/(<span class="blank">_____<\/span>)([,.?!;:]+)/g, '<span style="white-space:nowrap">$1$2</span>');
+const isVerb = x => /^\S*[aei]r(e|si|sene)\b/.test(x.it || ''); // dalla traduzione: andare, vestirsi…
 const ctxOpts = c => (c.en.match(/\[([^\]]*)\]/) || ['', ''])[1].split(';').filter(Boolean);
 const ctxWord = c => { const w = ctxRight(ctxSplit(c.en).find(x => x.w).s); return /^[A-Z][a-z]/.test(w) && !/^[A-Z]/.test(c.w.en) ? w[0].toLowerCase() + w.slice(1) : w; };
+const ctxOnce = xs => { const seen = new Set(); return shuffle(xs).filter(c => !seen.has(c.src) && seen.add(c.src)); }; // una domanda per frase
 const sameMean = (a, b) => { const k = x => mean(x).toLowerCase().split(/\s*[,/();،]\s*/).filter(Boolean), m = k(b); return k(a).some(x => m.includes(x)); };
 const ctxGram = (c, g) => { const o = ctxOpts(c); return { sub: '📗 ' + t('Scegli la forma giusta'), prompt: ctxHtml(c, 'g') + `<div class="muted ctxtr" dir="auto">${esc(gTx(c))}</div>`, ltr: true, opts: o, right: o[0], full: esc(ctxPlain(c)), sayFull: ctxPlain(c), g, few: true }; };
 const ctxFill = (c, ctx) => ({ sub: '✏️ ' + t('Quale parola manca?'), prompt: ctxHtml(c, 'w') + `<div class="muted ctxtr" dir="auto">${esc(gTx(c))}</div>`, ltr: true, few: true, key: c.w.key, right: ctxWord(c), sayFull: ctxPlain(c), full: esc(ctxPlain(c)),
-  opts: [ctxWord(c), ...shuffle(ctx.filter(x => x !== c && !sameMean(x.w, c.w) && ctxWord(x) !== ctxWord(c))).slice(0, 3).map(ctxWord)] });
+  opts: [ctxWord(c), ...shuffle(ctx.filter(x => x.src !== c.src && !sameMean(x.w, c.w) && ctxWord(x) !== ctxWord(c))).sort((a, b) => (isVerb(b.w) === isVerb(c.w)) - (isVerb(a.w) === isVerb(c.w))).map(ctxWord).filter((w, i, a) => a.indexOf(w) === i).slice(0, 3)] });
 const unitName = u => lang() === 'fa' ? u.fa : u.it;
 const lessonStars = (lv, i) => (P.lessons || {})[LESSONS[lv][i].id] || 0;
-const kindIcon = k => ({ p: '💬', g: '📗', r: '📖', d: '🗣️', s: '🎭', v: '🎯', z: '🔁', c: '✏️' })[k] || '📘';
-const lessonTitle = l => l.kind === 'v' ? t('Mini-verifica') : l.kind === 'z' ? t('Riepilogo delle unità {a}-{b}', { a: Math.max(1, l.unit.n - 2), b: l.unit.n }) : l.kind === 'g' ? gTitle(l.g) : l.kind === 'r' ? l.r.title : l.kind === 'd' ? (lang() === 'fa' ? l.d.fa : l.d.it) : l.kind === 's' ? t(l.s.title) : l.items.slice(0, 3).map(x => x.en).join(' · ');
-const lessonLabel = l => ({ g: t('Grammatica'), r: t('Lettura'), d: t('Dialogo'), s: t('Storia'), v: t('{n} domande', { n: 10 }), z: t('{n} domande', { n: 20 }) })[l.kind] || (l.kind === 'c' ? t('Esercizi con parole nuove') : l.mix ? t('Metti insieme') : l.kind === 'p' ? t('Frasi') : t('Parole')) + ' · ' + l.items.length;
-const gTx = o => o ? (lang() === 'fa' ? o.fa : o.it) : '';
+const kindIcon = k => ({ p: '💬', g: '📗', r: '📖', d: '🗣️', s: '🎭', v: '🎯', z: '🔁', c: '✏️', m: '♻️' })[k] || '📘';
+const lessonTitle = l => l.kind === 'm' ? t('Parole che conosci, frasi nuove') : l.kind === 'v' ? t('Mini-verifica') : l.kind === 'z' ? t('Riepilogo delle unità {a}-{b}', { a: Math.max(1, l.unit.n - 2), b: l.unit.n }) : l.kind === 'g' ? gTitle(l.g) : l.kind === 'r' ? l.r.title : l.kind === 'd' ? (lang() === 'fa' ? l.d.fa : l.d.it) : l.kind === 's' ? t(l.s.title) : l.items.slice(0, 3).map(x => x.en).join(' · ');
+const lessonLabel = l => ({ m: t('{n} frasi', { n: new Set(l.ctx?.map(c => c.src)).size }), g: t('Grammatica'), r: t('Lettura'), d: t('Dialogo'), s: t('Storia'), v: t('{n} domande', { n: 10 }), z: t('{n} domande', { n: 20 }) })[l.kind] || (l.kind === 'c' ? t('Esercizi con parole nuove') : l.mix ? t('Metti insieme') : l.kind === 'p' ? t('Frasi') : t('Parole')) + ' · ' + l.items.length;
+const gTx = o => o ? (lang() === 'fa' ? (/^[A-Za-z]/.test(o.fa) ? '\u200f' : '') + o.fa : o.it) : ''; // \u200f: una spiegazione in farsi che comincia con una parola inglese resta da destra a sinistra
 const gTitle = g => lang() === 'fa' ? g.fa : g.it;
 const GFORM_FA = [['frase affermativa, tag negativa', 'جمله مثبت، tag منفی'], ['frase negativa, tag affermativa', 'جمله منفی، tag مثبت'], ['verbo normale', 'فعل معمولی'],
   ['parola domanda', 'کلمه پرسشی'], ['dentro · sopra · sotto', 'داخل · روی · زیر'], ['accanto · dietro · davanti', 'کنار · پشت · جلو'], ['tra · in un punto', 'بین · در یک نقطه'],
   ['ore e momenti', 'ساعت‌ها و لحظه‌ها'], ['giorni e date', 'روزها و تاریخ‌ها'], ['mesi, stagioni, anni', 'ماه‌ها، فصل‌ها، سال‌ها'], ['vicino', 'نزدیک'], ['lontano', 'دور'],
   ['aggettivo', 'صفت'], ['avverbio', 'قید'], ['preposizione', 'حرف اضافه'], ['nome', 'اسم'], ['cosa', 'چیز'], ['participio passato', 'اسم مفعول'], ['participio', 'اسم مفعول'], ['verbo base', 'فعل ساده'], ['verbo in -ing', 'فعل + ing'], ['verbo al passato', 'فعل گذشته'], ['verbo', 'فعل'],
   ['soggetto', 'فاعل'], ['ausiliare', 'فعل کمکی'], ['persona', 'شخص'], ['numero', 'عدد'], ['parte in risalto', 'بخش مورد تأکید'], ['mentre / perché', 'وقتی / چون'], ['dopo aver…', 'بعد از اینکه…'], ['passivo', 'مجهول']];
-const GFORM_FA_ALL = { 'have/has + participio + for + durata': 'have/has + اسم مفعول + for + مدت', 'have/has + participio + since + inizio': 'have/has + اسم مفعول + since + شروع', 'was / were + -ing + when + passato': 'was / were + ing + when + گذشته', 'While + was / were + -ing, passato': 'While + was / were + ing، گذشته', 'If + presente, will': 'If + حال، will', 'a lot of + tutto': 'a lot of + همه چیز', "wasn't / weren't (senza did)": "wasn't / weren't (بدون did)", 'fino a quando': 'تا وقتی که', 'quando': 'وقتی', 'prima / dopo': 'قبل / بعد', 'mentre': 'در حالی که', 'verso / da': 'به سمت / از', "da un lato all'altro": 'از یک طرف به طرف دیگر', 'lungo': 'در امتداد', 'attraverso / intorno': 'از میان / دور', 'il motivo': 'دلیل', 'il risultato': 'نتیجه', 'ma / oppure': 'اما / یا', 'se': 'اگر', '-ed / verbo irregolare': '-ed / فعل بی‌قاعده' };
+const GFORM_FA_ALL = { 'an + a, e, i, o, u': 'an + a, e, i, o, u', 'nome al plurale': 'اسم جمع', 'have/has + participio + for + durata': 'have/has + اسم مفعول + for + مدت', 'have/has + participio + since + inizio': 'have/has + اسم مفعول + since + شروع', 'was / were + -ing + when + passato': 'was / were + ing + when + گذشته', 'While + was / were + -ing, passato': 'While + was / were + ing، گذشته', 'If + presente, will': 'If + حال، will', 'a lot of + tutto': 'a lot of + همه چیز', "wasn't / weren't (senza did)": "wasn't / weren't (بدون did)", 'fino a quando': 'تا وقتی که', 'quando': 'وقتی', 'prima / dopo': 'قبل / بعد', 'mentre': 'در حالی که', 'verso / da': 'به سمت / از', "da un lato all'altro": 'از یک طرف به طرف دیگر', 'lungo': 'در امتداد', 'attraverso / intorno': 'از میان / دور', 'il motivo': 'دلیل', 'il risultato': 'نتیجه', 'ma / oppure': 'اما / یا', 'se': 'اگر', '-ed / verbo irregolare': '-ed / فعل بی‌قاعده' };
 const gForm = f => lang() === 'fa' ? GFORM_FA_ALL[f] || GFORM_FA.reduce((s, [a, b]) => s.split(a).join(b), f) : f;
 const gLabel = l => l === '+' ? '✅ ' + t('Affermativa') : l === '-' ? '❌ ' + t('Negativa') : l === '?' ? '❓ ' + t('Domanda') : esc(t(l));
 function gTheoryHtml(g) {
@@ -983,7 +989,7 @@ function pathSection() {
   const tile = l => { const st = lessonStars(lv, l.i), open = lessonOpen(lv, l.i);
     return `<button class="lesson ${st ? 'done' : ''} ${open ? '' : 'locked'} ${nx === l ? 'next' : ''}" style="--c:${L.color}" ${open ? `onclick="startLesson(${lv},${l.i})"` : 'disabled'}>
       <div class="ln">${open ? kindIcon(l.kind) : '🔒'} ${t('Lezione {n}', { n: l.i + 1 })}</div>
-      <div class="lw" ${'gdsvz'.includes(l.kind) ? 'dir="auto"' : 'dir="ltr"'}>${esc(lessonTitle(l))}</div>
+      <div class="lw" ${'gdsvzm'.includes(l.kind) ? 'dir="auto"' : 'dir="ltr"'}>${esc(lessonTitle(l))}</div>
       <div class="ls">${st ? '⭐'.repeat(st) + '☆'.repeat(3 - st) : open ? lessonLabel(l) : ''}</div></button>`; };
   const go1 = nx ? `<button class="btn primary lg" onclick="startLesson(${lv},${nx.i})">▶️ ${t('Continua: {l} lezione {n}', { l: L.code, n: nx.i + 1 })}</button>`
     : examOpen(lv) && !examOk(lv) ? `<button class="btn primary lg" onclick="examIntro(${lv})">🎓 ${t('Fai l\'esame {l}', { l: L.code })}</button>` : '';
@@ -1009,7 +1015,7 @@ const shortPrompt = s => s.split(' ').length <= 7;
 function mixedQs(ls, n, used = new Set()) {
   const canHear = !!(window.speechSynthesis && EN_VOICE), out = [];
   const add = (q, l, id) => { if (out.length >= n || used.has(id)) return false; used.add(id); const r = q.onRes; out.push(Object.assign(q, { src: l, onRes: ok => { if (r) r(ok); } })); return true; };
-  const gs = shuffle(ls.filter(l => l.kind === 'g')), ps = shuffle(ls.filter(l => l.kind === 'p').flatMap(l => l.items.map(x => [x, l]))), cs = shuffle(ls.filter(l => l.kind === 'c').flatMap(l => l.ctx.map(c => [c, l]))), ws = shuffle(ls.filter(l => 'wc'.includes(l.kind)).flatMap(l => l.items.map(x => [x, l])));
+  const gs = shuffle(ls.filter(l => l.kind === 'g')), ps = shuffle(ls.filter(l => l.kind === 'p').flatMap(l => l.items.map(x => [x, l]))), cs = shuffle(ls.filter(l => 'cm'.includes(l.kind)).flatMap(l => l.ctx.map(c => [c, l]))), ws = shuffle(ls.filter(l => 'wc'.includes(l.kind)).flatMap(l => l.items.map(x => [x, l])));
   const mc = (x, kind) => kind === 'e' ? { sub: t('Come si dice in inglese?'), prompt: M(mean(x)), opts: [x.en, ...distract(x, 'en')], right: x.en, full: E(x.en), sayFull: x.en, key: x.key }
     : { sub: kind === 'l' ? '🎧 ' + t('Ascolta e scegli il significato') : t('Cosa significa?'), prompt: kind === 'l' ? '🎧' : E(x.en), say: x.en, autoSay: kind === 'l', opts: [mean(x), ...distract(x, 'm')], right: mean(x), full: pair(E(x.en), M(mean(x))), optsLtr: false, key: x.key };
   const write = x => ({ sub: '✍️ ' + t('Scrivi in inglese'), prompt: M(mean(x)) + `<div class="mask" dir="ltr" style="font-size:1rem">${esc(letterMask(x.en))}</div>`, ans: [x.en], lenient: x.type === 'w', sent: x.type === 'p', tr: mean(x), right: x.en, full: E(x.en), sayFull: x.en, key: x.key });
@@ -1023,7 +1029,7 @@ function mixedQs(ls, n, used = new Set()) {
   ps.forEach(([x, l]) => add(mc(x, 'e'), l, x.key));
   return shuffle(out);
 }
-const learnLessons = ls => ls.filter(l => 'gpwc'.includes(l.kind));
+const learnLessons = ls => ls.filter(l => 'gpwcm'.includes(l.kind));
 // mini-verifica: 10 domande sull'unità. Riepilogo: 20 domande = scegliere la forma giusta tra tutte + ultime 3 unità + unità più vecchie + errori personali
 function checkQs(L) {
   const ls = LESSONS[L.lv];
@@ -1050,7 +1056,7 @@ function startLesson(lv, i) {
   clearTimers(); currentView = 'home'; PATH_LV = lv; topbar(); window.scrollTo(0, 0);
   const L = LESSONS[lv][i]; const items = L.items; const S = { ok: 0, n: 0, wrong: [] };
   const canHear = window.speechSynthesis && EN_VOICE, canSpeak = !!SR;
-  const steps = 'vz'.includes(L.kind) ? ['cintro', 'check'] : L.kind === 'c' ? ['meet', 'gform', 'gap', 'order', 'dictate', 'pron'].filter(x => (canHear || x !== 'dictate') && (canSpeak || x !== 'pron')) : L.asks && L.asks.length ? ['intro', 'quiz', 'listen', 'order', 'trad', 'mine'].filter(x => canHear || x !== 'listen') : L.kind === 'd' || L.kind === 's' ? ['ext'] : L.kind === 'r' ? 'read rquiz ask'.split(' ') : L.kind === 'g' ? ['theory', 'gquiz', 'gbuild'] : (L.kind === 'p' ? ['intro', 'quiz', 'listen', 'order', 'dictate', 'pron'] : ['intro', 'match', 'quiz', 'listen', 'dictate', 'spell', 'pron'])
+  const steps = 'vz'.includes(L.kind) ? ['cintro', 'check'] : L.kind === 'm' ? ['gap', 'gform', 'order', 'trad'].filter(x => x !== 'gform' || L.ctx.some(c => ctxOpts(c).length)) : L.kind === 'c' ? ['meet', 'gform', 'gap', 'order', 'dictate', 'pron'].filter(x => (canHear || x !== 'dictate') && (canSpeak || x !== 'pron')) : L.asks && L.asks.length ? ['intro', 'quiz', 'listen', 'order', 'trad', 'mine'].filter(x => canHear || x !== 'listen') : L.kind === 'd' || L.kind === 's' ? ['ext'] : L.kind === 'r' ? 'read rquiz ask'.split(' ') : L.kind === 'g' ? ['theory', 'gquiz', 'gbuild'] : (L.kind === 'p' ? ['intro', 'quiz', 'listen', 'order', 'dictate', 'pron'] : ['intro', 'match', 'quiz', 'listen', 'dictate', 'spell', 'pron'])
     .filter(x => (canHear || (x !== 'listen' && x !== 'dictate')) && (canSpeak || x !== 'pron'));
   let st = -1;
   const title = () => `${kindIcon(L.kind)} ${LEVELS[lv].code} · ${t('Lezione {n}', { n: i + 1 })} · ${t('passo {a}/{b}', { a: st + 1, b: steps.length })}`;
@@ -1106,7 +1112,7 @@ function startLesson(lv, i) {
   };
   // --- traduci scrivendo tutta la frase; al primo errore arrivano le iniziali, al secondo la risposta ---
   const trad = () => {
-    const xs = shuffle(items.filter(x => shortPrompt(x.en))).slice(0, 3); let k = 0;
+    const xs = shuffle(sents.filter(x => L.kind === 'm' ? x.en.split(' ').length <= 9 : shortPrompt(x.en))).slice(0, 3); let k = 0;
     const draw = () => {
       if (k >= xs.length) return next();
       const x = xs[k]; let tries = 0, done = false; SAY.length = 0; document.onkeydown = null;
@@ -1168,7 +1174,7 @@ function startLesson(lv, i) {
     draw();
   };
   // --- dal B1: la parola nuova si incontra nella frase. Provare a indovinarla non toglie stelle ---
-  const sents = L.ctx ? L.ctx.map(c => ({ key: c.w.key, type: 'p', lv, en: ctxPlain(c), it: c.it, fa: c.fa })) : items;
+  const sents = L.ctx ? ctxOnce(L.ctx).map(c => ({ key: c.w.key, type: 'p', lv, en: ctxPlain(c), it: c.it, fa: c.fa })) : items;
   const meet = () => {
     let k = 0;
     const draw = () => {
@@ -1190,8 +1196,8 @@ function startLesson(lv, i) {
     draw();
   };
   const cRun = qs => qRun({ qs, S, head: (k, n) => playHead(title(), k, n, 'path'), onDone: next });
-  const gform = () => cRun(shuffle(L.ctx.filter(c => ctxOpts(c).length)).slice(0, 5).map(c => ctxGram(c, L.rule)));
-  const gap = () => cRun(shuffle(L.ctx).slice(0, 5).map(c => ctxFill(c, L.ctx)));
+  const gform = () => cRun(ctxOnce(L.ctx.filter(c => ctxOpts(c).length)).slice(0, 5).map(c => ctxGram(c, L.rule)));
+  const gap = () => cRun(ctxOnce(L.ctx).slice(0, L.kind === 'm' ? 10 : 5).map(c => ctxFill(c, L.ctx)));
   // --- mini-verifica e riepilogo ---
   const cintro = () => {
     html(`<div class="play"><div class="playhead"><button class="btn ghost" onclick="go('path')">${BACK()} ${t('Esci')}</button><b>${title()}</b><span></span></div>
@@ -3697,7 +3703,7 @@ VIEWS.settings = () => {
   $('#svn').onclick = () => { const n = $('#nm').value.trim(); if (n) { P.name = n; save(); toast(t('Salvato')); stay(); } };
 
 };
-const APP_VERSION = '1.15.0', APP_DATE = '2026-12-17'; // aggiornati da build_telefono.py
+const APP_VERSION = '1.16.0', APP_DATE = '2026-12-17'; // aggiornati da build_telefono.py
 const versionLabel = () => `v${APP_VERSION} · ${new Date(APP_DATE + 'T12:00').toLocaleDateString(lang() === 'fa' ? 'fa-IR' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}`;
 const APP_URL = 'https://michelexh1.github.io/English-Together1/';
 const appLink = () => location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, '') : APP_URL;

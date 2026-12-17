@@ -1,6 +1,7 @@
 // English Together – dal B1 in su le parole nuove arrivano dentro gli esercizi, senza elenco prima.
 // #id (usato in curriculum.js con C|id), poi una riga per parola: inglese|italiano|farsi
 // {parola} = la parola nuova; {forma usata=parola del dizionario} se nella frase è coniugata o al plurale
+// #r1, #r2… (usati con M|id) = parole già imparate che tornano in frasi nuove: qui una frase può avere più {parole}
 // [giusta;sbagliata;sbagliata] = la forma da scegliere, con la regola appena spiegata
 const CONTEXT_SRC = `
 #v1
@@ -561,9 +562,249 @@ Everyone who works [has to;have to;must to] pay {tax}.|Chiunque lavora deve paga
 He's been an Italian {citizen} [since;for;ago] 2012.|È cittadino italiano dal 2012.|از سال ۲۰۱۲ شهروند ایتالیا است.
 The {population} of this town [might;mights;might to] double in ten years.|La popolazione di questa città potrebbe raddoppiare in dieci anni.|جمعیت این شهر شاید تا ده سال دیگر دو برابر شود.
 They want [to fight;fighting;fight] {poverty} all over the world.|Vogliono combattere la povertà in tutto il mondo.|می‌خواهند در سراسر دنیا با فقر مبارزه کنند.
+#r1
+We {explored=explore} the city on a bus {tour}.|Abbiamo esplorato la città con un tour in autobus.|با تور اتوبوسی شهر را گشتیم.
+First we {checked in=check in}, then we went {sightseeing}.|Prima abbiamo fatto il check-in, poi siamo andati a visitare la città.|اول پذیرش شدیم، بعد به گشت‌وگذار در شهر رفتیم.
+Last summer we {visited=visit} an {ancient} {castle}.|L'estate scorsa abbiamo visitato un antico castello.|تابستان گذشته از یک قلعه قدیمی دیدن کردیم.
+The {journey} was long, but the {landscape} was beautiful.|Il viaggio è stato lungo, ma il paesaggio era bellissimo.|سفر طولانی بود، ولی منظره زیبا بود.
+He has written a {famous} book about the {history} of this {palace}.|Ha scritto un libro famoso sulla storia di questo palazzo.|او کتاب معروفی درباره تاریخ این کاخ نوشته است.
+Is there any {accommodation} {available} near the {coast}?|C'è qualche alloggio disponibile vicino alla costa?|نزدیک ساحل جای اقامت خالی هست؟
+The {hostel} was {crowded}, so we [found;have found;find] a hotel.|L'ostello era affollato, quindi abbiamo trovato un hotel.|هاستل شلوغ بود، برای همین یک هتل پیدا کردیم.
+I put my {luggage} in the taxi and carried my {backpack}.|Ho messo i bagagli nel taxi e ho portato lo zaino.|چمدانم را در تاکسی گذاشتم و کوله‌پشتی‌ام را خودم برداشتم.
+The {traffic} in the {capital} is very bad in the morning.|Il traffico nella capitale è pessimo la mattina.|ترافیک پایتخت صبح‌ها خیلی بد است.
+I didn't need a {visa} at the {border} last year.|L'anno scorso alla frontiera non mi serviva il visto.|پارسال در مرز به ویزا احتیاج نداشتم.
+#r2
+Our {guests=guest} have already {checked out=check out}.|I nostri ospiti hanno già lasciato la camera.|مهمان‌های ما اتاق را تحویل داده‌اند.
+I love {foreign} languages and {cultures=culture}.|Amo le lingue e le culture straniere.|عاشق زبان‌ها و فرهنگ‌های خارجی‌ام.
+Have you ever seen the {sunset} in this {valley}?|Hai mai visto il tramonto in questa valle?|تا حالا غروب را در این دره دیده‌ای؟
+It was a great {experience}: we [slept;have slept;sleep] near a {waterfall}.|È stata una grande esperienza: abbiamo dormito vicino a una cascata.|تجربه فوق‌العاده‌ای بود: نزدیک یک آبشار خوابیدیم.
+The plane {landed=land} late and we waited an hour at {customs}.|L'aereo è atterrato in ritardo e abbiamo aspettato un'ora alla dogana.|هواپیما دیر فرود آمد و یک ساعت در گمرک منتظر ماندیم.
+She has {arranged=arrange} the {trip}, but she hasn't made a {booking} yet.|Ha organizzato la gita, ma non ha ancora fatto la prenotazione.|سفر را برنامه‌ریزی کرده، ولی هنوز رزرو نکرده است.
+Check the {arrival} and {departure} times of your train.|Controlla gli orari di arrivo e di partenza del tuo treno.|ساعت رسیدن و حرکت قطارت را نگاه کن.
+What {currency} do they use at your {destination}?|Che valuta usano nella tua destinazione?|در مقصد تو از چه ارزی استفاده می‌کنند؟
+We drove in the wrong {direction} and got lost in the {countryside}.|Abbiamo guidato nella direzione sbagliata e ci siamo persi in campagna.|در جهت اشتباه رانندگی کردیم و در روستا گم شدیم.
+There's a {souvenir} shop in front of the {monument}.|C'è un negozio di souvenir davanti al monumento.|جلوی بنای تاریخی یک مغازه سوغاتی هست.
+#r3
+She has {run out of} money because she loves {fashion}.|Ha finito i soldi perché ama la moda.|پولش تمام شده چون عاشق مد است.
+Do you {own} this car, or is it your father's?|Questa macchina è tua o di tuo padre?|این ماشین مال خودت است یا مال پدرت؟
+This jacket is {useful}, but it's too {expensive}.|Questa giacca è utile, ma è troppo costosa.|این ژاکت به درد می‌خورد، ولی خیلی گران است.
+I've {saved=save} some money, so I can {afford} a new bike.|Ho risparmiato un po' di soldi, quindi posso permettermi una bici nuova.|کمی پول پس‌انداز کرده‌ام، پس می‌توانم دوچرخه نو بخرم.
+Two {customers=customer} have {ordered=order} the same coat.|Due clienti hanno ordinato lo stesso cappotto.|دو مشتری همان پالتو را سفارش داده‌اند.
+I {tried on=try on} the dress in the {fitting room}, but it didn't {fit}.|Ho provato il vestito in camerino, ma non mi stava.|پیراهن را در اتاق پرو پوشیدم، ولی اندازه‌ام نبود.
+The shop has {offered=offer} me a {refund}.|Il negozio mi ha offerto un rimborso.|مغازه پیشنهاد کرده پولم را پس بدهد.
+I {borrowed=borrow} a book and I haven't {returned=return} it yet.|Ho preso in prestito un libro e non l'ho ancora restituito.|کتابی قرض گرفتم و هنوز پسش نداده‌ام.
+The {label} says the {quality} is very good.|L'etichetta dice che la qualità è ottima.|روی برچسب نوشته کیفیتش خیلی خوب است.
+We {spent=spend} a huge {amount} of money at the {shopping centre}.|Abbiamo speso un'enorme quantità di soldi al centro commerciale.|در مرکز خرید پول خیلی زیادی خرج کردیم.
+#r4
+The kids were {excited}, but the dog was {frightened}.|I bambini erano entusiasti, ma il cane era spaventato.|بچه‌ها هیجان‌زده بودند، ولی سگ ترسیده بود.
+He's {attractive} and {interesting}, but too {serious}.|È attraente e interessante, ma troppo serio.|جذاب و جالب است، ولی زیادی جدی است.
+Everybody knows this {emotion}: {fear}.|Tutti conoscono questa emozione: la paura.|همه این احساس را می‌شناسند: ترس.
+I was {surprised} and {pleased} when she called me.|Ero sorpreso e contento quando mi ha chiamato.|وقتی به من زنگ زد تعجب کردم و خوشحال شدم.
+The {cashier} was {kind} and {wrapped=wrap} my gift.|La cassiera è stata gentile e ha incartato il mio regalo.|صندوق‌دار مهربان بود و هدیه‌ام را کادو کرد.
+My brother has {lent=lend} me his {second-hand} car.|Mio fratello mi ha prestato la sua auto usata.|برادرم ماشین دست دومش را به من قرض داده است.
+It's a {waste} of money. That machine is {useless}.|È uno spreco di soldi. Quella macchina è inutile.|پول هدر دادن است. آن دستگاه بی‌فایده است.
+She's {proud} of her first {purchase}: a house!|È orgogliosa del suo primo acquisto: una casa!|به اولین خریدش افتخار می‌کند: یک خانه!
+The {rent} isn't {worth} the price.|L'affitto non vale il prezzo.|اجاره‌اش به قیمتش نمی‌ارزد.
+I was {nervous} because the {delivery} [was;has been;is] late.|Ero agitato perché la consegna era in ritardo.|مضطرب بودم چون بسته دیر کرده بود.
+They've been {disappointed} with that {brand} for years.|Sono delusi da quella marca da anni.|سال‌هاست از آن مارک ناامید شده‌اند.
+We left a {tip} because the waiter was {cheerful} and {polite}.|Abbiamo lasciato una mancia perché il cameriere era allegro ed educato.|انعام گذاشتیم چون گارسون سرحال و مؤدب بود.
+Her {mood} changes quickly, but she never hides her {feelings=feeling}.|Il suo umore cambia in fretta, ma non nasconde mai i suoi sentimenti.|حالش زود عوض می‌شود، ولی هیچ وقت احساساتش را پنهان نمی‌کند.
+#r5
+She's {ambitious} and she's {interested} in history.|È ambiziosa e si interessa di storia.|جاه‌طلب است و به تاریخ علاقه دارد.
+My sister has a great {personality}: she's {creative} and {easy-going}.|Mia sorella ha una bella personalità: è creativa e tranquilla.|خواهرم شخصیت خیلی خوبی دارد: خلاق و راحت است.
+The children are always {energetic} in the morning.|I bambini sono sempre pieni di energia la mattina.|بچه‌ها صبح‌ها همیشه پرانرژی‌اند.
+The kids were {scared}, but they stayed {calm}.|I bambini erano spaventati, ma sono rimasti calmi.|بچه‌ها ترسیده بودند، ولی آرام ماندند.
+He's {shy} and he often feels {lonely}.|È timido e spesso si sente solo.|خجالتی است و اغلب احساس تنهایی می‌کند.
+She has been {anxious} since she heard the news. Be {patient} with her.|È in ansia da quando ha sentito la notizia. Sii paziente con lei.|از وقتی خبر را شنیده نگران است. با او صبور باش.
+I was {embarrassed} because I was {rude} to a {friendly} man.|Ero imbarazzato perché sono stato maleducato con un uomo cordiale.|خجالت‌زده بودم چون با مردی خوش‌برخورد بی‌ادبی کردم.
+He isn't {lazy}. He just hasn't found an {interesting} job yet.|Non è pigro. È solo che non ha ancora trovato un lavoro interessante.|تنبل نیست. فقط هنوز کار جالبی پیدا نکرده است.
+He was {honest} and {brave}: he told us everything.|È stato sincero e coraggioso: ci ha detto tutto.|صادق و شجاع بود: همه چیز را به ما گفت.
+My uncle is {generous}: he has {offered=offer} us his house.|Mio zio è generoso: ci ha offerto la sua casa.|عمویم سخاوتمند است: خانه‌اش را به ما پیشنهاد کرده است.
+I'm {grateful} for this {wonderful} present.|Sono grato per questo regalo meraviglioso.|برای این هدیه فوق‌العاده ممنونم.
+The film was {frightening}, not {boring}!|Il film era spaventoso, non noioso!|فیلم ترسناک بود، نه خسته‌کننده!
+She was {jealous} of her sister for a long time. Now she's {confident}.|È stata gelosa di sua sorella per molto tempo. Adesso è sicura di sé.|مدت زیادی به خواهرش حسودی می‌کرد. حالا اعتماد به نفس دارد.
+#r6
+We were {terrified} because the house was moving.|Eravamo terrorizzati perché la casa si muoveva.|وحشت کرده بودیم چون خانه تکان می‌خورد.
+She's {thrilled} with her new job, and I'm {hopeful} too.|È entusiasta del suo nuovo lavoro, e anch'io sono fiducioso.|از کار جدیدش خیلی هیجان‌زده است و من هم امیدوارم.
+He was {annoyed} because I was late.|Era infastidito perché ero in ritardo.|دلخور بود چون دیر کرده بودم.
+Those children are {silly}, but they {behave} well at school.|Quei bambini sono sciocchi, ma a scuola si comportano bene.|آن بچه‌ها شیطنت می‌کنند، ولی در مدرسه خوب رفتار می‌کنند.
+Our new {neighbour} is {talkative} and {sociable}.|Il nostro nuovo vicino è chiacchierone e socievole.|همسایه جدیدمان پرحرف و اجتماعی است.
+I was {tired of} that {annoying} {noise}.|Ero stufo di quel rumore fastidioso.|از آن صدای آزاردهنده خسته شده بودم.
+He's clever and {funny}, but sometimes he's {arrogant}.|È intelligente e divertente, ma a volte è arrogante.|باهوش و بامزه است، ولی گاهی مغرور می‌شود.
+She was {furious} because they [were making;was making;were make] a {terrible} noise.|Era furiosa perché facevano un rumore terribile.|عصبانی بود چون سروصدای وحشتناکی می‌کردند.
+My boss is {moody}, but my colleagues are {helpful}.|Il mio capo è lunatico, ma i miei colleghi sono disponibili.|رئیسم دمدمی مزاج است، ولی همکارانم کمک می‌کنند.
+There was a {strange} {light} behind the {curtain}.|C'era una luce strana dietro la tenda.|نور عجیبی پشت پرده بود.
+I was {ashamed} because I was {selfish} with my friends.|Mi vergognavo perché ero stato egoista con i miei amici.|خجالت می‌کشیدم چون با دوستانم خودخواه بودم.
+We're {delighted} with our new {apartment}. It's an {exciting} time!|Siamo felicissimi del nostro nuovo appartamento. È un momento emozionante!|از آپارتمان جدیدمان خیلی خوشحالیم. دوران هیجان‌انگیزی است!
+#r7
+He was putting the {furniture} in the living room when he {broke=break} a {shelf}.|Stava mettendo i mobili in soggiorno quando ha rotto una mensola.|داشت وسایل را در اتاق نشیمن می‌گذاشت که یک قفسه شکست.
+The {landlord} has {fixed=fix} the {heating}.|Il padrone di casa ha riparato il riscaldamento.|صاحبخانه شوفاژ را تعمیر کرده است.
+I was looking for a {light bulb} in the {drawer}.|Cercavo una lampadina nel cassetto.|در کشو دنبال لامپ می‌گشتم.
+It was {dark} {downstairs} and something {weird} was moving.|Era buio al piano di sotto e qualcosa di strano si muoveva.|طبقه پایین تاریک بود و چیز عجیبی تکان می‌خورد.
+The {washing machine} and the {dishwasher} are both broken.|La lavatrice e la lavastoviglie sono tutte e due rotte.|ماشین لباسشویی و ظرفشویی هر دو خراب‌اند.
+Put the soup in the {microwave} and {keep} the milk in the {fridge}.|Metti la zuppa nel microonde e tieni il latte nel frigo.|سوپ را در مایکروویو بگذار و شیر را در یخچال نگه دار.
+The water {damaged=damage} our {comfortable} sofa and the {carpet}.|L'acqua ha danneggiato il nostro comodo divano e il tappeto.|آب به مبل راحت و فرش ما آسیب زد.
+Their flat is always {tidy}, but the {neighbourhood} is noisy.|Il loro appartamento è sempre ordinato, ma il quartiere è rumoroso.|خانه‌شان همیشه مرتب است، ولی محله شلوغ است.
+The {kettle} was {boiling=boil} when the {relatives} arrived.|Il bollitore bolliva quando sono arrivati i parenti.|کتری داشت می‌جوشید که فامیل رسیدند.
+#r8
+Her {partner} is a cook in a big hotel.|Il suo compagno fa il cuoco in un grande hotel.|شریک زندگی‌اش در هتلی بزرگ آشپز است.
+I love you. Will you {marry} me?|Ti amo. Mi vuoi sposare?|دوستت دارم. با من ازدواج می‌کنی؟
+{Chop=chop} the onions and {fry} them in a {pan}.|Taglia le cipolle e friggile in una padella.|پیازها را خرد کن و در ماهیتابه سرخ کن.
+{Mix=mix} the {flour} with the eggs and {add} some sugar.|Mescola la farina con le uova e aggiungi un po' di zucchero.|آرد را با تخم‌مرغ‌ها مخلوط کن و کمی شکر اضافه کن.
+I've found all the {ingredients} for this {recipe}.|Ho trovato tutti gli ingredienti di questa ricetta.|همه مواد این دستور غذا را پیدا کرده‌ام.
+Dad was {peeling=peel} the potatoes while Mum was {roasting=roast} the meat.|Papà sbucciava le patate mentre la mamma arrostiva la carne.|بابا سیب‌زمینی پوست می‌کند و مامان گوشت را کباب می‌کرد.
+The bread you {baked=bake} {smells=smell} great!|Il pane che hai fatto ha un ottimo odore!|نانی که پختی بوی عالی‌ای دارد!
+This soup is {spicy}, but I like the {taste}.|Questa zuppa è piccante, ma mi piace il sapore.|این سوپ تند است، ولی مزه‌اش را دوست دارم.
+The {elderly} {couple} [have been;has been;are] {married} for fifty years.|La coppia di anziani è sposata da cinquant'anni.|آن زوج سالمند پنجاه سال است ازدواج کرده‌اند.
+She was {hiding=hide} the {anniversary} gift when he came in.|Nascondeva il regalo di anniversario quando lui è entrato.|داشت هدیه سالگرد را قایم می‌کرد که او آمد تو.
+{Fill=fill} this bottle and don't {throw} it away.|Riempi questa bottiglia e non buttarla via.|این بطری را پر کن و دور نینداز.
+#r9
+I don't {mind} the cold. My coat is {thick}.|Il freddo non mi dà fastidio. Il mio cappotto è spesso.|سرما اذیتم نمی‌کند. پالتویم ضخیم است.
+My {best friend} is {single}, but her sister is {divorced}.|La mia migliore amica è single, ma sua sorella è divorziata.|بهترین دوستم مجرد است، ولی خواهرش طلاق گرفته است.
+The {bride} and her {relatives} were dancing all evening.|La sposa e i suoi parenti hanno ballato tutta la sera.|عروس و فامیلش تمام شب می‌رقصیدند.
+You should {forgive} him. He has told you the {truth}.|Dovresti perdonarlo. Ti ha detto la verità.|باید او را ببخشی. حقیقت را به تو گفته است.
+Couples {argue} sometimes, but a good {relationship} needs {trust}.|Le coppie a volte litigano, ma una buona relazione ha bisogno di fiducia.|زوج‌ها گاهی دعوا می‌کنند، ولی رابطه خوب به اعتماد نیاز دارد.
+They {fell in love=fall in love} in May and {got married=get married} in June.|Si sono innamorati a maggio e si sono sposati a giugno.|در ماه مه عاشق شدند و در ژوئن ازدواج کردند.
+You shouldn't {complain} all the time. It's a bad {habit}.|Non dovresti lamentarti sempre. È una brutta abitudine.|نباید همیشه شکایت کنی. عادت بدی است.
+Sorry to {bother} you. Could you {remind} me of your name?|Scusi se la disturbo. Può ricordarmi il suo nome?|ببخشید مزاحم می‌شوم. می‌شود اسمتان را یادم بیاورید؟
+We all {get along=get along} well, and I {believe in} them.|Andiamo tutti d'accordo, e credo in loro.|همه با هم خوب کنار می‌آییم و من به آن‌ها باور دارم.
+Her {voice} is beautiful. I never forget it: I have a good {memory}.|La sua voce è bellissima. Non la dimentico mai: ho una buona memoria.|صدایش زیباست. هیچ وقت فراموشش نمی‌کنم: حافظه خوبی دارم.
+They're {looking forward to=look forward to} their {honeymoon}.|Non vedono l'ora della luna di miele.|بی‌صبرانه منتظر ماه عسلشان هستند.
+#r10
+He broke a {bone}, so I'm {looking after=look after} him.|Si è rotto un osso, quindi mi prendo cura di lui.|استخوانش شکسته، برای همین از او مراقبت می‌کنم.
+If your back {hurts=hurt}, you [should;should to;shoulds] {rest}.|Se ti fa male la schiena, dovresti riposare.|اگر کمرت درد می‌کند، باید استراحت کنی.
+He's {ill}, but the doctor says it's only a {virus}.|È malato, ma il dottore dice che è solo un virus.|مریض است، ولی دکتر می‌گوید فقط یک ویروس است.
+Take these {pills=pill} for the {pain}. You need a {prescription}.|Prendi queste pillole per il dolore. Ti serve la ricetta.|این قرص‌ها را برای درد بخور. نسخه لازم داری.
+Too much {stress} is bad for your {brain}. You have to {relax}.|Troppo stress fa male al cervello. Devi rilassarti.|استرس زیاد برای مغز بد است. باید آرام باشی.
+If you {exercise} every day, you'll be {strong}.|Se fai esercizio ogni giorno, sarai forte.|اگر هر روز ورزش کنی، قوی می‌شوی.
+I was very {weak} after the {operation}.|Ero molto debole dopo l'operazione.|بعد از عمل خیلی ضعیف بودم.
+{Breathe=breathe} slowly. Don't {lie} to the doctor about your {weight}.|Respira lentamente. Non mentire al dottore sul tuo peso.|آرام نفس بکش. درباره وزنت به دکتر دروغ نگو.
+The {ambulance} arrived ten minutes after the {accident}.|L'ambulanza è arrivata dieci minuti dopo l'incidente.|آمبولانس ده دقیقه بعد از تصادف رسید.
+There was {blood} on the {bandage}, but the cut has {healed=heal} now.|C'era sangue sulla benda, ma ora il taglio è guarito.|روی باند خون بود، ولی حالا زخم خوب شده است.
+My {diet} is simple: I don't eat {heavy} food in the evening.|La mia dieta è semplice: la sera non mangio cibo pesante.|رژیمم ساده است: شب غذای سنگین نمی‌خورم.
+#r11
+Two {employees=employee} were {injured} yesterday.|Ieri due dipendenti sono rimasti feriti.|دیروز دو کارمند زخمی شدند.
+If you're {allergic} to this {medicine}, you'll {sneeze} a lot.|Se sei allergico a questa medicina, starnutirai molto.|اگر به این دارو حساسیت داشته باشی، زیاد عطسه می‌کنی.
+The {treatment} is paid for by my {employer}.|La cura è pagata dal mio datore di lavoro.|هزینه درمان را کارفرمایم می‌دهد.
+Is there a {cure} for this {disease}?|C'è una cura per questa malattia?|برای این بیماری درمانی هست؟
+Who {takes care of=take care of} your dog when you work the night {shift}?|Chi si occupa del tuo cane quando fai il turno di notte?|وقتی شیفت شب هستی چه کسی از سگت مراقبت می‌کند؟
+If the {staff} wear {thin} {uniforms=uniform}, they'll be cold.|Se il personale indossa uniformi sottili, avrà freddo.|اگر کارکنان یونیفرم نازک بپوشند، سردشان می‌شود.
+He has {recovered=recover} from his {injury}, so he can work {full-time}.|Si è ripreso dall'infortunio, quindi può lavorare a tempo pieno.|از آسیب‌دیدگی‌اش خوب شده، پس می‌تواند تمام‌وقت کار کند.
+My {salary} is low, and I {earn} less than the others in my {department}.|Il mio stipendio è basso e guadagno meno degli altri nel mio reparto.|حقوقم کم است و از بقیه در بخشم کمتر درآمد دارم.
+A cough and a {sore throat} are common {symptoms=symptom} of this {illness}.|Tosse e mal di gola sono sintomi comuni di questa malattia.|سرفه و گلودرد علائم رایج این بیماری هستند.
+I work under {pressure}, so I take a deep {breath} and start the next {task}.|Lavoro sotto pressione, quindi faccio un respiro profondo e inizio il prossimo compito.|زیر فشار کار می‌کنم، پس نفس عمیقی می‌کشم و کار بعدی را شروع می‌کنم.
+#r12
+This job is a great {opportunity} for her.|Questo lavoro è una grande opportunità per lei.|این کار فرصت بزرگی برای اوست.
+The {candidates=candidate} were called for an {interview}.|I candidati sono stati chiamati per un colloquio.|داوطلبان برای مصاحبه فراخوانده شدند.
+Have you {applied for=apply for} the {part-time} job?|Hai fatto domanda per il lavoro part-time?|برای کار پاره‌وقت درخواست داده‌ای؟
+She has a {degree} in {science} and another {qualification} in {art}.|Ha una laurea in scienze e un altro titolo in arte.|مدرک علوم و یک مدرک دیگر در هنر دارد.
+He {graduated=graduate} in May and found a job after his {training}.|Si è laureato a maggio e ha trovato lavoro dopo la formazione.|در ماه مه فارغ‌التحصیل شد و بعد از آموزش کار پیدا کرد.
+If I {pass} the {maths} {exam}, we'll celebrate!|Se supero l'esame di matematica, festeggeremo!|اگر امتحان ریاضی را قبول شوم، جشن می‌گیریم!
+{Geography=geography} was my favourite {subject} at school.|La geografia era la mia materia preferita a scuola.|جغرافی درس مورد علاقه‌ام در مدرسه بود.
+My {notes} from the {lecture} [were lost;was lost;were lose] on the train.|I miei appunti della lezione sono andati persi sul treno.|جزوه‌های کلاسم در قطار گم شد.
+A good {education} gives you {knowledge} and {skills=skill}.|Una buona istruzione ti dà conoscenze e competenze.|آموزش خوب به تو دانش و مهارت می‌دهد.
+He's been {unemployed} for a year, but he has an {appointment} at the {university}.|È disoccupato da un anno, ma ha un appuntamento all'università.|یک سال است بیکار است، ولی در دانشگاه قرار ملاقات دارد.
+It's your {duty} to keep the {certificate} and the {application} in this office.|È tuo dovere conservare il certificato e la domanda in questo ufficio.|وظیفه توست که گواهی و درخواست را در این دفتر نگه داری.
+#r13
+They {organised=organise} a party, but they haven't {decided=decide} the day yet.|Hanno organizzato una festa, ma non hanno ancora deciso il giorno.|مهمانی ترتیب دادند، ولی هنوز روزش را انتخاب نکرده‌اند.
+I'm {developing=develop} a new idea for my company.|Sto sviluppando una nuova idea per la mia azienda.|دارم ایده تازه‌ای برای شرکتم پرورش می‌دهم.
+If you {fail} once, don't worry. You'll {succeed}!|Se non ce la fai una volta, non preoccuparti. Ce la farai!|اگر یک بار شکست بخوری، نگران نباش. موفق می‌شوی!
+She's a {successful} writer with a long {career}.|È una scrittrice di successo con una lunga carriera.|نویسنده موفقی با سابقه کاری طولانی است.
+We've {prepared=prepare} everything, but the {result} was bad.|Abbiamo preparato tutto, ma il risultato è stato negativo.|همه چیز را آماده کرده‌ایم، ولی نتیجه بد بود.
+I'll {probably} change my {plan} if it isn't {possible}.|Probabilmente cambierò il mio piano se non è possibile.|اگر ممکن نباشد، احتمالاً برنامه‌ام را عوض می‌کنم.
+It was a difficult {decision}, but I'm sure I made the right {choice}.|È stata una decisione difficile, ma sono sicuro di aver fatto la scelta giusta.|تصمیم سختی بود، ولی مطمئنم انتخاب درستی کردم.
+Learning an {instrument} is a {challenge}. It takes {effort}.|Imparare uno strumento è una sfida. Richiede impegno.|یاد گرفتن ساز چالش است. تلاش می‌خواهد.
+He has {achieved=achieve} his {goal}: he's good at [playing;play;to play] {chess}.|Ha raggiunto il suo obiettivo: è bravo a giocare a scacchi.|به هدفش رسیده است: در شطرنج خوب است.
+This job is a {chance} to {improve} your {photography}.|Questo lavoro è un'occasione per migliorare la tua fotografia.|این کار فرصتی برای بهتر کردن عکاسی توست.
+Did you {manage} to finish the last {episode}?|Sei riuscito a finire l'ultimo episodio?|توانستی قسمت آخر را تمام کنی؟
+#r14
+He has {created=create} a beautiful garden.|Ha creato un bellissimo giardino.|باغ زیبایی درست کرده است.
+I {prefer} {board games=board game} to {puzzles=puzzle}.|Preferisco i giochi da tavolo ai puzzle.|بازی رومیزی را به پازل ترجیح می‌دهم.
+We want to {celebrate} the {wedding} in the garden.|Vogliamo festeggiare il matrimonio in giardino.|می‌خواهیم عروسی را در باغ جشن بگیریم.
+He {collects=collect} old {cartoons=cartoon} and {documentaries=documentary}.|Colleziona vecchi cartoni e documentari.|کارتون‌ها و مستندهای قدیمی جمع می‌کند.
+My mum enjoys {gardening}, and I enjoy doing {yoga}.|A mia mamma piace il giardinaggio e a me piace fare yoga.|مامانم از باغبانی لذت می‌برد و من از یوگا.
+Do you want to {join} us? We're going {hiking}, not {sailing}.|Vuoi unirti a noi? Andiamo a fare un'escursione, non in barca a vela.|می‌خواهی با ما بیایی؟ به کوهپیمایی می‌رویم، نه قایقرانی.
+She {dreams=dream} of [creating;create;to create] a {popular} {series}.|Sogna di creare una serie popolare.|رؤیایش ساختن یک سریال محبوب است.
+They {invited=invite} me to the {event}, but I decided not to {attend}.|Mi hanno invitato all'evento, ma ho deciso di non partecipare.|به مراسم دعوتم کردند، ولی تصمیم گرفتم شرکت نکنم.
+You have to {practise} a lot to win a {competition}.|Devi esercitarti molto per vincere una gara.|برای بردن مسابقه باید زیاد تمرین کنی.
+I can't {imagine} that song without its {lyrics}.|Non riesco a immaginare quella canzone senza le parole.|نمی‌توانم آن آهنگ را بدون متنش تصور کنم.
+I've {promised=promise} to {download} the photos of my {future} house.|Ho promesso di scaricare le foto della mia futura casa.|قول داده‌ام عکس‌های خانه آینده‌ام را دانلود کنم.
+#r15
+The {novel} is about a boy [who;which;where] has a {secret}.|Il romanzo parla di un ragazzo che ha un segreto.|رمان درباره پسری است که رازی دارد.
+The {fans=fan} love the {champion} who always tells {jokes=joke}.|I tifosi amano il campione che racconta sempre barzellette.|هواداران عاشق قهرمانی هستند که همیشه جوک می‌گوید.
+He gave me a {present} which was a real {surprise}.|Mi ha fatto un regalo che è stato una vera sorpresa.|هدیه‌ای به من داد که واقعاً غافلگیرکننده بود.
+She wrote the {poem} that won the {competition}.|Ha scritto la poesia che ha vinto la gara.|شعری را نوشت که مسابقه را برد.
+There's an {exhibition} at the {gallery} that I'd like to see.|C'è una mostra alla galleria che vorrei vedere.|در گالری نمایشگاهی هست که دوست دارم ببینم.
+The {referee} who stopped the game made a {mistake}.|L'arbitro che ha fermato la partita ha fatto un errore.|داوری که بازی را متوقف کرد اشتباه کرد.
+We were {lucky}: the {coach} knew the {score}.|Siamo stati fortunati: l'allenatore sapeva il punteggio.|خوش‌شانس بودیم: مربی امتیاز را می‌دانست.
+I like a {comedy} that is full of {fun}.|Mi piace una commedia piena di divertimento.|کمدی‌ای را دوست دارم که پر از شادی باشد.
+Good {luck}! Go on {stage} and {repeat} the words you know.|Buona fortuna! Sali sul palco e ripeti le parole che sai.|موفق باشی! روی صحنه برو و کلماتی را که بلدی تکرار کن.
+He {designed=design} a machine that {solves=solve} this problem.|Ha progettato una macchina che risolve questo problema.|دستگاهی طراحی کرد که این مشکل را حل می‌کند.
+#r16
+The {government} wants a {law} that {protects=protect} {nature}.|Il governo vuole una legge che protegge la natura.|دولت قانونی می‌خواهد که از طبیعت محافظت کند.
+I {realised=realise} that the {information} wasn't {correct}.|Mi sono reso conto che le informazioni non erano corrette.|فهمیدم که اطلاعات درست نبود.
+She {figured out=figure out} a way to {avoid} the {traffic}.|Ha trovato un modo per evitare il traffico.|راهی پیدا کرد تا از ترافیک دوری کند.
+They {warned=warn} us, but we didn't {follow} the {rules=rule}.|Ci hanno avvertiti, ma non abbiamo seguito le regole.|به ما هشدار دادند، ولی قوانین را رعایت نکردیم.
+You don't {deserve} this. Don't {give up}!|Non ti meriti questo. Non arrenderti!|حقت این نیست. تسلیم نشو!
+We {accepted=accept} the house because it was in good {condition}.|Abbiamo accettato la casa perché era in buone condizioni.|خانه را قبول کردیم چون وضعیت خوبی داشت.
+I've {received=receive} {permission} to use the {equipment}.|Ho ricevuto il permesso di usare l'attrezzatura.|اجازه استفاده از تجهیزات را گرفته‌ام.
+He's good at {dealing with=deal with} {trouble}.|È bravo a gestire i problemi.|در کنار آمدن با دردسر خوب است.
+I've {searched=search} for hotels which {include} breakfast in the price.|Ho cercato hotel che includono la colazione nel prezzo.|دنبال هتل‌هایی گشته‌ام که صبحانه هم در قیمتشان هست.
+She {pretended=pretend} to be {careful}, but she {destroyed=destroy} my bike.|Fingeva di essere prudente, ma ha distrutto la mia bici.|وانمود می‌کرد مراقب است، ولی دوچرخه‌ام را نابود کرد.
+#r17
+I {suggest} {discussing=discuss} it before the {final} exam.|Propongo di discuterne prima dell'esame finale.|پیشنهاد می‌کنم قبل از امتحان نهایی درباره‌اش حرف بزنیم.
+Can you {describe} the {difference} between these two words?|Puoi descrivere la differenza tra queste due parole?|می‌توانی تفاوت این دو کلمه را توضیح دهی؟
+They might {reach} the {public} beach before dark.|Potrebbero raggiungere la spiaggia pubblica prima che faccia buio.|شاید قبل از تاریکی به ساحل عمومی برسند.
+He {turned down=turn down} the job for a {simple} {reason}: the pay.|Ha rifiutato il lavoro per un motivo semplice: la paga.|به یک دلیل ساده کار را رد کرد: حقوق.
+The two islands are {connected=connect} by a {modern} bridge.|Le due isole sono collegate da un ponte moderno.|دو جزیره با یک پل مدرن به هم وصل شده‌اند.
+We had a long {conversation}, but I didn't {convince} him.|Abbiamo fatto una lunga conversazione, ma non l'ho convinto.|گفت‌وگوی طولانی داشتیم، ولی قانعش نکردم.
+The new rule might {prevent} accidents and {increase} {safety}.|La nuova regola potrebbe prevenire gli incidenti e aumentare la sicurezza.|قانون جدید شاید جلوی تصادف‌ها را بگیرد و ایمنی را بیشتر کند.
+That umbrella {belongs=belong} to Leo. I {discovered=discover} his name inside.|Quell'ombrello appartiene a Leo. Ho scoperto il suo nome dentro.|آن چتر مال لئو است. اسمش را داخلش پیدا کردم.
+They don't {allow} dogs, but they might {recommend} another hotel.|Non ammettono cani, ma potrebbero consigliare un altro hotel.|سگ راه نمی‌دهند، ولی شاید هتل دیگری پیشنهاد کنند.
+{Guess=guess} who {appeared=appear} in this {situation}? My boss!|Indovina chi è apparso in questa situazione? Il mio capo!|حدس بزن در این موقعیت چه کسی پیدایش شد؟ رئیسم!
+#r18
+They {advertise} this phone everywhere, but it isn't {necessary}.|Pubblicizzano questo telefono dappertutto, ma non è necessario.|این گوشی را همه جا تبلیغ می‌کنند، ولی لازم نیست.
+Take the stairs {instead}. It's good {especially} for your heart.|Prendi le scale, invece. Fa bene specialmente al cuore.|به جایش از پله برو. مخصوصاً برای قلب خوب است.
+I've {recently} met a man who lives {alone} on an island.|Di recente ho conosciuto un uomo che vive da solo su un'isola.|به‌تازگی با مردی آشنا شدم که تنها در یک جزیره زندگی می‌کند.
+{Although=although} she has {basic} English, she might {reply} to your email.|Anche se ha un inglese di base, potrebbe rispondere alla tua email.|با اینکه انگلیسی‌اش پایه است، شاید به ایمیلت جواب بدهد.
+That's {exactly} the {special} gift I wanted.|È esattamente il regalo speciale che volevo.|دقیقاً همان هدیه ویژه‌ای است که می‌خواستم.
+The weather is {quite} {normal} for April.|Il tempo è piuttosto normale per aprile.|هوا برای آوریل نسبتاً عادی است.
+Your idea is {similar} to mine. Let's {compare} them.|La tua idea è simile alla mia. Confrontiamole.|ایده تو شبیه مال من است. بیا مقایسه‌شان کنیم.
+He was {aware} of the risks, but he {continued=continue} to climb.|Era consapevole dei rischi, ma ha continuato a scalare.|از خطرها آگاه بود، ولی به بالا رفتن ادامه داد.
+The {average} pool isn't very {deep}.|La piscina media non è molto profonda.|استخر معمولی خیلی عمیق نیست.
+It was the {worst} day of my week, but {eventually} I solved everything.|È stato il giorno peggiore della settimana, ma alla fine ho risolto tutto.|بدترین روز هفته‌ام بود، ولی در نهایت همه چیز را حل کردم.
+They've {announced=announce} a {perfect} plan to save {energy}.|Hanno annunciato un piano perfetto per risparmiare energia.|برنامه‌ای عالی برای صرفه‌جویی در انرژی اعلام کرده‌اند.
+#r19
+The app isn't ready {yet}. What does this message {mean}?|L'app non è ancora pronta. Cosa significa questo messaggio?|برنامه هنوز آماده نیست. این پیام یعنی چه؟
+This photo is {worse} than the old one.|Questa foto è peggiore di quella vecchia.|این عکس از عکس قدیمی بدتر است.
+My {smartphone} is old and the {screen} is broken.|Il mio smartphone è vecchio e lo schermo è rotto.|گوشی‌ام قدیمی است و صفحه‌اش شکسته.
+If you don't {update} the {app}, it might stop working.|Se non aggiorni l'app, potrebbe smettere di funzionare.|اگر برنامه را به‌روز نکنی، شاید دیگر کار نکند.
+I forgot the {password} of my {laptop}.|Ho dimenticato la password del mio portatile.|رمز لپ‌تاپم را فراموش کردم.
+The {battery} is low. Have you seen my {charger}?|La batteria è scarica. Hai visto il mio caricabatterie?|باتری کم است. شارژرم را ندیده‌ای؟
+Open the {link} and {click} on your name.|Apri il link e clicca sul tuo nome.|لینک را باز کن و روی اسمت کلیک کن.
+He {printed=print} the {file} in the office where he works.|Ha stampato il file nell'ufficio dove lavora.|فایل را در دفتری که کار می‌کند چاپ کرد.
+Don't {upload} that {selfie}! {Delete=delete} it, please.|Non caricare quel selfie! Cancellalo, per favore.|آن سلفی را آپلود نکن! لطفاً پاکش کن.
+Is the {wifi} slow, or is my {tablet} too old?|Il wi-fi è lento, o il mio tablet è troppo vecchio?|وای‌فای کند است یا تبلتم خیلی قدیمی است؟
+I've {installed=install} a new {keyboard} and a {printer}.|Ho installato una tastiera nuova e una stampante.|یک صفحه‌کلید جدید و یک چاپگر نصب کرده‌ام.
+She turned off the {notifications=notification} from {social media}.|Ha disattivato le notifiche dei social.|اعلان‌های شبکه‌های اجتماعی را خاموش کرد.
+Put the photos in a {folder}. The {background} is {rather} dark.|Metti le foto in una cartella. Lo sfondo è piuttosto scuro.|عکس‌ها را در یک پوشه بگذار. پس‌زمینه کمی تاریک است.
+#r20
+{Pollution=pollution} is bad for the {environment} and the {climate}.|L'inquinamento fa male all'ambiente e al clima.|آلودگی برای محیط زیست و آب و هوا بد است.
+We {recycle} {plastic} and paper at school.|A scuola ricicliamo plastica e carta.|در مدرسه پلاستیک و کاغذ بازیافت می‌کنیم.
+The {volunteers=volunteer} picked up the {rubbish} on the beach.|I volontari hanno raccolto la spazzatura sulla spiaggia.|داوطلبان زباله‌های ساحل را جمع کردند.
+The {thief} spent five years in {prison}.|Il ladro ha passato cinque anni in prigione.|دزد پنج سال در زندان بود.
+This {charity} gives food to {homeless} people.|Questa associazione dà da mangiare ai senzatetto.|این خیریه به بی‌خانمان‌ها غذا می‌دهد.
+Many houses were destroyed by the {earthquake} and the {flood}.|Molte case sono state distrutte dal terremoto e dall'alluvione.|خانه‌های زیادی در زلزله و سیل ویران شدند.
+Every {citizen} should {vote} in the next {election}.|Ogni cittadino dovrebbe votare alle prossime elezioni.|هر شهروند باید در انتخابات بعدی رأی بدهد.
+{Solar=solar} energy might stop {global warming}.|L'energia solare potrebbe fermare il riscaldamento globale.|شاید انرژی خورشیدی گرمایش زمین را متوقف کند.
+The {tax} helped to reduce {crime} and {poverty}.|La tassa ha aiutato a ridurre la criminalità e la povertà.|آن مالیات به کم شدن جرم و فقر کمک کرد.
+The {population} of {endangered} animals has {decreased=decrease}.|La popolazione degli animali in via d'estinzione è diminuita.|جمعیت حیوانات در خطر انقراض کمتر شده است.
+{Wildlife=wildlife} is {common} in this {area}.|La fauna selvatica è comune in questa zona.|حیات وحش در این منطقه فراوان است.
 `;
 const CONTEXT = {};
 { let id = ''; CONTEXT_SRC.trim().split('\n').forEach(l => {
   if (l[0] === '#') { id = l.slice(1); CONTEXT[id] = []; return; }
-  const f = l.split('|'); CONTEXT[id].push({ en: f[0], it: f[1], fa: f[2], head: (f[0].match(/\{([^{}]*)\}/) || ['', ''])[1].split('=').pop() });
+  const f = l.split('|'), ws = f[0].match(/\{[^{}]*\}/g) || [];
+  ws.forEach((w, i) => { let k = -1; // più parole nella stessa frase = una domanda possibile per ognuna
+    CONTEXT[id].push({ en: f[0].replace(/\{[^{}]*\}/g, x => ++k === i ? x : x.slice(1, -1).split('=')[0]), it: f[1], fa: f[2], src: f[0], head: w.slice(1, -1).split('=').pop() }); });
 }); }

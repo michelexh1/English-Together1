@@ -1114,6 +1114,55 @@ Q|She ___ here since 2019.|has worked;works;worked;is working|Con since: present
 Q|If you ___ me, I'll help you.|call;will call;called;have call|Dopo if: presente.|بعد از if: حال ساده.
 Q|This bridge ___ in 1890.|was built;built;has built;is building|Conta l'azione, al passato: was built.|خود کار مهم است، در گذشته: was built.
 Q|I haven't ___ (finish) yet.|=finished|Haven't + participio: finished.|haven't + اسم مفعول: finished.
+#art_a|9|☝️|A e an: uno, una|a و an: یک
+X|A vuol dire «un, uno, una» e si mette davanti al nome di una persona o di una cosa sola: a man, a girl. Non cambia tra maschile e femminile. Davanti a un suono di vocale diventa an: an apple.|a یعنی «یک» و قبل از اسم یک آدم یا یک چیز می‌آید: a man، a girl. برای مرد و زن یکی است. قبل از صدای مصوت به an تبدیل می‌شود: an apple.
+T|a|a + nome|She is a girl.
+T|a + aggettivo|a + aggettivo + nome|He is a good man.
+T|an|an + a, e, i, o, u|It's an apple.
+!|Con più persone o cose non si usa a: They are good people.|برای چند نفر یا چند چیز a نمی‌آید: They are good people.
+Q|She is ___ woman.|a;an;one the;are|Una persona sola: a.|یک نفر: a.
+Q|He is ___ good boy.|a;an;is;am|Good comincia con una consonante: a good boy.|good با صامت شروع می‌شود: a good boy.
+Q|It's ___ apple.|an;a;am;are|Apple comincia con una vocale: an.|apple با مصوت شروع می‌شود: an.
+Q|They are ___ people.|nice;a nice;an nice;a|Sono più persone: niente a.|چند نفرند: a نمی‌آید.
+Q|You are a ___!|nice person;person nice;nice people;people|A + aggettivo + persona, una sola.|a + صفت + یک نفر.
+Q|I'm ___ happy person.|=a|Una persona sola: a.|یک نفر: a.
+#art_the|9|👉|The: il, lo, la, i, gli, le|the: همان که می‌شناسی
+X|The vuol dire «il, lo, la, i, gli, le»: si usa quando chi ascolta sa di quale persona o cosa parli. A è uno qualsiasi, the è proprio quello. Non cambia mai: the man, the girl, the people.|the وقتی می‌آید که شنونده می‌داند درباره کدام آدم یا چیز حرف می‌زنی. a یعنی «یکی، هر کدام» و the یعنی «همان یکی». هیچ وقت عوض نمی‌شود: the man، the girl، the people. در فارسی گاهی می‌گوییم «مرده، دختره».
+T|la prima volta|a + nome|He is a man.
+T|quando sai quale|the + nome|The man is happy.
+T|anche con più persone|the + nome|The people are nice.
+!|Con i nomi propri non si usa the: Anna is happy (non «The Anna»).|قبل از اسم آدم‌ها the نمی‌آید: Anna is happy (نه «The Anna»).
+Q|He is a boy. ___ boy is sad.|The;A;An;One|Adesso sai quale ragazzo: the.|حالا می‌دانی کدام پسر: the.
+Q|___ people are nice.|The;A;An;It|Più persone, e sai quali: the.|چند نفر که می‌شناسی: the.
+Q|She is ___ good person.|a;the;an;are|Una persona tra tante: a.|یکی از میان خیلی‌ها: a.
+Q|___ is beautiful.|Anna;The Anna;An Anna;A Anna|Con i nomi propri niente articolo.|قبل از اسم آدم‌ها چیزی نمی‌آید.
+Q|She is a baby. ___ is happy.|The baby;A baby;An baby;Baby|Parli proprio di lei: the baby.|درباره همان نوزاد حرف می‌زنی: the baby.
+Q|He is a nice man. ___ man is fine.|=The|Sai già quale uomo: the.|می‌دانی کدام مرد: the.
+#art_zero|9|🚫|Quando non si usa the: I like cats|کی the نمی‌آید: I like cats
+X|Quando parli di una cosa in generale, in inglese non si mette nessun articolo, anche se in italiano c'è: I like cats (mi piacciono i gatti), I love music. The torna quando parli di cose precise: The cats in the garden are black.|وقتی درباره چیزی به‌طور کلی حرف می‌زنی، هیچ حرف تعریفی نمی‌آید: I like cats (از گربه‌ها خوشم می‌آید)، I love music. وقتی درباره چیزهای مشخص حرف می‌زنی the می‌آید: The cats in the garden are black.
+T|in generale|nome al plurale|I like cats.
+T|cose che non si contano|nome|I love music.
+T|cose precise|the + nome|The cats in the garden are black.
+T|senza articolo|home · work · school · Italy|I go to school by bus.
+!|Anche con i paesi e i pasti di solito non c'è the: in Italy, at breakfast.|قبل از اسم کشورها و وعده‌های غذا هم معمولاً the نمی‌آید: in Italy، at breakfast.
+Q|I love ___.|dogs;the dogs all;a dogs;an dogs|In generale: niente articolo.|به‌طور کلی: بدون حرف تعریف.
+Q|___ dog in the garden is white.|The;A the;An;Dogs|È proprio quel cane: the.|همان سگ: the.
+Q|She lives in ___.|Italy;the Italy;a Italy;an Italy|Con i paesi niente the.|قبل از اسم کشور the نمی‌آید.
+Q|There is ___ elephant at the zoo.|an;a;the a;is|Uno, davanti a vocale: an.|یکی، قبل از مصوت: an.
+Q|We go to ___ by bike.|school;a the school;an school;schools the|Go to school: senza articolo.|go to school: بدون حرف تعریف.
+Q|I have ___ cat. The cat is black.|=a|La prima volta: a.|بار اول: a.
+#eding|2|🎭|Bored o boring? Aggettivi in -ed e -ing|bored یا boring؟ صفت‌های ‎-ed و ‎-ing
+X|Alcuni aggettivi hanno due forme. Con -ed dici come si sente una persona: I'm bored (sono annoiato). Con -ing dici com'è la cosa che provoca quella sensazione: The film is boring (il film è noioso).|بعضی صفت‌ها دو شکل دارند. با ‎-ed می‌گویی کسی چه حسی دارد: I'm bored (حوصله‌ام سر رفته). با ‎-ing می‌گویی چیزی که آن حس را ایجاد می‌کند چطور است: The film is boring (فیلم خسته‌کننده است).
+T|come mi sento|-ed|I'm bored.
+T|com'è la cosa|-ing|This book is boring.
+T|tutti e due|interested · interesting|I'm interested in that interesting story.
+!|I'm boring vuol dire «sono una persona noiosa»: attento!|I'm boring یعنی «من آدم خسته‌کننده‌ای هستم»: مواظب باش!
+Q|The lesson was ___. I fell asleep.|boring;bored;bore;bores|Com'è la lezione: -ing.|درس چطور بود: ing.
+Q|I'm really ___ in history.|interested;interesting;interest;interests|Come mi sento io: -ed.|من چه حسی دارم: ed.
+Q|We were ___ when we heard the news.|surprised;surprising;surprise;surprises|Come ci sentivamo: -ed.|چه حسی داشتیم: ed.
+Q|It was a very ___ day. I need a bed!|tiring;tired;tires;tire|Com'era la giornata: -ing.|روز چطور بود: ing.
+Q|The kids are ___ about the party.|excited;exciting;excites;excite|Come si sentono: -ed.|چه حسی دارند: ed.
+Q|That noise is very ___ (annoy).|=annoying|Com'è il rumore: -ing.|صدا چطور است: ing.
 `;
 const GRAMMAR = [];
 GRAMMAR_SRC.trim().split('\n').forEach(line => {

@@ -1119,4 +1119,17 @@ era in corso => در جریان بود
 fino a adesso => تا الان
 a una condizione => با یک شرط
 conta l'azione => خود کار مهم است
+Parole che conosci, frasi nuove => کلمه‌های آشنا، جمله‌های تازه
+{n} frasi => {n} جمله
+a + aggettivo => a + صفت
+la prima volta => بار اول
+quando sai quale => وقتی می‌دانی کدام
+anche con più persone => برای چند نفر هم
+in generale => به‌طور کلی
+cose che non si contano => چیزهای غیرقابل شمارش
+cose precise => چیزهای مشخص
+senza articolo => بدون حرف تعریف
+come mi sento => چه حسی دارم
+com'è la cosa => آن چیز چطور است
+tutti e due => هر دو
 `.trim().split('\n').forEach(l => { const i = l.indexOf(' => '); if (i > 0) FA[l.slice(0, i)] = l.slice(i + 4); });

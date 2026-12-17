@@ -2,6 +2,7 @@
 // @n = livello (0 = A1) · U|icona|titolo italiano|titolo farsi · W|parole (separate da virgola) · P|frasi (separate da ;) · G|id della grammatica
 // X|id = «Metti insieme»: frasi di practice.js che uniscono la regola appena spiegata, le parole già viste e le domande
 // C|id = esercizi con parole nuove dentro (context.js), dal B1 in su: la lezione non comincia con un elenco di parole
+// M|id = parole già imparate che tornano in frasi nuove (context.js): nessuna lezione di sole parole resta senza richiamo
 // V|id = mini-verifica di fine unità · Z|id = riepilogo delle ultime 3 unità (domande *id di practice.js + tutto il resto)
 // struttura di un'unità (A1 e A2). Dal B1: una regola, esercizi con quella regola che contengono già le parole nuove, poi la regola dopo: parole, una regola sola, esercizi, altre parole, regola, esercizi, lettura, mini-verifica
 // regole: prima le parole che servono, poi la grammatica che le usa, poi le frasi dell'argomento.
@@ -19,6 +20,10 @@ P|Hi, how are you?;I'm fine, thank you. And you?;Good morning!;Good night!;Have 
 V|saluti
 U|🧑|Le persone|آدم‌ها
 W|man,woman,boy,girl,people,baby,person,lady,kid
+G|art_a
+X|art_a
+G|art_the
+X|art_the
 G|be_neg
 X|be_neg
 G|be_q
@@ -185,6 +190,8 @@ V|citta
 U|🐾|Gli animali|حیوانات
 W|dog,cat,animal,bird,horse,cow,mouse,rabbit
 W|sheep,pig,duck,lion,tiger,elephant,monkey,bear,snake,spider,bee,butterfly
+G|art_zero
+X|art_zero
 X|zoo
 R|r_animals
 V|animali
@@ -428,9 +435,11 @@ G|pp_past
 X|pp_past
 C|b1
 C|b2
+M|r1
 P|I'm just looking, thanks.;Do you have this in a smaller size?;Do you have it in another color?;Can I try it on?;Where are the fitting rooms?;It doesn't fit me.;Is it on sale?
 C|b3
 C|b4
+M|r2
 P|How much does this cost?;It's too expensive for me.;Do you take cards?;Could I get a receipt?;I'd like to return this.;Can I get a refund?
 S|shop
 R|r_buy
@@ -440,12 +449,18 @@ G|forsince
 X|forsince
 C|e1
 C|e2
+M|r3
 C|e3
 C|e4
+R|r_firstday
 C|e5
 C|e6
+G|eding
+X|eding
+M|r4
 C|e7
 C|e8
+M|r5
 R|r_people
 V|b1_emozioni
 Z|z16
@@ -455,14 +470,17 @@ X|pastcont
 C|h1
 C|h2
 C|h3
+M|r6
 G|pastcont_when
 X|pastcont_when
 C|h4
 C|h5
 C|h6
+M|r7
 C|h7
 C|h8
 C|h9
+M|r8
 S|friends
 R|r_home
 V|b1_casa
@@ -471,6 +489,7 @@ G|should
 X|should
 C|s1
 C|s2
+M|r9
 P|I don't feel well.;I don't feel very well.;I need to see a doctor.;It hurts here.;I've got a headache.;I have a terrible headache.;I think I've got a cold.;I've hurt my ankle.
 G|modals
 X|modals
@@ -480,6 +499,7 @@ P|Do I need a prescription?;Where is the nearest pharmacy?;Get well soon!;Help!;
 G|cond1
 X|cond1
 C|s5
+M|r10
 S|doctor
 D|doctor
 R|r_health
@@ -490,10 +510,12 @@ X|passive
 C|w1
 C|w2
 C|w3
+M|r11
 G|passive_past
 X|passive_past
 C|w4
 C|w5
+M|r12
 C|w6
 C|w7
 P|My flight has been delayed.;Our flight has been delayed.;I'd like a window seat.
@@ -505,11 +527,13 @@ G|ger
 X|ger
 C|t1
 C|t2
+M|r13
 P|Do you feel like going to the movies?;What kind of music do you like?;What do you do in your free time?;I'm really into photography.;I'm not a big fan of horror movies.;I've always wanted to learn to dance.;I go to the gym three times a week.;Have you seen the new series?
 G|gerinf
 X|gerinf
 C|t3
 C|t4
+M|r14
 C|t5
 C|t6
 P|Let's go for a walk.;Let's have a picnic in the park.;Let's watch something funny.;Shall we play a game?;Who's coming to the party?;That was so much fun!;The concert was amazing.
@@ -520,9 +544,11 @@ G|rel
 X|rel
 C|p1
 C|p2
+M|r15
 C|p3
 C|p4
 C|p5
+M|r16
 R|r_wallet
 V|b1_problemi
 U|🤔|Idee e decisioni|فکرها و تصمیم‌ها
@@ -531,8 +557,10 @@ X|might
 C|i1
 C|i2
 C|i3
+M|r17
 C|i4
 C|i5
+M|r18
 R|r_decide
 V|b1_idee
 Z|z18
@@ -542,6 +570,7 @@ X|rel2
 C|c1
 C|c2
 C|c3
+M|r19
 R|r_tech
 V|b1_tech
 U|🌍|Ambiente e società|محیط زیست و جامعه
@@ -550,6 +579,7 @@ X|cf_b1
 C|m1
 C|m2
 C|m3
+M|r20
 R|r_world
 V|b1_mondo
 Z|z19
@@ -746,6 +776,8 @@ R|r_causes
 `;
 // parole che arrivano prima della regola usata nel loro esempio: la frase di esempio compare solo dopo quella regola
 const EX_AFTER = {
+  art_a: 'please,Mrs,he,she,it,good,great,beautiful,person',
+  art_the: 'bad,cold,man,woman,boy,girl,people,baby,kid',
   should: 'elderly',
   ger: 'tired of',
   qbe: 'excuse me,sad,lady,key,whose,name,what,who,where,when,why,how much,how old,age',

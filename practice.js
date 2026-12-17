@@ -256,6 +256,8 @@ Monkeys like bananas.|Alle scimmie piacciono le banane.|میمون‌ها موز
 A|What animals do you like?|Di' quali animali ti piacciono.|بگو چه حیوان‌هایی دوست داری.|I like/I love|I like cats and horses.
 A|Do you have a pet?|Rispondi e descrivi il tuo animale, se ne hai uno.|جواب بده و اگر حیوان خانگی داری توصیفش کن.|yes/no|Yes, I do. I have a small black cat.
 *z1
+She is ___ nice lady.|a;an;the a;is|Una persona sola: a.|یک نفر: a.
+He is a man. ___ man is happy.|The;A;An;He|Sai già quale uomo: the.|می‌دانی کدام مرد: the.
 I ___ happy.|am;is;are;my|Con I (io): am.|با I از am استفاده می‌شود.
 ___ is Tom's bag.|This;These;They;Those|Una cosa sola: this.|یک چیز: this.
 Anna is nice. ___ bag is beautiful.|Her;She;His;She's|Prima del nome: her (di lei).|قبل از اسم: her (مال او، زن).
@@ -298,6 +300,8 @@ He ___ brown eyes.|has;is;have;does|Avere gli occhi…: has.|چشم … داشت
 There aren't ___ eggs.|any;a;an;no|Negativa con più cose: any.|منفی با چند چیز: any.
 Could I ___ the bread, please?|have;has;to have;having|Dopo could il verbo è base.|بعد از could فعل ساده می‌آید.
 *z7
+I love ___.|animals;the animals all;an animals;a animals|In generale: niente articolo.|به‌طور کلی: بدون حرف تعریف.
+There is ___ orange on the table.|an;a;the a;one the|Davanti a vocale: an.|قبل از مصوت: an.
 Where ___ you live?|do;are;does;is|Live vuole do.|live با do می‌آید.
 Where ___ you from?|are;do;does;is|Essere di un posto: are.|اهل جایی بودن: are.
 There ___ three horses in the park.|are;is;have;has|Tre cavalli: there are.|سه اسب: there are.
@@ -907,6 +911,7 @@ We decided to leave because we had to work.|Abbiamo deciso di andare via perché
 A||Racconta una cosa che ti è successa mentre facevi altro.|چیزی را تعریف کن که وقتی مشغول کار دیگری بودی برایت اتفاق افتاد.|while/when;was/were|I was waiting for the bus when I met an old friend.
 A|What have you learned this year?|Di' una cosa che hai imparato o fatto quest'anno.|چیزی را بگو که امسال یاد گرفته‌ای یا انجام داده‌ای.|have/I've|This year I've learned a lot of English words.
 *z16
+The film was really ___.|boring;bored;bore;bores|Com'è il film: -ing.|فیلم چطور بود: ing.
 I ___ in this flat since March.|have lived;live;lived;am living|Con since e ancora adesso: present perfect.|با since و ادامه تا الان: حال کامل.
 We ___ to the museum last Saturday.|went;have gone;have been;go|Last Saturday: past simple.|last Saturday: گذشته ساده.
 She ___ her ticket yet.|hasn't bought;didn't bought;doesn't buy;hasn't buy|Con yet: hasn't + participio.|با yet: hasn't + اسم مفعول.
@@ -942,6 +947,42 @@ I ___ eaten here before. It's my first time.|have never;never have;didn't;am nev
 Take some water. You ___ be thirsty later.|might;might to;are;must to|Forse: might.|شاید: might.
 I'd like ___ to the beach.|to go;going;go;went|Would like + to + verbo.|would like + to + فعل.
 We ___ go home now. It's very late.|should;should to;are should;shoulds|Consiglio: should.|توصیه: should.
+#art_a
+She is a good person.|Lei è una brava persona.|او آدم خوبی است.
+He is a nice boy.|Lui è un ragazzo simpatico.|او پسر مهربانی است.
+You are a great kid!|Sei un bambino fantastico!|تو بچه فوق‌العاده‌ای هستی!
+I'm a happy man.|Sono un uomo felice.|من مرد خوشحالی هستم.
+She is a beautiful baby.|È una bella bambina.|او نوزاد زیبایی است.
+They are nice people.|Sono persone simpatiche.|آن‌ها آدم‌های مهربانی هستند.
+A||Di' che Anna è una brava persona.|بگو آنا آدم خوبی است.|a;good|Anna is a good person.
+A||Di' che Tom è un ragazzo simpatico.|بگو تام پسر مهربانی است.|a;boy|Tom is a nice boy.
+#art_the
+The man is happy.|L'uomo è felice.|آن مرد خوشحال است.
+The people are nice.|Le persone sono simpatiche.|آن آدم‌ها مهربان هستند.
+The lady is beautiful.|La signora è bella.|آن خانم زیباست.
+He is a boy. The boy is sad.|È un ragazzo. Il ragazzo è triste.|او یک پسر است. آن پسر ناراحت است.
+The kids are fine.|I bambini stanno bene.|بچه‌ها خوبند.
+She is a nice woman. The woman is cold.|È una donna simpatica. La donna ha freddo.|او زن مهربانی است. آن زن سردش است.
+A||Di' che il bambino piccolo è felice.|بگو نوزاد خوشحال است.|the baby|The baby is happy.
+A||Di' che la signora è simpatica.|بگو آن خانم مهربان است.|the lady/the woman|The lady is nice.
+#art_zero
+I like birds.|Mi piacciono gli uccelli.|از پرنده‌ها خوشم می‌آید.
+The dog is in the garden.|Il cane è in giardino.|سگ در باغ است.
+We don't eat meat.|Noi non mangiamo la carne.|ما گوشت نمی‌خوریم.
+Do children like animals?|Ai bambini piacciono gli animali?|بچه‌ها حیوانات را دوست دارند؟
+There is an elephant at the zoo.|C'è un elefante allo zoo.|در باغ وحش یک فیل هست.
+My sister goes to school by bus.|Mia sorella va a scuola in autobus.|خواهرم با اتوبوس به مدرسه می‌رود.
+A|Which animals do you like?|Di' quali animali ti piacciono, in generale.|بگو به‌طور کلی از چه حیواناتی خوشت می‌آید.|I like/I love|I like cats and horses.
+A||Di' che in giardino c'è un gatto.|بگو در باغ یک گربه هست.|a cat;garden|There is a cat in the garden.
+#eding
+I'm bored. This film is boring.|Sono annoiato. Questo film è noioso.|حوصله‌ام سر رفته. این فیلم خسته‌کننده است.
+We were very tired after that tiring day.|Eravamo molto stanchi dopo quella giornata faticosa.|بعد از آن روز خسته‌کننده خیلی خسته بودیم.
+She was surprised because the news was surprising.|Era sorpresa perché la notizia era sorprendente.|تعجب کرد چون خبر تعجب‌آور بود.
+Are you interested in music?|Ti interessa la musica?|به موسیقی علاقه داری؟
+It's an exciting game and the kids are excited.|È una partita emozionante e i bambini sono entusiasti.|بازی هیجان‌انگیزی است و بچه‌ها هیجان‌زده‌اند.
+He has told me an interesting story.|Mi ha raccontato una storia interessante.|داستان جالبی برایم تعریف کرده است.
+A|What are you interested in?|Di' che cosa ti interessa.|بگو به چه چیزی علاقه داری.|interested in|I'm interested in history.
+A||Di' una cosa che trovi noiosa.|چیزی را بگو که به نظرت خسته‌کننده است.|boring|I think football is boring.
 `;
 const PRACTICE = {}, ASKS = {}, RECAP = {};
 { let id = '', z = false; PRACTICE_SRC.trim().split('\n').forEach(l => {
