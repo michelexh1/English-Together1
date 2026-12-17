@@ -56,80 +56,73 @@ Q|I have ___ umbrella.|an;a;two;are|Umbrella inizia con un suono vocale: an.|umb
 Q|There ___ four people in the garden.|are;is;has;have|Quattro persone: there are.|چهار نفر: there are.
 Q|She is ___ teacher.|a;an;two;are|Davanti a una professione: a / an.|قبل از شغل: a / an.
 Q|There ___ a ball in my room.|=is/'s|Una palla: there is.|یک توپ: there is.
-#pc|1|⏳|Present continuous: adesso, in questo periodo e programmi|حال استمراری: الان، این روزها و برنامه‌ها
-X|Il present continuous si forma con am/is/are + verbo in -ing. Non indica solo un'azione in corso adesso: si usa anche per situazioni temporanee e per programmi futuri già decisi e organizzati.|حال استمراری با am/is/are + فعل ing ساخته می‌شود. فقط برای کاری که الان در جریان است نیست: برای موقعیت‌های موقت و برنامه‌های آینده که از قبل تصمیم گرفته و هماهنگ شده‌اند هم به کار می‌رود.
-U|Azione in corso proprio adesso, mentre parli|کاری که همین الان، موقع حرف زدن، در جریان است|I'm writing a letter now.|Sto scrivendo una lettera proprio adesso.|همین الان دارم ایمیل می‌نویسم.
-U|Situazione temporanea, di questo periodo, diversa dal solito|موقعیت موقت این روزها، متفاوت با همیشه|He's working from home this week.|Questa settimana lavora da casa.|این هفته از خانه کار می‌کند.
-U|Futuro: programmi già decisi e organizzati (appuntamenti, viaggi, incontri), di solito con il giorno o l'ora|آینده: برنامه‌هایی که از قبل تصمیم گرفته و هماهنگ شده‌اند (قرار، سفر، ملاقات)، معمولاً با روز یا ساعت|We're meeting the client tomorrow at ten.|Domani alle dieci incontriamo il cliente (è già fissato).|فردا ساعت ده با مشتری ملاقات داریم (قطعی است).
-U|Cambiamenti in corso, cose che stanno cambiando|تغییرهایی که در حال اتفاق‌اند|Your children are growing!|I tuoi figli stanno crescendo!|بچه‌هایت دارند بزرگ می‌شوند!
-K|now, right now, at the moment, currently, today, this week, Look!, Listen!, tonight, tomorrow
-T|+|I'm working · you're working · he's working|Look! It's raining.
-T|-|I'm not working · he isn't working|She isn't sleeping.
-T|?|Are you working? · Is he working?|What are you doing?
-!|Verbi come like, know, want, understand di solito non vanno in -ing: I know (non «I'm knowing»).|فعل‌هایی مثل like، know، want، understand معمولاً ‎-ing نمی‌گیرند.
-Q|Be quiet! The baby ___.|is sleeping;sleeps;sleeping;are sleeping|Azione in corso adesso: is + -ing.|کاری که الان در جریان است: is + ing.
-Q|What ___ you doing?|are;do;is;does|Domanda al present continuous: are you + -ing.|سؤال حال استمراری: are you + ing.
-Q|I ___ TV at the moment, I'm cooking.|am not watching;don't watch;not watching;isn't watching|Negazione: am not + -ing.|منفی: am not + ing.
-Q|They ___ a new house this year.|are building;builds;build;is building|Azione in corso in questo periodo; con they: are + -ing.|کاری در جریان در این دوره؛ با they: are + ing.
-Q|I ___ what you mean.|understand;am understanding;understanding;am understand|Understand è un verbo di stato: non si usa in -ing.|understand فعل حالت است و ‎-ing نمی‌گیرد.
-Q|She is ___ (run) in the park.|=running|Run diventa running: la consonante finale raddoppia dopo una vocale breve.|run می‌شود running: حرف آخر بعد از مصوت کوتاه دوتایی می‌شود.
-#was|1|🕰️|Was / were: il passato di to be|Was / were: گذشته to be
-X|Il passato di to be è was (I, he, she, it) e were (you, we, they). Negazione: wasn't / weren't. Domanda: Was he…? / Were you…?|گذشته to be می‌شود was (برای I، he، she، it) و were (برای you، we، they). منفی: wasn't / weren't. سؤال: Was he…? / Were you…?
-K|yesterday, last night, last week, ... ago, in 2010, when I was a child
-T|+|I/he/she/it was · you/we/they were|I was tired yesterday.
-T|-|I wasn't · we weren't|They weren't at school.
-T|?|Was he…? · Were you…?|Where were you last night?
-Q|I ___ at home yesterday evening.|was;were;am;did|Passato di to be con I: was.|گذشته to be با I: was.
-Q|We ___ very happy yesterday.|were;was;are;been|Con we: were.|با we: were.
-Q|___ you at work on Monday?|Were;Was;Did;Are|Domanda al passato con you: Were you…?|سؤال گذشته با you: Were you…?
-Q|The weather ___ very good. It was rainy.|wasn't;weren't;didn't;isn't|The weather = it, quindi wasn't.|The weather یعنی it، پس wasn't.
-Q|My parents ___ born in 1960.|were;was;are;did|Nascere = to be born; parents è plurale: were born.|«به دنیا آمدن» = to be born؛ parents جمع است: were born.
-Q|Where ___ she last night?|=was|Con she: was.|با she: was.
-#past|1|📜|Past simple: azioni finite nel passato|گذشته ساده: کارهای تمام‌شده
-X|Il past simple racconta azioni finite nel passato (yesterday, last week, in 2010). Verbi regolari: + -ed (worked). Molti verbi sono irregolari (go → went, see → saw). Negazione e domanda: did / didn't + verbo base.|گذشته ساده برای کارهایی است که در گذشته تمام شده‌اند. فعل‌های باقاعده ‎-ed می‌گیرند (worked). خیلی از فعل‌ها بی‌قاعده‌اند (go → went). منفی و سؤال: did / didn't + فعل ساده.
-U|Azione finita in un momento preciso del passato|کاری تمام‌شده در زمانی مشخص در گذشته|I visited Paris in 2018.|Ho visitato Parigi nel 2018.|سال ۲۰۱۸ به پاریس رفتم.
-U|Azioni una dopo l'altra, per raccontare|کارهای پشت سر هم، برای تعریف کردن|He came in, sat down and ordered a coffee.|È entrato, si è seduto e ha ordinato un caffè.|وارد شد، نشست و یک قهوه سفارش داد.
-U|Abitudini o situazioni del passato ormai finite|عادت‌ها یا موقعیت‌های گذشته که تمام شده‌اند|We lived in Rome for five years.|Abbiamo vissuto a Roma per cinque anni (ora non più).|پنج سال در رم زندگی کردیم (دیگر نه).
-U|Could: abilità nel passato|could: توانایی در گذشته|I could run fast when I was young.|Da giovane correvo veloce.|وقتی جوان بودم می‌توانستم تند بدوم.
-K|yesterday, last night, last week, ... ago, in 2015, the other day, when I was a child
-T|+|I/he worked · I/he went|We visited Rome last year.
-T|-|I didn't work · he didn't go|She didn't call me.
-T|?|Did you work? · Did he go?|Did you like the museum?
-!|Dopo did/didn't il verbo torna base: Did you go? (non «Did you went?»).|بعد از did/didn't فعل ساده می‌آید: Did you go?
-Q|Yesterday I ___ to the cinema.|went;go;goed;gone|Go è irregolare: il passato è went.|go بی‌قاعده است: گذشته‌اش went است.
-Q|She ___ me last night.|called;call;calls;is calling|Azione finita (last night), verbo regolare: called.|کار تمام‌شده (last night)، فعل باقاعده: called.
-Q|We ___ the museum. It was closed.|didn't visit;didn't visited;not visited;don't visited|Negazione: didn't + verbo base.|منفی: didn't + فعل ساده.
-Q|___ you see Maria at school?|Did;Do;Were;Was|Domanda al passato: Did + soggetto + verbo base.|سؤال گذشته: Did + فاعل + فعل ساده.
-Q|Did he ___ the letter?|write;wrote;writes;writing|Dopo did il verbo è base: write.|بعد از did فعل ساده می‌آید: write.
-Q|I ___ (buy) a new phone last week.|=bought|Buy è irregolare: bought.|buy بی‌قاعده است: bought.
-#goingto|1|🎯|Going to: progetti e previsioni|Going to: برنامه‌ها و پیش‌بینی
-X|Be going to + verbo si usa per progetti già decisi (I'm going to visit my parents) e per previsioni basate su ciò che vediamo (Look at the clouds: it's going to rain).|be going to + فعل برای برنامه‌هایی است که از قبل تصمیم گرفته‌ایم، و برای پیش‌بینی بر اساس چیزی که می‌بینیم.
-U|Intenzioni e progetti decisi prima di parlare|قصدها و برنامه‌هایی که قبل از حرف زدن تصمیم گرفته شده‌اند|I'm going to buy a new car.|Ho intenzione di comprare una macchina nuova.|قصد دارم یک ماشین نو بخرم.
-U|Previsioni basate su qualcosa che vediamo adesso|پیش‌بینی بر اساس چیزی که الان می‌بینیم|Look at those clouds! It's going to rain.|Guarda quelle nuvole! Sta per piovere.|آن ابرها را ببین! الان باران می‌آید.
-K|Look!, soon, tonight, next week, this summer, plan to, intend to
-T|+|I'm going to + verbo · she's going to…|I'm going to study tonight.
-T|-|I'm not going to… · he isn't going to…|We aren't going to buy it.
-T|?|Are you going to…? · Is she going to…?|What are you going to do?
-Q|Look at those clouds! It ___ rain.|is going to;going to;goes to;is go to|Previsione basata su ciò che vedo: is going to.|پیش‌بینی بر اساس چیزی که می‌بینم: is going to.
-Q|We ___ visit my parents next weekend.|are going to;is going to;going to;go to|Progetto deciso; con we: are going to.|برنامه از قبل؛ با we: are going to.
+#pc|1|⏳|Present continuous: la frase positiva|حال استمراری: جمله مثبت
+X|Il present continuous dice quello che succede adesso, mentre parli: I'm eating (sto mangiando). Si forma con am / is / are + verbo in -ing.|حال استمراری می‌گوید الان، موقع حرف زدن، چه اتفاقی در جریان است: I'm eating (دارم می‌خورم). با am / is / are + فعل با ‎-ing ساخته می‌شود.
+U|Un'azione in corso proprio adesso|کاری که همین الان در جریان است|I'm writing a letter now.|Sto scrivendo una lettera proprio adesso.|همین الان دارم نامه می‌نویسم.
+U|Una situazione di questo periodo, diversa dal solito|موقعیت این روزها که با همیشه فرق دارد|He's working at home this week.|Questa settimana lavora da casa.|این هفته در خانه کار می‌کند.
+K|now, at the moment, today, this week
+T|I|am + verbo-ing|I'm working now.
+T|you / we / they|are + verbo-ing|They are sitting on the sofa.
+T|he / she / it|is + verbo-ing|She is wearing a hat.
+!|La e finale cade: write → writing. Se il verbo è corto, la consonante finale raddoppia: run → running, sit → sitting.|حرف e آخر می‌افتد: write → writing. در فعل‌های کوتاه حرف آخر دوتایی می‌شود: run → running، sit → sitting.
+Q|The baby ___ now.|is sleeping;sleeps;sleeping;are sleeping|Succede adesso: is + -ing.|الان در جریان است: is + ing.
+Q|I ___ for the bus.|am waiting;waiting;is waiting;am wait|Con I: am + -ing.|با I: am + ing.
+Q|They ___ English.|are studying;is studying;studying;are study|Con they: are + -ing.|با they: are + ing.
+Q|She is ___ a letter.|writing;writeing;write;writes|La e finale cade: write → writing.|حرف e آخر می‌افتد: write → writing.
+Q|My mother is ___ a red dress.|wearing;wears;wear;wore|Dopo is serve il verbo in -ing.|بعد از is فعل با ing لازم است.
+Q|She is ___ (run) in the park.|=running|Run diventa running: la consonante finale raddoppia.|run می‌شود running: حرف آخر دوتایی می‌شود.
+#was|1|🕰️|Was e were: il passato di to be|was و were: گذشته to be
+X|Il passato di to be è was con I, he, she, it e were con you, we, they. I was = ero, sono stato. Si usa anche per c'era e c'erano: there was, there were.|گذشته to be با I، he، she، it می‌شود was و با you، we، they می‌شود were. برای «بود / وجود داشت» هم: there was، there were.
+K|yesterday, last week, two years ago
+T|I / he / she / it|was|I was tired yesterday.
+T|you / we / they|were|We were at home last night.
+T|c'era / c'erano|there was / there were|There were ten people.
+!|Ago va dopo il tempo: two years ago (due anni fa).|کلمه ago بعد از زمان می‌آید: two years ago (دو سال پیش).
+Q|I ___ at home yesterday.|was;were;am;be|Passato con I: was.|گذشته با I: was.
+Q|We ___ very happy last week.|were;was;are;is|Passato con we: were.|گذشته با we: were.
+Q|The train ___ full.|was;were;are;be|The train = it: was.|قطار یعنی it: was.
+Q|My parents ___ in Spain last summer.|were;was;are;is|Parents è plurale: were.|parents جمع است: were.
+Q|There ___ a big dog in the garden.|was;were;are;have|C'era una cosa sola: there was.|یک چیز بود: there was.
+Q|She ___ in London two years ago.|=was|Con she: was.|با she: was.
+#past|1|📜|Past simple: i verbi con -ed|گذشته ساده: فعل‌های با ed
+X|Il past simple racconta quello che è successo ed è finito. Con molti verbi si aggiunge -ed, uguale per tutte le persone: I worked, she worked, they worked.|گذشته ساده کاری را می‌گوید که اتفاق افتاده و تمام شده. به خیلی از فعل‌ها ‎-ed اضافه می‌شود و برای همه شخص‌ها یکی است: I worked، she worked، they worked.
+K|yesterday, last night, last week, three days ago
+T|tutte le persone|verbo + -ed|She worked yesterday.
+T|finisce in -e|+ -d: live → lived|We lived in Rome.
+T|finisce in -y|study → studied, cry → cried|He studied English.
+T|verbo corto|stop → stopped|The car stopped.
+!|La -ed si legge in tre modi: worked (t), lived (d), started (id).|پایان ‎-ed سه جور خوانده می‌شود: worked (ت)، lived (د)، started (اید).
+Q|She ___ in a bank last year.|worked;works;work;is working|Last year = passato finito: worked.|last year یعنی گذشته تمام‌شده: worked.
+Q|We ___ a film last night.|watched;watch;watches;watching|Passato: watched.|گذشته: watched.
+Q|He ___ English at school.|studied;studyed;studying;study|La y diventa i: studied.|حرف y به i تبدیل می‌شود: studied.
+Q|The train ___ at six yesterday.|arrived;arrives;arriveed;arrive|Finisce in -e, si aggiunge solo -d: arrived.|به e ختم می‌شود، فقط d اضافه می‌شود: arrived.
+Q|The car ___ at the traffic lights.|stopped;stoped;stopping;stop|Verbo corto: la p raddoppia.|فعل کوتاه: p دوتایی می‌شود.
+Q|I ___ (cook) dinner yesterday.|=cooked|Yesterday: verbo + -ed.|yesterday: فعل + ed.
+#goingto|1|🎯|Going to: i progetti|going to: برنامه‌ها
+X|Be going to + verbo si usa per quello che hai già deciso di fare: I'm going to call my parents. Si usa anche quando vedi che una cosa sta per succedere: Look at the time! We're going to be late.|be going to + فعل برای کاری است که از قبل تصمیم گرفته‌ای: I'm going to call my parents. وقتی هم که می‌بینی چیزی دارد اتفاق می‌افتد: We're going to be late.
+K|tonight, tomorrow, next week, soon
+T|I|am going to + verbo|I'm going to study tonight.
+T|you / we / they|are going to + verbo|They're going to buy a house.
+T|he / she / it|is going to + verbo|She's going to call you later.
+!|Dopo to il verbo è base: going to buy (non «going to buying»).|بعد از to فعل ساده می‌آید: going to buy.
+Q|We ___ see my parents next week.|are going to;is going to;going to;go to|Con we: are going to.|با we: are going to.
 Q|I'm going ___ a new car.|to buy;buy;buying;to buying|Going to + verbo base.|going to + فعل ساده.
-Q|___ she going to call you?|Is;Does;Are;Will|Domanda: Is she going to…?|سؤال: Is she going to…?
-Q|They ___ to stay at a hotel. They have friends there.|aren't going;isn't going;don't going;not going|Negazione con they: aren't going to.|منفی با they: aren't going to.
-Q|What are you going to ___ tonight?|=do|Going to + verbo base: do.|going to + فعل ساده: do.
-#some|1|🧺|Some, any, much, many|Some، any، much، many
-X|Some si usa nelle frasi affermative (some bread), any nelle negative e nelle domande (any milk?). Much va con le cose non numerabili (much water), many con quelle numerabili al plurale (many friends). A lot of va bene con tutte.|some در جمله‌های مثبت، any در جمله‌های منفی و سؤالی. much با اسم‌های غیرقابل شمارش (much water) و many با اسم‌های قابل شمارش جمع (many friends). a lot of با هر دو.
-U|Numerabili: hanno il plurale (car, cars); con many, a few, few|قابل شمارش: جمع دارند (car، cars)؛ با many، a few، few|How many friends came? A few.|Quanti amici sono venuti? Alcuni.|چند دوست آمدند؟ چندتا.
-U|Non numerabili: niente plurale (water, money, advice, information, news, furniture); con much, a little, little|غیرقابل شمارش: جمع ندارند (water، money، advice، information، news، furniture)؛ با much، a little، little|How much money do you need? A little.|Quanti soldi ti servono? Un po'.|چقدر پول لازم داری؟ کمی.
-U|Per contarli si usa un contenitore o «a piece of»|برای شمردنشان از یک ظرف یا «a piece of» استفاده می‌شود|Can I give you a piece of advice?|Posso darti un consiglio? (non «an advice»)|می‌توانم یک توصیه به تو بکنم؟
-T|+|some · a lot of|I have some friends in London.
-T|-|any · much · many|There isn't much time.
-T|?|any? · How much…? · How many…?|How many brothers do you have?
-Q|Do you have ___ milk?|any;some;many;a|Nelle domande si usa any.|در سؤال از any استفاده می‌شود.
-Q|There are ___ people in the square.|a lot of;much;any;a|Frase affermativa con nome plurale: a lot of.|جمله مثبت با اسم جمع: a lot of.
-Q|How ___ money do you need?|much;many;some;any|Money non è numerabile: How much.|money غیرقابل شمارش است: How much.
-Q|How ___ brothers do you have?|many;much;any;lot|Brothers si contano: How many.|brothers قابل شمارش است: How many.
-Q|I'd like ___ water, please.|some;any;many;a|Nelle richieste educate si usa some.|در درخواست مؤدبانه از some استفاده می‌شود.
-Q|We don't have ___ eggs.|=any|Frase negativa: any.|جمله منفی: any.
+Q|Look at the time! We ___ be late.|are going to;going to;is going to;do going to|Vedo che succede: are going to.|می‌بینم که دارد اتفاق می‌افتد: are going to.
+Q|She is going to ___ a teacher.|become;becomes;became;becoming|Dopo to il verbo è base.|بعد از to فعل ساده می‌آید.
+Q|My brother ___ move to London.|is going to;are going to;going to;goes to|Con he: is going to.|با he: is going to.
+Q|I'm going to ___ (sell) my old car.|=sell|Dopo to il verbo è base: sell.|بعد از to فعل ساده: sell.
+#some|1|🧺|Some e any|some و any
+X|Some e any vogliono dire «un po' di, qualche, dei». Some si usa nelle frasi positive: I have some bread. Any si usa nelle negative e nelle domande: I don't have any bread. Do you have any bread?|some و any یعنی «مقداری، چند تا». some در جمله مثبت: I have some bread. any در جمله منفی و سؤال: I don't have any bread. Do you have any bread?
+T|+|some + cosa|There are some eggs.
+T|-|not … any + cosa|There isn't any milk.
+T|?|any + cosa…?|Are there any apples?
+!|Quando offri o chiedi qualcosa con gentilezza usa some anche nella domanda: Would you like some tea?|وقتی چیزی تعارف می‌کنی یا مؤدبانه می‌خواهی، در سؤال هم some می‌آید: Would you like some tea?
+Q|Do you have ___ milk?|any;some;a;an|Nelle domande si usa any.|در سؤال any می‌آید.
+Q|I have ___ bread at home.|some;any;a;an|Frase positiva: some.|جمله مثبت: some.
+Q|There aren't ___ eggs.|any;some;a;no|Frase negativa: any.|جمله منفی: any.
+Q|I'd like ___ water, please.|some;any;a;an|Richiesta gentile: some.|درخواست مؤدبانه: some.
+Q|Would you like ___ coffee?|some;any;an;many|Quando offri qualcosa: some.|وقتی چیزی تعارف می‌کنی: some.
+Q|We don't have ___ sugar.|=any|Frase negativa: any.|جمله منفی: any.
 #pp|2|✅|Present perfect: esperienze e risultati|حال کامل: تجربه‌ها و نتیجه‌ها
 X|Il present perfect collega il passato al presente: esperienze (I've been to London), azioni appena fatte (I've just finished) o con un effetto adesso (I've lost my keys). Si forma con have/has + participio passato (done, seen, worked).|حال کامل گذشته را به حال وصل می‌کند: تجربه‌ها، کارهایی که تازه انجام شده یا اثرشان الان هست. ساختار: have/has + اسم مفعول (done، seen، worked).
 U|Azione passata con un risultato che conta adesso|کار گذشته با نتیجه‌ای که الان مهم است|I've lost my keys.|Ho perso le chiavi (e ora non le ho).|کلیدهایم را گم کرده‌ام (الان ندارمشان).
@@ -174,23 +167,21 @@ Q|What ___ you doing at ten last night?|were;was;did;are|Con you: were + -ing.|�
 Q|They ___ TV, they were playing cards.|weren't watching;wasn't watching;didn't watching;not watching|Negazione con they: weren't + -ing.|منفی با they: weren't + ing.
 Q|She was ___ when I arrived.|sleeping;slept;sleep;sleeps|Was + verbo in -ing.|was + فعل با ing.
 Q|At seven o'clock I was ___ (cook) dinner.|=cooking|Past continuous: was + cooking.|گذشته استمراری: was + cooking.
-#future|2|🔮|Il futuro: will, going to, present continuous|آینده: will، going to، حال استمراری
-X|Will: decisioni prese sul momento (I'll help you!), promesse e previsioni generiche (It will be fine). Going to: piani già decisi. Present continuous: appuntamenti fissati (I'm meeting Anna at six).|will: تصمیم همان لحظه، قول و پیش‌بینی کلی. going to: برنامه از قبل تصمیم‌گرفته. حال استمراری: قرارهای قطعی (I'm meeting Anna at six).
-U|Will: decisione presa sul momento, mentre parli|will: تصمیمی که همان لحظه گرفته می‌شود|I'm thirsty. — I'll get you some water.|Ho sete. — Ti prendo un po' d'acqua.|تشنه‌ام. — برایت آب می‌آورم.
-U|Will: previsioni e opinioni personali, promesse e offerte|will: پیش‌بینی و نظر شخصی، قول و پیشنهاد|I think it will rain. I'll help you, I promise.|Penso che pioverà. Ti aiuterò, te lo prometto.|فکر کنم باران بیاید. کمکت می‌کنم، قول می‌دهم.
-U|Going to: intenzione già decisa, o previsione da quello che vedi|going to: قصدی که از قبل تصمیم گرفته شده، یا پیش‌بینی از چیزی که می‌بینی|I'm going to study medicine.|Ho deciso: studierò medicina.|تصمیمم را گرفته‌ام: پزشکی می‌خوانم.
-U|Present continuous: programma già organizzato, con giorno e ora|حال استمراری: برنامه‌ای که هماهنگ شده، با روز و ساعت|I'm flying to London on Friday.|Venerdì volo a Londra (ho già il biglietto).|جمعه به لندن پرواز می‌کنم (بلیتش را دارم).
-U|Present simple: orari ufficiali (treni, film, lezioni)|حال ساده: ساعت‌های رسمی (قطار، فیلم، کلاس)|The film starts at nine.|Il film comincia alle nove.|فیلم ساعت نه شروع می‌شود.
-K|tomorrow, next week, soon, tonight, in two days, I think, probably, perhaps
-T|will|will / won't + verbo|I'll call you later.
-T|going to|be going to + verbo|I'm going to learn Spanish.
-T|present cont.|am/is/are + -ing|We're flying to Tehran on Friday.
-Q|"The phone is ringing." "I ___ answer it!"|'ll;'m going to;answer;am answering|Decisione presa adesso: will ('ll).|تصمیم همین لحظه: will ('ll).
-Q|I think she ___ the exam. She studies a lot.|will pass;passes;is passing;pass|Opinione o previsione con I think: will.|نظر یا پیش‌بینی با I think: will.
-Q|We ___ dinner with Tom tomorrow at eight. It's in my diary.|are having;will have;have;had|Appuntamento già fissato: present continuous.|قرار قطعی: حال استمراری.
-Q|Don't worry, I ___ tell anyone.|won't;don't;am not;willn't|Promessa negativa: won't (will not).|قول منفی: won't.
-Q|___ you help me with this bag?|Will;Are;Do;Going|Richiesta di aiuto: Will you…?|درخواست کمک: Will you…?
-Q|I'm tired. I think I ___ go to bed.|=will/'ll|Decisione sul momento: will.|تصمیم همان لحظه: will.
+#future|2|🚦|Quale futuro? Will, going to, I'm meeting|کدام آینده؟ will، going to، I'm meeting
+X|Ci sono tre modi di parlare del futuro. Will: decido adesso, o lo penso. Going to: l'ho già deciso. Present continuous: è già organizzato, con un giorno o un'ora: I'm meeting Anna at six.|سه راه برای حرف زدن از آینده هست. will: همین الان تصمیم می‌گیرم یا فکر می‌کنم. going to: از قبل تصمیم گرفته‌ام. حال استمراری: هماهنگ شده، با روز یا ساعت: I'm meeting Anna at six.
+U|Decido adesso, mentre parlo|همین الان، موقع حرف زدن، تصمیم می‌گیرم|I'm thirsty. — I'll get you some water.|Ho sete. — Ti prendo un po' d'acqua.|تشنه‌ام. — برایت آب می‌آورم.
+U|Ho già deciso|از قبل تصمیم گرفته‌ام|I'm going to buy a new computer.|Ho deciso di comprare un computer nuovo.|تصمیم گرفته‌ام یک کامپیوتر نو بخرم.
+U|È già fissato: giorno, ora, biglietto|قطعی شده: روز، ساعت، بلیت|We're flying to London on Friday.|Venerdì voliamo a Londra (abbiamo già i biglietti).|جمعه به لندن پرواز می‌کنیم (بلیت داریم).
+T|decido adesso|will|I'll open the door!
+T|già deciso|going to|I'm going to learn the guitar.
+T|già organizzato|am / is / are + -ing|She's seeing the dentist on Monday.
+!|Per gli orari di treni, film e lezioni si usa il presente: The film starts at nine.|برای ساعت قطار، فیلم و کلاس از حال ساده استفاده می‌شود: The film starts at nine.
+Q|"I'm cold." — "___ the window."|I'll close;I'm closing;I closed;I close|Decido adesso: will.|همین الان تصمیم می‌گیرم: will.
+Q|We ___ dinner with Tom tomorrow at eight. We have a table.|are having;will have;have;had|È già organizzato: present continuous.|هماهنگ شده: حال استمراری.
+Q|Why do you have a map of Spain? — I ___ travel there in May.|'m going to;'ll;am;going to|L'ho già deciso: going to.|از قبل تصمیم گرفته‌ام: going to.
+Q|I think our team ___ tomorrow.|will win;is winning;wins;won|Lo penso: will.|فکر می‌کنم: will.
+Q|The train ___ at nine every day.|leaves;is leaving;will leaving;leave|Un orario: present simple.|ساعت رسمی: حال ساده.
+Q|What are you ___ (do) on Saturday?|=doing|Programma già fissato: are you doing.|برنامه قطعی: are you doing.
 #cond1|2|🌦️|Primo condizionale: if + presente, will|شرطی نوع اول: if + حال، will
 X|Il primo condizionale parla di situazioni possibili nel futuro: If + present simple, will + verbo. If it rains, I'll stay at home. Dopo if NON si usa will.|شرطی نوع اول برای موقعیت‌های ممکن در آینده است: If + حال ساده، will + فعل. بعد از if از will استفاده نمی‌کنیم.
 U|Condizionale zero (if + presente, presente): fatti sempre veri, leggi naturali|شرطی صفر (if + حال، حال): حقایق همیشگی|If you heat ice, it melts.|Se scaldi il ghiaccio, si scioglie.|اگر یخ را گرم کنی، آب می‌شود.
@@ -520,18 +511,18 @@ Q|___ go shopping! — Great!|Let's;Let;Lets;We|Proposta insieme: Let's.|پیش�
 Q|Please ___ back at nine o'clock.|come;comes;coming;to come|Imperativo gentile: please + verbo base.|امری مؤدبانه: please + فعل ساده.
 Q|___ go out! It's cold.|=Don't|Divieto: Don't.|منع کردن: Don't.
 #freq|1|🔄|Quanto spesso: always, usually, never|چند وقت یک بار: always، usually، never
-X|Gli avverbi di frequenza dicono quanto spesso fai qualcosa: always (sempre), usually (di solito), often (spesso), sometimes (a volte), rarely (raramente), never (mai). Vanno prima del verbo (I often cook) ma dopo to be (She is always late). Per chiedere: How often…?|قیدهای تکرار می‌گویند چند وقت یک بار کاری را انجام می‌دهی: always (همیشه)، usually (معمولاً)، often (اغلب)، sometimes (گاهی)، rarely (به‌ندرت)، never (هرگز). قبل از فعل می‌آیند (I often cook) ولی بعد از to be (She is always late). برای پرسیدن: How often…?
-K|always, usually, often, sometimes, rarely, never, How often
-T|+|soggetto + avverbio + verbo|I usually get up at seven.
-T|to be|be + avverbio|He is never at home.
-T|?|How often + do/does…?|How often do you go swimming?
+X|Queste parole dicono quanto spesso fai qualcosa: always (sempre), usually (di solito), often (spesso), sometimes (a volte), never (mai). Vanno prima del verbo: I often cook. Con to be vanno dopo: She is always tired.|این کلمه‌ها می‌گویند چند وقت یک بار کاری را انجام می‌دهی: always (همیشه)، usually (معمولاً)، often (اغلب)، sometimes (گاهی)، never (هرگز). قبل از فعل می‌آیند: I often cook. با to be بعد از آن می‌آیند: She is always tired.
+K|always, usually, often, sometimes, never
+T|altri verbi|persona + always + verbo|I usually get up at seven.
+T|to be|am / is / are + always|He is never at home.
+T|?|Do / Are + persona + always…?|Are you always busy?
 !|Never è già negativo: I never eat meat (non «I don't never eat»).|never خودش منفی است: I never eat meat.
-Q|I ___ coffee in the morning. (sempre)|always drink;drink always;am always drink;always drinks|L'avverbio va prima del verbo.|قید قبل از فعل می‌آید.
-Q|She ___ late for work.|is never;never is;never;don't never|Con to be l'avverbio va dopo: is never.|با to be قید بعد از آن می‌آید: is never.
-Q|___ do you see your parents? — Every Sunday.|How often;How much;When often;How many|Per la frequenza: How often.|برای تکرار: How often.
-Q|We ___ go to the cinema. We go once a year.|rarely;always;usually;often|Una volta all'anno = raramente.|سالی یک بار = به‌ندرت.
-Q|I ___ eat meat. I don't like it.|never;don't never;always;sometimes|Mai: never, che è già negativo.|هرگز: never که خودش منفی است.
-Q|My brother is ___ hungry. He eats all the time!|=always|Sempre: always, dopo to be.|همیشه: always، بعد از to be.
+Q|I ___ coffee in the morning.|always drink;drink always;am always drink;always drinks|L'avverbio va prima del verbo.|قید قبل از فعل می‌آید.
+Q|She ___ tired in the evening.|is always;always is;always;does always|Con to be l'avverbio va dopo: is always.|با to be قید بعد از آن می‌آید: is always.
+Q|I ___ eat meat. I don't like it.|never;don't never;always;usually|Mai: never, che è già negativo.|هرگز: never که خودش منفی است.
+Q|My father often ___ dinner.|cooks;cook;is cook;cooking|Con he il verbo prende sempre la -s: often cooks.|با he فعل همیشه ‎-s می‌گیرد: often cooks.
+Q|We ___ hungry at one o'clock.|are usually;usually are;usually;do usually|Con to be l'avverbio va dopo: are usually.|با to be قید بعد از آن می‌آید: are usually.
+Q|My brother is ___ hungry. He eats all day!|=always|Sempre: always, dopo to be.|همیشه: always، بعد از to be.
 #time|1|🗓️|In, on, at con il tempo|in، on، at برای زمان
 X|Con il tempo: at per le ore e i momenti precisi (at 8 o'clock, at night, at the weekend), on per i giorni e le date (on Monday, on 5 May, on my birthday), in per mesi, stagioni, anni e parti della giornata (in July, in summer, in 2020, in the morning).|برای زمان: at با ساعت و لحظه‌های مشخص (at 8 o'clock، at night، at the weekend)، on با روزها و تاریخ‌ها (on Monday، on 5 May، on my birthday)، in با ماه، فصل، سال و بخش‌های روز (in July، in summer، in 2020، in the morning).
 T|at|ore e momenti|I get up at nine.
@@ -543,16 +534,17 @@ Q|I don't work ___ Saturday.|on;in;at;to|Con i giorni: on.|با روزها: on.
 Q|I study ___ the evening.|in;on;at;to|In the morning / afternoon / evening.|in the morning / afternoon / evening.
 Q|It's cold ___ January.|in;on;at;to|Con i mesi: in.|با ماه: in.
 Q|They sleep in the day and work ___ night.|=at|At night: da ricordare.|at night: باید یادت بماند.
-#comp|1|📏|Comparativi e superlativi|صفت تفضیلی و عالی
-X|Per confrontare due cose: aggettivo corto + -er + than (taller than); aggettivo lungo con more + than (more expensive than). Per dire «il più»: the + aggettivo + -est (the tallest) oppure the most + aggettivo lungo (the most beautiful). Irregolari: good → better → the best, bad → worse → the worst.|برای مقایسه دو چیز: صفت کوتاه + ‎-er + than (taller than)؛ صفت بلند با more + than (more expensive than). برای «ترین»: the + صفت + ‎-est (the tallest) یا the most + صفت بلند (the most beautiful). بی‌قاعده: good → better → the best، bad → worse → the worst.
-T|corti|-er than · the -est|My brother is older than me.
-T|lunghi|more … than · the most …|This hotel is more expensive than that one.
-T|irregolari|better · the best · worse · the worst|This is the best pizza in town.
-Q|Rome is ___ than Milan.|bigger;more big;biggest;big|Aggettivo corto: big → bigger (raddoppia la g).|صفت کوتاه: big → bigger.
-Q|This book is ___ than the film.|more interesting;interestinger;most interesting;more interestinger|Aggettivo lungo: more interesting.|صفت بلند: more interesting.
-Q|She is the ___ student in the class.|best;better;goodest;most good|Good → the best.|good → the best.
-Q|Today is ___ than yesterday. It's raining!|worse;badder;worst;more bad|Bad → worse.|bad → worse.
-Q|Everest is the ___ mountain in the world.|highest;higher;most high;high|Superlativo corto: the highest.|عالی کوتاه: the highest.
+#comp|1|📏|Confrontare: older than|مقایسه: older than
+X|Per confrontare due persone o cose, agli aggettivi corti si aggiunge -er, poi than (di, che): My brother is older than me. The train is faster than the bus.|برای مقایسه دو نفر یا دو چیز، به صفت‌های کوتاه ‎-er اضافه می‌شود و بعد than می‌آید: My brother is older than me. The train is faster than the bus.
+T|corti|-er + than|She is taller than you.
+T|una vocale + una consonante|big → bigger, hot → hotter|Rome is bigger than Milan.
+T|finisce in -y|noisy → noisier, happy → happier|My street is noisier than your street.
+!|Non si mette more davanti agli aggettivi corti: older (non «more old»).|قبل از صفت‌های کوتاه more نمی‌آید: older (نه «more old»).
+Q|Rome is ___ than Milan.|bigger;more big;biger;big|Corto, con la g doppia: bigger.|کوتاه، با g دوتایی: bigger.
+Q|A plane is ___ than a train.|faster;fast;more fast;faster that|Aggettivo corto: faster.|صفت کوتاه: faster.
+Q|My house is older ___ your house.|than;that;of;as|Dopo il confronto: than.|بعد از مقایسه: than.
+Q|This room is ___ than my room.|noisier;noisyer;more noisy that;noisy|La y diventa i: noisier.|حرف y به i تبدیل می‌شود: noisier.
+Q|Today is ___ than yesterday.|colder;more cold;cold;coldder|Aggettivo corto: colder.|صفت کوتاه: colder.
 Q|My sister is ___ (young) than me.|=younger|Young → younger.|young → younger.
 #obj|1|👥|Pronomi complemento: me, him, her, us, them|ضمیرهای مفعولی: me، him، her، us، them
 X|Dopo un verbo o una preposizione il pronome cambia: I → me, he → him, she → her, we → us, they → them; you e it restano uguali. Call me! I love her. Come with us.|بعد از فعل یا حرف اضافه، ضمیر عوض می‌شود: I → me، he → him، she → her، we → us، they → them؛ you و it همان می‌مانند. Call me! I love her. Come with us.
@@ -565,16 +557,18 @@ Q|I like these glasses. I want ___!|them;they;it;their|Gli occhiali (plurale) �
 Q|My grandparents are great. I love ___.|them;they;their;us|Loro come complemento: them.|آن‌ها در نقش مفعول: them.
 Q|We go out at eight. Come with ___!|us;we;our;ours|Noi dopo with: us.|ما بعد از with: us.
 Q|Marco is nice. I like ___.|=him|Marco = lui → him.|مارکو = او (مرد) → him.
-#too|2|🎚️|Too e enough|Too و enough
-X|Too + aggettivo significa «troppo» e indica un problema: It's too expensive (non posso comprarlo). Enough significa «abbastanza»: va dopo l'aggettivo (old enough) ma prima del nome (enough money). Con i nomi: too much (non numerabili) e too many (numerabili): too much sugar, too many people.|too + صفت یعنی «بیش از حد» و یک مشکل را نشان می‌دهد: It's too expensive (نمی‌توانم بخرمش). enough یعنی «کافی»: بعد از صفت می‌آید (old enough) ولی قبل از اسم (enough money). با اسم‌ها: too much (غیرقابل شمارش) و too many (قابل شمارش): too much sugar، too many people.
-T|too|too + aggettivo|This coffee is too hot.
-T|enough + aggettivo|aggettivo + enough|He isn't tall enough.
-T|enough + nome|enough + nome|We don't have enough chairs.
-Q|I can't drink this tea. It's ___ hot.|too;enough;very much;so much|Un problema: too + aggettivo.|یک مشکل: too + صفت.
-Q|She isn't old ___ to drive.|enough;too;very;so|Dopo l'aggettivo: old enough.|بعد از صفت: old enough.
-Q|We don't have ___ time.|enough;too;too much;very|Prima del nome: enough time.|قبل از اسم: enough time.
-Q|There are ___ people on this bus. I can't sit down!|too many;too much;enough;too|Le persone si contano: too many.|آدم‌ها شمردنی‌اند: too many.
-Q|Don't put ___ sugar in my coffee.|too much;too many;enough of;too|Lo zucchero non si conta: too much.|شکر شمردنی نیست: too much.
+#too|2|🎚️|Too e enough|too و enough
+X|Too + aggettivo = troppo, e c'è un problema: It's too cold. Enough = abbastanza: va dopo l'aggettivo (big enough) ma prima del nome (enough money). Con i nomi: too much (non si contano) e too many (si contano).|too + صفت یعنی «بیش از حد» و مشکلی هست: It's too cold. enough یعنی «کافی»: بعد از صفت (big enough) ولی قبل از اسم (enough money). با اسم‌ها: too much (ناشمردنی) و too many (شمردنی).
+T|troppo|too + aggettivo|This coffee is too hot.
+T|abbastanza|aggettivo + enough|He isn't tall enough.
+T|abbastanza + nome|enough + nome|We don't have enough chairs.
+T|troppo + nome|too much / too many + nome|There are too many cars.
+!|Very = molto, ma va bene. Too = troppo, non va bene: very hot, too hot.|very یعنی خیلی، ولی مشکلی نیست. too یعنی بیش از حد: very hot، too hot.
+Q|I can't drink this tea. It's ___ hot.|too;enough;too much;too many|C'è un problema: too + aggettivo.|مشکلی هست: too + صفت.
+Q|She isn't old ___ to drive.|enough;too;very;much|Dopo l'aggettivo: old enough.|بعد از صفت: old enough.
+Q|We don't have ___ time.|enough;too;too many;very|Prima del nome: enough time.|قبل از اسم: enough time.
+Q|There are ___ people on this bus.|too many;too much;enough of;too|Le persone si contano: too many.|آدم‌ها شمردنی‌اند: too many.
+Q|Don't put ___ sugar in my coffee.|too much;too many;too;enough of|Lo zucchero non si conta: too much.|شکر ناشمردنی است: too much.
 Q|Is the room big ___ for four people?|=enough|Dopo l'aggettivo: big enough.|بعد از صفت: big enough.
 #rel|2|🔗|Relative: who, which, that, where|جمله‌های موصولی: who، which، that، where
 X|Le relative aggiungono informazioni su una persona o una cosa senza iniziare una frase nuova: who per le persone (the man who lives here), which per le cose (the car which I bought), that per tutte e due nel parlato, where per i luoghi (the town where I was born), whose per il possesso (a friend whose brother is a pilot). Se la relativa ha già un soggetto, who/which/that si possono togliere: the film (that) we saw.|جمله‌های موصولی درباره یک آدم یا چیز توضیح می‌دهند بدون اینکه جمله تازه‌ای شروع شود: who برای آدم‌ها (the man who lives here)، which برای چیزها (the car which I bought)، that برای هر دو در گفتار، where برای مکان‌ها (the town where I was born)، whose برای مالکیت (a friend whose brother is a pilot). اگر جمله موصولی فاعل خودش را داشته باشد، می‌شود who/which/that را حذف کرد: the film (that) we saw.
@@ -746,6 +740,260 @@ Q|My grandmother can't ___.|swim;swims;to swim;swimming|Dopo can't il verbo è s
 Q|What ___ cook?|can you;you can;do you can;are you|Nella domanda: can + persona.|در سؤال: can + فاعل.
 Q|Can they ride? — No, they ___.|can't;don't;aren't;not|Risposta breve: No, they can't.|پاسخ کوتاه: No, they can't.
 Q|"Can he swim?" "Yes, he ___."|=can|Risposta breve: Yes, he can.|پاسخ کوتاه: Yes, he can.
+#howoften|9|🗓️|Ogni quanto? How often, once a week|هر چند وقت؟ How often، once a week
+X|Per chiedere «ogni quanto» si dice How often…? Si risponde con once (una volta), twice (due volte), three times (tre volte) + a day, a week, a month, oppure con every day. Queste parole vanno alla fine della frase.|برای پرسیدن «هر چند وقت» می‌گوییم How often…? جواب: once (یک بار)، twice (دو بار)، three times (سه بار) + a day، a week، a month یا every day. این کلمه‌ها آخر جمله می‌آیند.
+T|?|How often + do / does + persona + verbo|How often do you cook?
+T|1, 2, 3…|once / twice / three times + a week|I cook twice a week.
+T|ogni|every + day / week / Monday|She gets up early every day.
+!|«Una volta alla settimana» è once a week, senza preposizioni.|«هفته‌ای یک بار» می‌شود once a week، بدون حرف اضافه.
+Q|___ do you see your parents? — Every Sunday.|How often;How much;How old;How many|Ogni quanto: How often.|هر چند وقت: How often.
+Q|I go to the gym ___ a week: on Monday and on Friday.|twice;once;two;every|Due volte: twice.|دو بار: twice.
+Q|How often ___ she call her mother?|does;do;is;are|Con she la domanda vuole does.|با she سؤال does می‌خواهد.
+Q|We go to the museum ___ a year.|once;one;every;ever|Una volta all'anno: once a year.|سالی یک بار: once a year.
+Q|He drinks coffee three ___ a day.|times;time;hours;every|Tre volte: three times.|سه بار: three times.
+Q|I brush my teeth ___ day.|=every|Ogni giorno: every day.|هر روز: every day.
+#pc_neg|9|🚫|Present continuous: la frase negativa|حال استمراری: جمله منفی
+X|Per dire di no si mette not dopo am, is, are, come con to be: I'm not working, she isn't working, they aren't working. Il verbo in -ing non cambia.|برای منفی کردن، مثل to be، کلمه not بعد از am، is، are می‌آید: I'm not working، she isn't working. فعل با ‎-ing تغییر نمی‌کند.
+T|I|'m not + verbo-ing|I'm not watching TV.
+T|you / we / they|aren't + verbo-ing|We aren't working today.
+T|he / she / it|isn't + verbo-ing|He isn't wearing a coat.
+!|Qui non si usa don't: I'm not eating (non «I don't eating»).|اینجا don't به کار نمی‌رود: I'm not eating.
+Q|I ___ TV, I'm cooking.|am not watching;don't watching;not watching;isn't watching|Con I: am not + -ing.|با I: am not + ing.
+Q|She ___ today. She's sick.|isn't working;doesn't working;not working;aren't working|Con she: isn't + -ing.|با she: isn't + ing.
+Q|They ___ in the garden.|aren't playing;isn't playing;don't playing;not playing|Con they: aren't + -ing.|با they: aren't + ing.
+Q|The baby isn't ___ now.|sleeping;sleep;sleeps;to sleep|Dopo isn't serve il verbo in -ing.|بعد از isn't فعل با ing لازم است.
+Q|We are ___ going to the park today.|not;don't;no;isn't|Dopo are si mette not.|بعد از are کلمه not می‌آید.
+Q|He ___ wearing a hat today.|=isn't/is not/'s not|Con he: isn't.|با he: isn't.
+#pc_q|9|❓|Present continuous: la domanda|حال استمراری: سؤال
+X|Nella domanda am, is, are vanno prima della persona: You are working → Are you working? Le parole what, where, who, why vanno all'inizio: What are you doing?|در سؤال، am، is، are قبل از فاعل می‌آیند: You are working ← Are you working? کلمه‌های what، where، who، why اول جمله می‌آیند: What are you doing?
+T|?|Are you / Is he + verbo-ing…?|Is she sleeping?
+T|What, where…|What / Where + are you + verbo-ing…?|What are you doing?
+T|Risposta: sì|Yes, I am. / Yes, he is.|Yes, they are.
+T|Risposta: no|No, I'm not. / No, he isn't.|No, she isn't.
+!|Con who la persona manca, quindi l'ordine non cambia: Who is singing?|با who فاعل مشخص نیست، پس ترتیب عوض نمی‌شود: Who is singing?
+Q|What ___ you doing?|are;do;is;does|Con il verbo in -ing serve to be: are you.|با فعل ing باید to be بیاید: are you.
+Q|___ he wearing a tie?|Is;Does;Are;Do|Con he: Is he + -ing.|با he: Is he + ing.
+Q|Where ___ going?|are they;they are;do they;they|Nella domanda il verbo to be va prima: are they.|در سؤال to be اول می‌آید: are they.
+Q|Are you working? — No, ___.|I'm not;I don't;I not;I isn't|Risposta breve con to be: No, I'm not.|پاسخ کوتاه با to be: No, I'm not.
+Q|Who ___ at the door?|is knocking;does knocking;are knock;knocking|Who + is + -ing.|who + is + ing.
+Q|What is she ___ (do)?|=doing|Serve il verbo in -ing: doing.|فعل با ing لازم است: doing.
+#cf_pc|9|🆚|I work o I'm working?|I work یا I'm working؟
+X|Present simple = di solito, sempre: I work in a bank. Present continuous = adesso, in questi giorni: I'm working at home today. Guarda le parole spia: every day e usually vogliono il simple, now e at the moment il continuous.|حال ساده = معمولاً، همیشه: I work in a bank. حال استمراری = الان، این روزها: I'm working at home today. به کلمه‌های راهنما نگاه کن: every day و usually حال ساده می‌خواهند، now و at the moment حال استمراری.
+T|di solito|verbo / verbo + -s|She usually drinks tea.
+T|adesso|am / is / are + verbo-ing|Now she is drinking coffee.
+T|sempre così|like, love, want, need, have|I want a coffee now.
+!|Like, love, want, need di solito non vanno in -ing: I want a tea (non «I'm wanting»).|فعل‌های like، love، want، need معمولاً ‎-ing نمی‌گیرند: I want a tea.
+Q|I usually ___ at seven.|get up;am getting up;getting up;gets up|Usually = di solito: present simple.|usually یعنی معمولاً: حال ساده.
+Q|Look! The cat ___ on the table.|is sleeping;sleeps;sleep;sleeping|Succede adesso: present continuous.|الان در جریان است: حال استمراری.
+Q|She ___ English every day.|studies;is studying;study;studying|Every day: present simple, con la -s.|every day: حال ساده با s.
+Q|I ___ a new phone.|need;am needing;needing;needs|Need di solito non va in -ing.|need معمولاً ing نمی‌گیرد.
+Q|Dad ___ dinner at the moment.|is cooking;cooks;cook;cooking|At the moment = adesso: present continuous.|at the moment یعنی الان: حال استمراری.
+Q|He always ___ (wear) black shoes.|=wears|Always: present simple, con la -s.|always: حال ساده با s.
+#much|9|⚖️|Much, many, a lot of|much، many، a lot of
+X|In inglese alcune cose si contano (one apple, two apples) e altre no (water, milk, money, time). Con quelle che si contano: many, a few. Con quelle che non si contano: much, a little. A lot of va bene con tutte.|در انگلیسی بعضی چیزها شمردنی‌اند (one apple، two apples) و بعضی نه (water، milk، money، time). با شمردنی‌ها: many، a few. با ناشمردنی‌ها: much، a little. a lot of با همه می‌آید.
+T|si contano|many · a few|I have a few friends.
+T|non si contano|much · a little|I don't have much time.
+T|?|How many…? · How much…?|How much milk do you want?
+T|+|a lot of + tutto|She has a lot of money.
+!|Nelle frasi positive si usa quasi sempre a lot of: I have a lot of work (non «much work»).|در جمله مثبت تقریباً همیشه a lot of می‌آید: I have a lot of work.
+Q|How ___ money do you have?|much;many;some;any|Money non si conta: How much.|money ناشمردنی است: How much.
+Q|How ___ apples would you like?|many;much;any;little|Le mele si contano: How many.|سیب شمردنی است: How many.
+Q|There are ___ people in the square.|a lot of;much;a little;any|Frase positiva con più persone: a lot of.|جمله مثبت با آدم‌های زیاد: a lot of.
+Q|I don't have ___ time today.|much;many;a few;a lot|Time non si conta: much.|time ناشمردنی است: much.
+Q|We have a ___ eggs, let's make a cake.|few;little;many;much|Le uova si contano: a few.|تخم‌مرغ شمردنی است: a few.
+Q|How ___ sugar do you want?|=much|Lo zucchero non si conta: much.|شکر ناشمردنی است: much.
+#was_q|9|❓|Was e were: negativa e domanda|was و were: منفی و سؤال
+X|Funziona come il presente di to be. Negativa: wasn't, weren't. Domanda: was e were vanno prima della persona: Were you at home? Where was he?|مثل حال to be است. منفی: wasn't، weren't. سؤال: was و were قبل از فاعل می‌آیند: Were you at home? Where was he?
+T|-|wasn't / weren't|They weren't at school.
+T|?|Was he…? · Were you…?|Were you at the party?
+T|Risposta: sì|Yes, I was. / Yes, they were.|Yes, she was.
+T|Risposta: no|No, I wasn't. / No, they weren't.|No, we weren't.
+!|«Sono nato» si dice I was born: Where were you born?|«به دنیا آمدم» می‌شود I was born: Where were you born?
+Q|___ you at work yesterday?|Were;Was;Are;Do|Domanda al passato con you: Were you…?|سؤال گذشته با you: Were you…?
+Q|The film ___ good. It was very bad!|wasn't;weren't;isn't;aren't|The film = it, al passato: wasn't.|film یعنی it، در گذشته: wasn't.
+Q|Where ___ your brother last night?|was;were;is;does|Con he al passato: was.|با he در گذشته: was.
+Q|Were they at home? — No, they ___.|weren't;wasn't;aren't;don't|Risposta breve con they: weren't.|پاسخ کوتاه با they: weren't.
+Q|The restaurants ___ open yesterday.|weren't;wasn't;isn't;don't|Più ristoranti: weren't.|چند رستوران: weren't.
+Q|How ___ the concert? — It was great!|=was|The concert = it: was.|کنسرت یعنی it: was.
+#past_irr|9|🌀|Past simple: i verbi irregolari|گذشته ساده: فعل‌های بی‌قاعده
+X|I verbi più usati non prendono -ed: hanno una forma tutta loro, uguale per tutte le persone. Go → went, have → had, see → saw. Si imparano a memoria, pochi alla volta.|پرکاربردترین فعل‌ها ‎-ed نمی‌گیرند و شکل خودشان را دارند که برای همه شخص‌ها یکی است: go → went، have → had، see → saw. باید کم‌کم حفظشان کرد.
+T|go, come, meet|went, came, met|We went to Spain last year.
+T|have, do, make|had, did, made|She made a cake yesterday.
+T|take, give, get|took, gave, got|He gave me his number.
+T|eat, drink, buy|ate, drank, bought|I bought a new shirt.
+T|see, say, leave|saw, said, left|They left at nine.
+!|Anche can ha il passato: could (sapevo, potevo). She could swim when she was four.|can هم گذشته دارد: could (می‌توانستم). She could swim.
+Q|We ___ to the park last Sunday.|went;goed;go;gone|Go è irregolare: went.|go بی‌قاعده است: went.
+Q|I ___ a great dinner yesterday.|had;haved;have;has|Have è irregolare: had.|have بی‌قاعده است: had.
+Q|She ___ a new car last month.|bought;buyed;buys;buy|Buy è irregolare: bought.|buy بی‌قاعده است: bought.
+Q|He ___ me a nice book.|gave;gived;give;giving|Give è irregolare: gave.|give بی‌قاعده است: gave.
+Q|They ___ my sister at the party.|met;meeted;meets;meet|Meet è irregolare: met.|meet بی‌قاعده است: met.
+Q|I ___ (make) a cake yesterday.|=made|Make è irregolare: made.|make بی‌قاعده است: made.
+#past_neg|9|🚫|Past simple: la frase negativa|گذشته ساده: جمله منفی
+X|Per dire di no si usa didn't + verbo base, uguale per tutte le persone. Il passato è già in didn't, quindi il verbo torna normale: I went → I didn't go.|برای منفی کردن didn't + فعل ساده می‌آید، برای همه شخص‌ها یکی. گذشته در خود didn't هست، پس فعل ساده می‌شود: I went ← I didn't go.
+T|tutte le persone|didn't + verbo|She didn't travel last year.
+T|went →|didn't go|We didn't go by plane.
+T|to be|wasn't / weren't (senza did)|The hotel wasn't cheap.
+!|Non si mette due volte il passato: I didn't see (non «I didn't saw»).|گذشته دو بار نمی‌آید: I didn't see (نه «I didn't saw»).
+Q|We ___ the hotel. It wasn't nice.|didn't like;didn't liked;don't liked;not like|Didn't + verbo base.|didn't + فعل ساده.
+Q|She didn't ___ her passport.|take;took;takes;taking|Dopo didn't il verbo è base: take.|بعد از didn't فعل ساده می‌آید: take.
+Q|I ___ tired yesterday.|wasn't;didn't;didn't be;don't|Con to be non si usa did: wasn't.|با to be از did استفاده نمی‌شود: wasn't.
+Q|They ___ to Rome by plane.|didn't go;didn't went;don't went;weren't go|Didn't + verbo base: didn't go.|didn't + فعل ساده: didn't go.
+Q|He didn't ___ breakfast at the hotel.|have;had;has;having|Dopo didn't: have.|بعد از didn't: have.
+Q|I ___ travel last summer.|=didn't/did not|Negativa al passato: didn't.|منفی در گذشته: didn't.
+#past_q|9|❓|Past simple: la domanda|گذشته ساده: سؤال
+X|La domanda si fa con did + persona + verbo base: You went → Did you go? Le parole what, where, when vanno all'inizio: Where did you go?|سؤال با did + فاعل + فعل ساده ساخته می‌شود: You went ← Did you go? کلمه‌های what، where، when اول می‌آیند: Where did you go?
+T|?|Did + persona + verbo…?|Did you like the city?
+T|What, where…|Where / When + did + persona + verbo…?|Where did they go?
+T|Risposta: sì|Yes, I did.|Yes, she did.
+T|Risposta: no|No, I didn't.|No, they didn't.
+!|Con to be niente did: Were you at home? (non «Did you be»).|با to be از did استفاده نمی‌شود: Were you at home?
+Q|___ you see the river?|Did;Do;Were;Was|Domanda al passato: Did.|سؤال گذشته: Did.
+Q|Did he ___ the letter?|write;wrote;writes;writing|Dopo did il verbo è base: write.|بعد از did فعل ساده می‌آید: write.
+Q|Where ___ last summer?|did you go;did you went;you went;were you go|Did + persona + verbo base.|did + فاعل + فعل ساده.
+Q|Did you like the village? — Yes, I ___.|did;do;was;liked|Risposta breve: Yes, I did.|پاسخ کوتاه: Yes, I did.
+Q|___ you at the lake yesterday?|Were;Did;Was;Do|Con to be non si usa did: Were you…?|با to be از did استفاده نمی‌شود: Were you…?
+Q|When ___ they arrive?|=did|Domanda al passato: did.|سؤال گذشته: did.
+#when|9|🔗|Unire due azioni: when, before, after, while, until|وصل کردن دو کار: when، before، after، while، until
+X|Con queste parole unisci due azioni: when (quando), before (prima), after (dopo), while (mentre), until (fino a quando). Ognuna ha la sua persona e il suo verbo: I called her when I arrived.|با این کلمه‌ها دو کار را به هم وصل می‌کنی: when (وقتی)، before (قبل از)، after (بعد از)، while (در حالی که)، until (تا وقتی که). هر بخش فاعل و فعل خودش را دارد: I called her when I arrived.
+T|when|quando|I was happy when I saw you.
+T|before / after|prima / dopo|She had a coffee before she left.
+T|while|mentre|I listen to music while I cook.
+T|until|fino a quando|We waited until the bus arrived.
+!|When, before e after possono anche cominciare la frase: When I was a child, I lived in Milan.|جمله می‌تواند با when، before یا after شروع شود: When I was a child, I lived in Milan.
+Q|I was very happy ___ I saw my friend.|when;until;during;then|Nel momento in cui: when.|در لحظه‌ای که: when.
+Q|Wash your hands ___ you eat.|before;after;until;then|Prima di mangiare: before.|قبل از غذا: before.
+Q|We waited ___ the train arrived.|until;while;before;during|Fino a quando: until.|تا وقتی که: until.
+Q|My brother sings ___ he cooks.|while;until;during;then|Due azioni insieme: while.|دو کار همزمان: while.
+Q|I went to bed ___ I finished my homework.|after;before;while;until|Prima i compiti, poi il letto: after.|اول تکلیف، بعد خواب: after.
+Q|___ I was a child, I lived in a village.|=When|Quando ero bambino: when.|وقتی بچه بودم: when.
+#move|9|🧭|Da qui a lì: to, across, along, through|از اینجا به آنجا: to، across، along، through
+X|Queste parole dicono come ti muovi. To = verso un posto, from = da un posto, across = da un lato all'altro, along = lungo, through = attraverso, dentro, around = intorno.|این کلمه‌ها می‌گویند چطور حرکت می‌کنی. to = به سمت جایی، from = از جایی، across = از یک طرف به طرف دیگر، along = در امتداد، through = از میان، around = دور.
+T|to / from|verso / da|We drove from Rome to Milan.
+T|across|da un lato all'altro|Walk across the bridge.
+T|along|lungo|They walked along the river.
+T|through / around|attraverso / intorno|We ran through the forest.
+!|Con home non si mette to: go home. Con here e there nemmeno: come here.|با home کلمه to نمی‌آید: go home. با here و there هم همین‌طور: come here.
+Q|Let's walk ___ the bridge to the other side.|across;along;around;from|Da un lato all'altro: across.|از یک طرف به طرف دیگر: across.
+Q|We walked ___ the beach for an hour.|along;through;across from;at|Lungo la spiaggia: along.|در امتداد ساحل: along.
+Q|I go ___ work by bus.|to;in;at;from|Verso un posto: go to.|به سمت جایی: go to.
+Q|The train goes ___ the mountain.|through;along to;on;at|Ci passa dentro: through.|از داخلش رد می‌شود: through.
+Q|She went ___ at six.|home;to home;at home;in home|Con home non si mette to.|با home کلمه to نمی‌آید.
+Q|He drove ___ Rome to Naples.|=from|Da… a…: from… to….|از … به …: from … to ….
+#goingto_q|9|❓|Going to: negativa e domanda|going to: منفی و سؤال
+X|Cambia solo to be. Negativa: I'm not going to, he isn't going to, they aren't going to. Domanda: Are you going to…? What are you going to do?|فقط to be تغییر می‌کند. منفی: I'm not going to، he isn't going to، they aren't going to. سؤال: Are you going to…? What are you going to do?
+T|-|am not / isn't / aren't going to|We aren't going to stay here.
+T|?|Are you / Is he going to + verbo…?|Are you going to learn Spanish?
+T|What, when…|What + are you going to + verbo…?|What are you going to do tonight?
+T|Risposta|Yes, I am. / No, I'm not.|Yes, she is.
+!|Nella domanda non si usa do: Are you going to come? (non «Do you going to»).|در سؤال از do استفاده نمی‌شود: Are you going to come?
+Q|___ she going to call you?|Is;Does;Are;Do|Domanda: Is she going to…?|سؤال: Is she going to…?
+Q|They ___ going to stay at a hotel. They have friends there.|aren't;isn't;don't;not|Con they: aren't going to.|با they: aren't going to.
+Q|What ___ going to eat?|are you;do you;you are;you|To be va prima della persona: are you.|to be قبل از فاعل می‌آید: are you.
+Q|I'm ___ going to go abroad this year.|not;don't;no;isn't|Dopo I'm si mette not.|بعد از I'm کلمه not می‌آید.
+Q|Are you going to learn French? — Yes, I ___.|am;do;'m;going|Risposta breve: Yes, I am.|پاسخ کوتاه: Yes, I am.
+Q|What are you going to ___ (do) tonight?|=do|Going to + verbo base: do.|going to + فعل ساده: do.
+#whatlike|9|🌤️|Com'è? What is it like?|چطور است؟ What is it like?
+X|Per chiedere com'è una cosa o una persona si dice What is … like? Qui like non vuol dire «piacere», ma «come». Per il tempo si usa sempre it: It's cold, it's raining, it rained.|برای پرسیدن اینکه چیزی یا کسی چطور است می‌گوییم What is … like? اینجا like یعنی «مثل»، نه «دوست داشتن». برای هوا همیشه it می‌آید: It's cold، it's raining، it rained.
+T|com'è?|What is / What's + … like?|What's the weather like today?
+T|com'era?|What was + … like?|What was the hotel like?
+T|il tempo|it + verbo|It snowed last night.
+!|What is she like? (che tipo è?) non è What does she like? (che cosa le piace?).|What is she like? (چه جور آدمی است؟) با What does she like? (چه دوست دارد؟) فرق دارد.
+Q|What ___ the weather like today?|is;does;has;do|Com'è il tempo: What is … like?|هوا چطور است: What is … like?
+Q|What was the island ___?|like;likes;how;as|Com'era: What was … like?|چطور بود: What was … like?
+Q|Look! ___ snowing.|It's;Is;There's;He's|Per il tempo serve sempre it.|برای هوا همیشه it لازم است.
+Q|What ___ she like? — Music and books.|does;is;was;has|Che cosa le piace: What does she like?|چه دوست دارد: What does she like?
+Q|What is your teacher like? — ___|He's nice.;He likes tea.;He's reading.;Yes, he is.|Rispondi com'è: He's nice.|بگو چطور است: He's nice.
+Q|What's your city ___?|=like|Com'è la tua città: What's … like?|شهرت چطور است: What's … like?
+#comp_more|9|➕|Confrontare: more important, better, worse|مقایسه: more important، better، worse
+X|Gli aggettivi lunghi non cambiano: si mette more davanti e than dopo: more difficult than. Good e bad sono irregolari: good → better, bad → worse. Per dire «meno»: less + aggettivo.|صفت‌های بلند تغییر نمی‌کنند: قبلشان more و بعدشان than می‌آید: more difficult than. صفت‌های good و bad بی‌قاعده‌اند: good → better، bad → worse. برای «کمتر»: less + صفت.
+T|lunghi|more + aggettivo + than|French is more difficult than Spanish.
+T|good / bad|better than / worse than|This film is better than that one.
+T|meno|less + aggettivo + than|This road is less dangerous.
+!|Per dire «uguale a»: as … as. She is as tall as me.|برای «به اندازه»: as … as. She is as tall as me.
+Q|This book is ___ than that one.|more difficult;difficulter;most difficult;more difficulter|Aggettivo lungo: more difficult.|صفت بلند: more difficult.
+Q|Today I feel ___ than yesterday. I'm not sick now.|better;gooder;more good;best|Good → better.|good → better.
+Q|The weather is ___ than last week. It's raining!|worse;badder;more bad;worst|Bad → worse.|bad → worse.
+Q|My family is ___ important than money.|more;most;much;many|Aggettivo lungo: more important than.|صفت بلند: more important than.
+Q|My bag is the same: it's ___ big as your bag.|as;more;than;so|Uguale: as big as.|به یک اندازه: as big as.
+Q|Your car is good, but my car is ___ (good).|=better|Good → better.|good → better.
+#sup|9|🏆|Il più di tutti: the oldest, the best|از همه بیشتر: the oldest، the best
+X|Per dire «il più» tra tre o più: the + aggettivo corto + -est (the tallest) oppure the most + aggettivo lungo (the most beautiful). Irregolari: good → the best, bad → the worst.|برای «ترین» بین سه چیز یا بیشتر: the + صفت کوتاه + ‎-est (the tallest) یا the most + صفت بلند (the most beautiful). بی‌قاعده: good → the best، bad → the worst.
+T|corti|the + -est|It is the oldest house in the street.
+T|lunghi|the most + aggettivo|She is the most important person here.
+T|good / bad|the best / the worst|This is the best pizza in town.
+!|Due cose: bigger than. Tre o più: the biggest. E si dice in the world, in the class (non «of the world»).|دو چیز: bigger than. سه چیز یا بیشتر: the biggest. و می‌گوییم in the world، in the class.
+Q|She is ___ student in the school.|the best;better;the goodest;best|Good → the best.|good → the best.
+Q|It is the ___ mountain in Italy.|highest;higher;most high;high|Corto: the highest.|کوتاه: the highest.
+Q|This is ___ beautiful beach on the island.|the most;more;most;the more|Lungo: the most beautiful.|بلند: the most beautiful.
+Q|That was the ___ film of the year. I hated it!|worst;worse;baddest;bad|Bad → the worst.|bad → the worst.
+Q|Who is the ___ in your family?|youngest;younger;most young;young|Corto: the youngest.|کوتاه: the youngest.
+Q|My grandfather is the ___ (old) person in the village.|=oldest|Old → the oldest.|old → the oldest.
+#links|9|🧷|Unire le frasi: because, so, but, or, if|وصل کردن جمله‌ها: because، so، but، or، if
+X|Con queste parole fai frasi più lunghe: because (perché, il motivo), so (quindi, il risultato), but (ma), or (oppure), if (se). Perché nella domanda è why, nella risposta è because.|با این کلمه‌ها جمله‌های بلندتر می‌سازی: because (چون، دلیل)، so (پس، نتیجه)، but (اما)، or (یا)، if (اگر). «چرا» در سؤال why است و در جواب because.
+T|because|il motivo|I'm tired because I worked a lot.
+T|so|il risultato|It was late, so we went home.
+T|but / or|ma / oppure|I like tea, but I don't like coffee.
+T|if|se|Call me if you need help.
+!|Because e so dicono la stessa cosa al contrario: I was sick, so I stayed at home = I stayed at home because I was sick.|because و so یک چیز را از دو طرف می‌گویند: I was sick, so I stayed at home = I stayed at home because I was sick.
+Q|I stayed at home ___ I was sick.|because;so;but;or|Dopo arriva il motivo: because.|بعدش دلیل می‌آید: because.
+Q|It's cold, ___ I'm wearing a coat.|so;because;or;if|Dopo arriva il risultato: so.|بعدش نتیجه می‌آید: so.
+Q|The hotel was nice, ___ it was noisy.|but;so;because;or|Due cose opposte: but.|دو چیز متضاد: but.
+Q|Would you like tea ___ coffee?|or;but;so;because|Una scelta: or.|یک انتخاب: or.
+Q|You can ask me ___ you don't understand.|if;or;so;but|Se non capisci: if.|اگر نمی‌فهمی: if.
+Q|Why are you happy? — ___ it's my birthday!|=Because|Why nella domanda, because nella risposta.|why در سؤال، because در جواب.
+#will|9|🔮|Will: il futuro deciso adesso|will: آینده‌ای که همین الان تصمیم می‌گیری
+X|Will + verbo si usa per quello che decidi in questo momento (The phone is ringing: I'll answer), per le promesse (I'll help you) e per quello che pensi del futuro (I think she'll win). È uguale per tutte le persone.|will + فعل برای تصمیم همین لحظه (I'll answer)، برای قول (I'll help you) و برای چیزی که درباره آینده فکر می‌کنی (I think she'll win) به کار می‌رود. برای همه شخص‌ها یکی است.
+K|I think, maybe, I'm sure, tomorrow, one day
+T|tutte le persone|will + verbo|She will be a good manager.
+T|forma corta|'ll + verbo|I'll call you later.
+T|opinione|I think + persona + will|I think it'll rain tomorrow.
+!|Dopo will il verbo è base e senza to: I will go (non «I will to go»).|بعد از will فعل ساده و بدون to می‌آید: I will go.
+Q|The phone! — OK, I ___ answer it.|'ll;'m;do;going to|Decido adesso: I'll.|همین الان تصمیم می‌گیرم: I'll.
+Q|I think she ___ a great boss.|will be;will is;will being;is be|Will + verbo base: will be.|will + فعل ساده: will be.
+Q|Don't worry, I ___ you.|will help;will helping;will to help;helped|Una promessa: will + verbo base.|قول: will + فعل ساده.
+Q|Maybe he ___ a new job next year.|will find;finds will;will finds;will found|Will è uguale per tutti: will find.|will برای همه یکی است: will find.
+Q|This box is too big for me. — I ___ it for you!|'ll carry;carrying;'m carry;carries|Decido adesso di aiutare: I'll carry.|الان تصمیم می‌گیرم کمک کنم: I'll carry.
+Q|I'm tired. I think I ___ go to bed.|=will/'ll|Decido adesso: will.|همین الان تصمیم می‌گیرم: will.
+#will_q|9|❓|Will: negativa e domanda|will: منفی و سؤال
+X|La negativa di will è won't (will not): I won't be late. Nella domanda will va prima della persona: Will you come? Will you help me? è anche un modo per chiedere un favore.|منفی will می‌شود won't (will not): I won't be late. در سؤال will قبل از فاعل می‌آید: Will you come? جمله Will you help me? برای خواهش هم به کار می‌رود.
+T|-|won't + verbo|I won't forget your birthday.
+T|?|Will + persona + verbo…?|Will they win?
+T|What, when…|When + will + persona + verbo…?|When will you be at home?
+T|Risposta|Yes, I will. / No, I won't.|No, she won't.
+!|Attenzione al suono: won't (non farò) e want (voglio) sono diversi.|به صدا دقت کن: won't (نخواهم) و want (می‌خواهم) فرق دارند.
+Q|Don't worry, I ___ tell your boss.|won't;don't will;am not;willn't|Promessa negativa: won't.|قول منفی: won't.
+Q|___ you help me with this bag?|Will;Are;Do will;Going|Chiedo un favore: Will you…?|خواهش می‌کنم: Will you…?
+Q|When ___ the match start?|will;is;won't be;does will|When + will + persona + verbo.|when + will + فاعل + فعل.
+Q|Will your team win? — No, it ___.|won't;don't;will;isn't|Risposta breve: No, it won't.|پاسخ کوتاه: No, it won't.
+Q|What ___ after the game?|will they do;they will do;will do they;they do will|Will va prima della persona.|will قبل از فاعل می‌آید.
+Q|It's late. He is in bed. He ___ come tonight.|=won't/will not|Negativa di will: won't.|منفی will: won't.
+#someone|9|👥|Everyone, someone, anyone, nobody|everyone، someone، anyone، nobody
+X|Con le persone si usa -one o -body, con le cose -thing. Every- = tutti, tutto; some- = qualcuno, qualcosa; any- = nelle domande e nelle negative; no- = nessuno, niente.|برای آدم‌ها ‎-one یا ‎-body و برای چیزها ‎-thing می‌آید. every- = همه؛ some- = کسی، چیزی؛ any- = در سؤال و منفی؛ no- = هیچ‌کس، هیچ چیز.
+T|tutti / tutto|everyone / everything|Everyone is here.
+T|+|someone / something|Someone is at the door.
+T|- e ?|anyone / anything|I don't know anyone here.
+T|nessuno / niente|nobody / nothing|Nobody knows her name.
+!|Il verbo è sempre al singolare: Everyone is happy. E nobody e nothing sono già negativi: Nobody came (non «Nobody didn't come»).|فعل همیشه مفرد است: Everyone is happy. کلمه‌های nobody و nothing خودشان منفی‌اند: Nobody came.
+Q|___ is at the door. Can you open it?|Someone;Anyone;Something;Everything|Una persona, frase positiva: someone.|یک آدم، جمله مثبت: someone.
+Q|Everyone ___ happy today.|is;are;be;have|Everyone vuole il singolare: is.|everyone فعل مفرد می‌خواهد: is.
+Q|There is ___ in the box. It's empty.|nothing;anything;nobody;something|La scatola è vuota: nothing.|جعبه خالی است: nothing.
+Q|I don't know ___ in this city.|anyone;nobody;someone;everything|Frase negativa, persone: anyone.|جمله منفی، آدم‌ها: anyone.
+Q|Do you want ___ to eat?|something;someone;nothing;everyone|Una cosa, e la sto offrendo: something.|یک چیز، و دارم تعارف می‌کنم: something.
+Q|___ lives in this house. It is empty.|=Nobody/No one|Nessuno: nobody.|هیچ‌کس: nobody.
+#times|9|🎓|Passato, presente o futuro?|گذشته، حال یا آینده؟
+X|Adesso hai tutti i tempi dell'A2. Per scegliere, chiediti prima quando succede: è finito (past), succede di solito (present simple), succede adesso (present continuous) o deve ancora succedere (futuro)?|حالا همه زمان‌های A2 را داری. برای انتخاب، اول بپرس کی اتفاق می‌افتد: تمام شده (گذشته)، معمولاً (حال ساده)، همین الان (حال استمراری) یا هنوز نشده (آینده)؟
+T|finito|-ed / verbo irregolare|Yesterday I worked at home.
+T|di solito|verbo / verbo + -s|I work in an office.
+T|adesso|am / is / are + -ing|I'm working now.
+T|futuro|will / going to|I'm going to work tomorrow.
+!|Le parole spia aiutano: yesterday e ago (passato), usually e every (di solito), now (adesso), tomorrow e next (futuro).|کلمه‌های راهنما کمک می‌کنند: yesterday و ago (گذشته)، usually و every (معمولاً)، now (الان)، tomorrow و next (آینده).
+Q|I ___ my grandmother last Sunday.|called;call;am calling;will call|Last Sunday: è finito, passato.|last Sunday: تمام شده، گذشته.
+Q|She ___ to work by bus every day.|goes;went;is going;going|Every day: di solito, present simple.|every day: معمولاً، حال ساده.
+Q|Be quiet! Dad ___.|is sleeping;sleeps;slept;sleep|Succede adesso: present continuous.|الان در جریان است: حال استمراری.
+Q|We ___ to Spain next summer.|are going to travel;travelled;travel;travels|Next summer: futuro.|next summer: آینده.
+Q|When ___ you arrive? — Two hours ago.|did;do;are;will|La risposta è al passato: did.|جواب در گذشته است: did.
+Q|He ___ (buy) this car three years ago.|=bought|Ago: passato di buy, bought.|ago: گذشته buy می‌شود bought.
 `;
 const GRAMMAR = [];
 GRAMMAR_SRC.trim().split('\n').forEach(line => {

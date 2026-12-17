@@ -304,83 +304,341 @@ There ___ three horses in the park.|are;is;have;has|Tre cavalli: there are.|سه
 My cat ___ milk.|doesn't drink;don't drink;isn't drink;doesn't drinks|My cat = it: doesn't + verbo base.|My cat یعنی it: doesn't + فعل ساده.
 It ___ cold today.|is;has;does;makes|Il tempo si dice con it is: it is cold.|هوا با it is گفته می‌شود: it is cold.
 ___ these shoes? — Fifty euros.|How much are;How many are;How much is;How old are|Il prezzo, con più cose: How much are…?|قیمت چند چیز: How much are…?
-#pc
-I'm studying English now.|Adesso sto studiando inglese.|الان دارم انگلیسی می‌خوانم.
-Where are you going?|Dove stai andando?|کجا داری می‌روی؟
-Who is singing?|Chi sta cantando?|کی دارد آواز می‌خواند؟
-She isn't working today, she's sick.|Oggi non lavora, è malata.|امروز کار نمی‌کند، مریض است.
-My parents are eating in the kitchen.|I miei genitori stanno mangiando in cucina.|پدر و مادرم دارند در آشپزخانه غذا می‌خورند.
-Why are they running?|Perché stanno correndo?|چرا دارند می‌دوند؟
 #freq
-How often do you wash your hair?|Ogni quanto ti lavi i capelli?|چند وقت یک بار موهایت را می‌شویی؟
-I always make the bed in the morning.|La mattina rifaccio sempre il letto.|صبح‌ها همیشه تخت را مرتب می‌کنم.
-He never closes the door.|Non chiude mai la porta.|او هیچ وقت در را نمی‌بندد.
-Do you usually drive to work?|Di solito vai al lavoro in macchina?|معمولاً با ماشین سر کار می‌روی؟
-We sometimes walk in the park.|A volte passeggiamo nel parco.|گاهی در پارک قدم می‌زنیم.
-Why are you always late?|Perché sei sempre in ritardo?|چرا همیشه دیر می‌کنی؟
-#was
-Where were you yesterday?|Dov'eri ieri?|دیروز کجا بودی؟
-I was at home with my family.|Ero a casa con la mia famiglia.|با خانواده‌ام در خانه بودم.
-Was your mother angry?|Tua madre era arrabbiata?|مادرت عصبانی بود؟
-They weren't ready.|Non erano pronti.|آماده نبودند.
-Why was he so sad?|Perché era così triste?|چرا این‌قدر ناراحت بود؟
-The weather was beautiful.|Il tempo era bellissimo.|هوا عالی بود.
-#past
-What did you do yesterday?|Cosa hai fatto ieri?|دیروز چه کار کردی؟
-We went to the museum last week.|La settimana scorsa siamo andati al museo.|هفته پیش به موزه رفتیم.
-She didn't go to work.|Non è andata al lavoro.|سر کار نرفت.
-Who did you meet?|Chi hai incontrato?|کی را دیدی؟
-When did they arrive?|Quando sono arrivati?|کی رسیدند؟
-He made dinner for us last night.|Ieri sera ha preparato la cena per noi.|دیشب برای ما شام درست کرد.
-#goingto
-What are you going to cook tonight?|Cosa cucini stasera?|امشب می‌خواهی چه بپزی؟
-I'm going to clean the house tomorrow.|Domani pulirò la casa.|فردا می‌خواهم خانه را تمیز کنم.
-She isn't going to come with us.|Non ha intenzione di venire con noi.|او قصد ندارد با ما بیاید.
-When are you going to call him?|Quando hai intenzione di chiamarlo?|کی می‌خواهی به او زنگ بزنی؟
-Are they going to build a house?|Hanno intenzione di costruire una casa?|می‌خواهند خانه بسازند؟
-It's going to be a beautiful day.|Sarà una bella giornata.|روز قشنگی خواهد بود.
+I'm always tired on Monday.|Il lunedì sono sempre stanco.|دوشنبه‌ها همیشه خسته‌ام.
+She often cooks in the evening.|Lei cucina spesso la sera.|او اغلب عصرها آشپزی می‌کند.
+We never watch TV in the morning.|La mattina non guardiamo mai la TV.|ما صبح‌ها هیچ وقت تلویزیون نمی‌بینیم.
+Are you usually busy on Friday?|Di solito sei occupato il venerdì?|معمولاً جمعه‌ها سرت شلوغ است؟
+My brother is sometimes angry.|Mio fratello a volte è arrabbiato.|برادرم گاهی عصبانی است.
+He never drinks milk.|Lui non beve mai latte.|او هیچ وقت شیر نمی‌نوشد.
+A|What do you usually have for breakfast?|Di' cosa mangi di solito a colazione.|بگو معمولاً صبحانه چه می‌خوری.|usually/always/often/sometimes/never|I usually have bread and coffee.
+A||Di' una cosa che non fai mai.|بگو چه کاری را هیچ وقت انجام نمی‌دهی.|never|I never drink wine.
+#howoften
+How often do you go to the gym?|Ogni quanto vai in palestra?|هر چند وقت به باشگاه می‌روی؟
+I go to the gym twice a week.|Vado in palestra due volte alla settimana.|هفته‌ای دو بار به باشگاه می‌روم.
+She calls her mother every day.|Lei chiama sua madre ogni giorno.|او هر روز به مادرش زنگ می‌زند.
+How often does he cook?|Ogni quanto cucina lui?|او هر چند وقت آشپزی می‌کند؟
+We eat fish once a week.|Mangiamo pesce una volta alla settimana.|هفته‌ای یک بار ماهی می‌خوریم.
+The baby sleeps three times a day.|Il bambino dorme tre volte al giorno.|نوزاد روزی سه بار می‌خوابد.
+A|How often do you eat pizza?|Di' ogni quanto mangi la pizza.|بگو هر چند وقت پیتزا می‌خوری.|once/twice/times/every/never/often/sometimes/always/usually|I eat pizza once a week.
+A||Chiedi a un'amica ogni quanto va al supermercato.|از دوستت بپرس هر چند وقت به سوپرمارکت می‌رود.|how often;do you|How often do you go to the supermarket?
+#pc
+I'm looking for my keys.|Sto cercando le mie chiavi.|دارم دنبال کلیدهایم می‌گردم.
+She is wearing a red dress.|Lei indossa un vestito rosso.|او یک پیراهن قرمز پوشیده است.
+The children are playing in the garden.|I bambini stanno giocando in giardino.|بچه‌ها دارند در باغ بازی می‌کنند.
+My father is cooking dinner now.|Mio padre sta cucinando la cena adesso.|پدرم الان دارد شام می‌پزد.
+They are waiting for the bus.|Loro stanno aspettando l'autobus.|آن‌ها منتظر اتوبوس هستند.
+He is sitting next to his wife.|Lui è seduto accanto a sua moglie.|او کنار همسرش نشسته است.
+A||Di' cosa stai facendo adesso.|بگو الان داری چه کار می‌کنی.|I'm/I am;studying/sitting/reading/writing/working/learning/eating/drinking/waiting/listening/speaking/playing/using/looking/walking/holding/cooking|I'm studying English.
+A||Di' cosa indossi in questo momento.|بگو الان چه پوشیده‌ای.|I'm wearing/I am wearing|I'm wearing a blue shirt and jeans.
+#pc_neg
+I'm not working today.|Oggi non lavoro.|امروز کار نمی‌کنم.
+She isn't wearing a coat.|Lei non indossa il cappotto.|او پالتو نپوشیده است.
+They aren't studying now.|Loro adesso non stanno studiando.|آن‌ها الان درس نمی‌خوانند.
+He isn't using his phone.|Lui non sta usando il suo telefono.|او از تلفنش استفاده نمی‌کند.
+We aren't staying at home today.|Oggi non restiamo a casa.|ما امروز در خانه نمی‌مانیم.
+The baby isn't sleeping, he's eating.|Il bambino non sta dormendo, sta mangiando.|نوزاد نخوابیده، دارد غذا می‌خورد.
+A|You are watching TV.|Non è vero! Di' che non stai guardando la TV.|درست نیست! بگو که تلویزیون نمی‌بینی.|I'm not/I am not;watching|No, I'm not watching TV. I'm studying.
+A||Di' una cosa che un tuo amico non sta facendo adesso.|بگو دوستت الان چه کاری نمی‌کند.|isn't/is not/he's not/she's not|My friend isn't sleeping now.
+#pc_q
+What are you doing?|Che cosa stai facendo?|داری چه کار می‌کنی؟
+Are you looking for your wallet?|Stai cercando il tuo portafoglio?|داری دنبال کیف پولت می‌گردی؟
+Where is she going?|Dove sta andando lei?|او کجا دارد می‌رود؟
+Who is knocking at the door?|Chi sta bussando alla porta?|کی دارد در می‌زند؟
+Why are they running?|Perché stanno correndo?|چرا دارند می‌دوند؟
+Is he helping his mother? Yes, he is.|Lui sta aiutando sua madre? Sì.|او دارد به مادرش کمک می‌کند؟ بله.
+A|Are you working now?|Rispondi e di' cosa stai facendo.|جواب بده و بگو داری چه کار می‌کنی.|yes/no;I'm/I am|No, I'm not. I'm studying English.
+A||Sei al telefono: chiedi a un amico cosa sta facendo.|پای تلفن از دوستت بپرس دارد چه کار می‌کند.|what;are you;doing|What are you doing?
+#cf_pc
+I usually walk to work, but today I'm driving.|Di solito vado al lavoro a piedi, ma oggi vado in macchina.|معمولاً پیاده سر کار می‌روم، ولی امروز با ماشین می‌روم.
+She speaks French and English.|Lei parla francese e inglese.|او فرانسوی و انگلیسی حرف می‌زند.
+He is speaking on the phone now.|Lui adesso sta parlando al telefono.|او الان دارد با تلفن حرف می‌زند.
+Do you wear glasses every day?|Porti gli occhiali ogni giorno?|هر روز عینک می‌زنی؟
+Are you wearing my jacket?|Stai indossando la mia giacca?|ژاکت مرا پوشیده‌ای؟
+I want a sandwich, I'm hungry.|Voglio un panino, ho fame.|ساندویچ می‌خواهم، گرسنه‌ام.
+A|What do you usually do in the evening?|Di' cosa fai di solito la sera.|بگو معمولاً عصرها چه کار می‌کنی.|usually/always/often/sometimes/I|I usually have dinner and read a book.
+A||Di' una cosa che fai ogni giorno e una che stai facendo adesso.|یک کار هر روزت و یک کار همین الانت را بگو.|every day/always/usually;now/at the moment/I'm/I am|I work every day, but now I'm studying English.
 #some
-How much money do you have?|Quanti soldi hai?|چقدر پول داری؟
-How many tickets do we need?|Quanti biglietti ci servono?|چند بلیت لازم داریم؟
-There isn't any milk.|Non c'è latte.|شیر نداریم.
-I need some eggs and some bread.|Mi servono delle uova e del pane.|کمی تخم‌مرغ و نان لازم دارم.
-Are there any shops in this street?|Ci sono negozi in questa via?|در این خیابان مغازه‌ای هست؟
-Why did you buy so many apples?|Perché hai comprato così tante mele?|چرا این همه سیب خریدی؟
+There is some milk in the bottle.|C'è un po' di latte nella bottiglia.|کمی شیر در بطری هست.
+I don't want any sugar.|Non voglio zucchero.|شکر نمی‌خواهم.
+Do you have any fruit?|Hai della frutta?|میوه داری؟
+Would you like some soup?|Vuoi un po' di zuppa?|کمی سوپ میل داری؟
+There aren't any spoons on the table.|Non ci sono cucchiai sul tavolo.|روی میز هیچ قاشقی نیست.
+The waiter is putting some bread on the table.|Il cameriere sta mettendo del pane sul tavolo.|پیشخدمت دارد کمی نان روی میز می‌گذارد.
+A|What is there in your kitchen?|Di' una cosa che c'è e una che non c'è.|بگو چه چیزی هست و چه چیزی نیست.|some;any|There is some cheese, but there isn't any milk.
+A||Offri del tè a un ospite.|به مهمان چای تعارف کن.|would you like;tea|Would you like some tea?
+#much
+How much money do you need?|Di quanti soldi hai bisogno?|چقدر پول لازم داری؟
+How many eggs do we have?|Quante uova abbiamo?|چند تخم‌مرغ داریم؟
+She buys a lot of clothes.|Lei compra molti vestiti.|او لباس‌های زیادی می‌خرد.
+We don't have much time today.|Oggi non abbiamo molto tempo.|امروز وقت زیادی نداریم.
+There aren't many shops in this street.|Non ci sono molti negozi in questa via.|در این خیابان مغازه‌های زیادی نیست.
+I only need a few eggs.|Mi serve solo qualche uovo.|فقط چند تخم‌مرغ لازم دارم.
+A|How many brothers and sisters do you have?|Rispondi con un numero.|با یک عدد جواب بده.|I have/I've got/I don't have/I haven't|I have two brothers and a sister.
+A||Al mercato: chiedi quanto costano le mele.|در بازار بپرس قیمت سیب چقدر است.|how much;apples|How much are the apples?
+#was
+I was very tired yesterday.|Ieri ero molto stanco.|دیروز خیلی خسته بودم.
+They were at the restaurant last night.|Ieri sera loro erano al ristorante.|آن‌ها دیشب در رستوران بودند.
+The bus was full this morning.|Stamattina l'autobus era pieno.|امروز صبح اتوبوس پر بود.
+She was a student two years ago.|Due anni fa lei era una studentessa.|او دو سال پیش دانشجو بود.
+There were a lot of people in the park.|C'erano molte persone nel parco.|آدم‌های زیادی در پارک بودند.
+We were hungry, but the restaurant was full.|Avevamo fame, ma il ristorante era pieno.|گرسنه بودیم، ولی رستوران پر بود.
+A||Di' dov'eri ieri sera.|بگو دیشب کجا بودی.|I was|I was at home with my family.
+A||Di' com'eri da bambino: alto, felice, timido…|بگو در کودکی چطور بودی: قدبلند، خوشحال…|I was|I was small and very happy.
+#was_q
+Where were you last night?|Dov'eri ieri sera?|دیشب کجا بودی؟
+Was the film good?|Il film era bello?|فیلم خوب بود؟
+They weren't at the party.|Loro non erano alla festa.|آن‌ها در مهمانی نبودند.
+The theatre wasn't full.|Il teatro non era pieno.|تئاتر پر نبود.
+Who was at the door?|Chi era alla porta?|کی پشت در بود؟
+Why were you sad yesterday?|Perché ieri eri triste?|چرا دیروز ناراحت بودی؟
+A|Where were you yesterday afternoon?|Di' dov'eri ieri pomeriggio.|بگو دیروز بعدازظهر کجا بودی.|I was/we were|I was at work.
+A||Chiedi a un amico se il concerto era bello.|از دوستت بپرس کنسرت خوب بود یا نه.|was;concert|Was the concert good?
+#past
+We watched a game last night.|Ieri sera abbiamo guardato una partita.|دیشب یک مسابقه تماشا کردیم.
+She arrived at the station at nine.|Lei è arrivata alla stazione alle nove.|او ساعت نه به ایستگاه رسید.
+I finished my homework an hour ago.|Ho finito i compiti un'ora fa.|یک ساعت پیش تکلیفم را تمام کردم.
+We talked for an hour.|Abbiamo parlato per un'ora.|یک ساعت حرف زدیم.
+He cooked dinner and washed the plates.|Lui ha cucinato la cena e ha lavato i piatti.|او شام پخت و بشقاب‌ها را شست.
+They lived in Spain for a year.|Loro hanno vissuto in Spagna per un anno.|آن‌ها یک سال در اسپانیا زندگی کردند.
+A||Di' una cosa che hai guardato o cucinato ieri.|بگو دیروز چه چیزی تماشا کردی یا پختی.|watched/cooked|Yesterday I cooked some pasta.
+A||Racconta una cosa che hai finito la settimana scorsa.|بگو هفته پیش چه چیزی را تمام کردی.|finished|I finished my book last week.
+#past_irr
+We went to the museum last Sunday.|Domenica scorsa siamo andati al museo.|یکشنبه پیش به موزه رفتیم.
+I met my friends at the cafe.|Ho incontrato i miei amici al bar.|دوستانم را در کافه دیدم.
+She made a cake for my birthday.|Lei ha fatto una torta per il mio compleanno.|او برای تولدم کیک درست کرد.
+He took a taxi to the station.|Lui ha preso un taxi per la stazione.|او با تاکسی به ایستگاه رفت.
+My parents gave me a camera.|I miei genitori mi hanno regalato una macchina fotografica.|پدر و مادرم به من یک دوربین هدیه دادند.
+They left early and came home.|Sono andati via presto e sono tornati a casa.|زود رفتند و به خانه برگشتند.
+A||Di' dove sei andato la settimana scorsa.|بگو هفته پیش کجا رفتی.|went|Last week I went to the supermarket.
+A||Di' cosa hai mangiato o bevuto ieri.|بگو دیروز چه خوردی یا نوشیدی.|ate/drank/had|Yesterday I ate rice and chicken.
+#past_neg
+We didn't take the plane.|Non abbiamo preso l'aereo.|با هواپیما نرفتیم.
+I didn't find my passport.|Non ho trovato il mio passaporto.|گذرنامه‌ام را پیدا نکردم.
+She didn't like the hotel.|A lei non è piaciuto l'hotel.|او هتل را دوست نداشت.
+They didn't travel last summer.|L'estate scorsa loro non hanno viaggiato.|آن‌ها تابستان پیش سفر نکردند.
+He didn't say goodbye.|Lui non ha salutato.|او خداحافظی نکرد.
+The flight wasn't late.|Il volo non era in ritardo.|پرواز تأخیر نداشت.
+A||Di' una cosa che ieri non hai fatto.|بگو دیروز چه کاری نکردی.|didn't/did not|I didn't watch TV yesterday.
+A|You went to London last week.|Non è vero! Rispondi che non ci sei andato.|درست نیست! بگو که نرفتی.|didn't go/did not go|No, I didn't go to London. I stayed at home.
+#past_q
+Where did you go last summer?|Dove sei andato l'estate scorsa?|تابستان پیش کجا رفتی؟
+Did you see the lake?|Hai visto il lago?|دریاچه را دیدی؟
+What did she say?|Che cosa ha detto lei?|او چه گفت؟
+When did they arrive in the village?|Quando sono arrivati nel paese?|کی به روستا رسیدند؟
+Why did he sell his car?|Perché lui ha venduto la macchina?|چرا او ماشینش را فروخت؟
+Did you like the city? Yes, I did.|Ti è piaciuta la città? Sì.|از شهر خوشت آمد؟ بله.
+A|What did you do yesterday?|Racconta due cose che hai fatto ieri.|دو کاری را که دیروز کردی بگو.|I|I worked and then I went to the gym.
+A||Chiedi a un amico dove è andato sabato.|از دوستت بپرس شنبه کجا رفت.|where;did you;go|Where did you go on Saturday?
+#when
+I was in bed when you called.|Ero a letto quando hai chiamato.|وقتی زنگ زدی در تخت بودم.
+She brushes her teeth before she goes to bed.|Lei si lava i denti prima di andare a letto.|او قبل از خواب مسواک می‌زند.
+We went home after the film finished.|Siamo andati a casa dopo che il film è finito.|بعد از تمام شدن فیلم به خانه رفتیم.
+I read a book while the baby sleeps.|Leggo un libro mentre il bambino dorme.|وقتی نوزاد خواب است کتاب می‌خوانم.
+I waited until the shop opened.|Ho aspettato finché il negozio ha aperto.|تا وقتی مغازه باز شد صبر کردم.
+When I was ten, I lived in a village.|Quando avevo dieci anni vivevo in un paese.|وقتی ده سالم بود در روستا زندگی می‌کردم.
+A||Di' cosa fai prima di andare a letto.|بگو قبل از خواب چه کار می‌کنی.|before|I read a book before I go to bed.
+A||Comincia con «When I was a child» e racconta una cosa di te.|با «When I was a child» شروع کن و چیزی از خودت بگو.|when I was|When I was a child, I had a black cat.
+#move
+Go across the bridge and turn right.|Attraversa il ponte e gira a destra.|از پل رد شو و به راست بپیچ.
+We walked along the river.|Abbiamo camminato lungo il fiume.|در امتداد رودخانه قدم زدیم.
+The train went through the mountain.|Il treno è passato attraverso la montagna.|قطار از میان کوه گذشت.
+They travelled around the island.|Hanno viaggiato intorno all'isola.|دور جزیره سفر کردند.
+How did you get home from the station?|Come sei tornato a casa dalla stazione?|از ایستگاه چطور به خانه رفتی؟
+Come here and sit with me.|Vieni qui e siediti con me.|بیا اینجا و کنار من بنشین.
+A||Di' come vai da casa al lavoro o a scuola.|بگو از خانه چطور سر کار یا مدرسه می‌روی.|to/by/walk|I go from my house to work by bus.
+A||Indica la strada: attraversa il ponte e vai dritto.|راه را نشان بده: از پل رد شو و مستقیم برو.|across;straight|Go across the bridge and go straight.
 #trip
-How did you travel to London?|Come hai viaggiato fino a Londra?|چطور به لندن سفر کردی؟
-We stayed in a small hotel near the beach.|Siamo stati in un piccolo hotel vicino alla spiaggia.|در هتل کوچکی نزدیک ساحل ماندیم.
-Is the airport far from here?|L'aeroporto è lontano da qui?|فرودگاه از اینجا دور است؟
-They are flying to Spain next week.|La settimana prossima volano in Spagna.|هفته آینده به اسپانیا پرواز می‌کنند.
-Why did you take the train?|Perché hai preso il treno?|چرا با قطار رفتی؟
-Where did you buy this map?|Dove hai comprato questa mappa?|این نقشه را کجا خریدی؟
+Is the hospital far from here?|L'ospedale è lontano da qui?|بیمارستان از اینجا دور است؟
+My office is near the station.|Il mio ufficio è vicino alla stazione.|دفترم نزدیک ایستگاه است.
+Did you go there by motorbike?|Ci sei andato in moto?|با موتور به آنجا رفتی؟
+How much was your ticket?|Quanto costava il tuo biglietto?|بلیتت چند بود؟
+They live in the south of the country.|Loro vivono nel sud del paese.|آن‌ها در جنوب کشور زندگی می‌کنند.
+The children are waiting outside.|I bambini stanno aspettando fuori.|بچه‌ها بیرون منتظرند.
+A|How do you go to work?|Di' con che mezzo vai al lavoro o a scuola.|بگو با چه وسیله‌ای سر کار یا مدرسه می‌روی.|by/walk/drive|I go to work by bike.
+A||Chiedi se la farmacia è lontana.|بپرس داروخانه دور است یا نه.|is;pharmacy;far|Is the pharmacy far from here?
+#goingto
+I'm going to buy a bike next week.|La prossima settimana comprerò una bici.|هفته آینده می‌خواهم دوچرخه بخرم.
+She's going to meet us later.|Lei ci incontrerà più tardi.|او بعداً ما را می‌بیند.
+They're going to sell their house.|Loro venderanno la loro casa.|آن‌ها می‌خواهند خانه‌شان را بفروشند.
+We're going to have dinner with friends tonight.|Stasera ceneremo con degli amici.|امشب می‌خواهیم با دوستان شام بخوریم.
+He's going to start a new school soon.|Lui comincerà presto una nuova scuola.|او به‌زودی مدرسه جدیدی را شروع می‌کند.
+It's late, she's going to be angry.|È tardi, lei si arrabbierà.|دیر است، او عصبانی خواهد شد.
+A||Di' cosa farai domani.|بگو فردا می‌خواهی چه کار کنی.|going to|Tomorrow I'm going to cook for my friends.
+A||Di' una cosa che hai deciso di comprare.|بگو تصمیم گرفته‌ای چه چیزی بخری.|going to;buy|I'm going to buy a new phone.
+#goingto_q
+What are you going to do tonight?|Che cosa farai stasera?|امشب می‌خواهی چه کار کنی؟
+Are they going to live abroad?|Vivranno all'estero?|می‌خواهند خارج از کشور زندگی کنند؟
+I'm not going to drive in the city.|Non guiderò in città.|نمی‌خواهم در شهر رانندگی کنم.
+She isn't going to come with us.|Lei non verrà con noi.|او با ما نمی‌آید.
+Where are you going to stay?|Dove alloggerai?|کجا می‌خواهی بمانی؟
+Is he going to teach English?|Lui insegnerà inglese?|او می‌خواهد انگلیسی درس بدهد؟
+A|What are you going to do this weekend?|Di' cosa farai questo fine settimana.|بگو این آخر هفته می‌خواهی چه کار کنی.|going to|I'm going to see my parents.
+A||Chiedi a un'amica cosa mangerà stasera.|از دوستت بپرس امشب می‌خواهد چه بخورد.|what;are you going to;eat/have/cook|What are you going to eat tonight?
+#whatlike
+What's the weather like in London?|Com'è il tempo a Londra?|هوای لندن چطور است؟
+What was the hotel like?|Com'era l'hotel?|هتل چطور بود؟
+It's going to rain tonight.|Stasera pioverà.|امشب باران می‌آید.
+It snowed a lot last winter.|L'inverno scorso ha nevicato molto.|زمستان پیش خیلی برف آمد.
+What is your brother like? He's nice.|Che tipo è tuo fratello? È simpatico.|برادرت چه جور آدمی است؟ مهربان است.
+There was a lot of wind yesterday.|Ieri c'era molto vento.|دیروز خیلی باد می‌آمد.
+A|What's the weather like today?|Descrivi il tempo di oggi.|هوای امروز را توصیف کن.|it's/it is/sunny/cloudy/rainy/raining|It's sunny, but it's cold.
+A||Chiedi a un amico com'è la sua città.|از دوستت بپرس شهرش چطور است.|what;your city/your town;like|What is your city like?
 #sky
-Is it going to snow tomorrow?|Domani nevicherà?|فردا برف می‌آید؟
-It rained a lot last week.|La settimana scorsa ha piovuto molto.|هفته پیش خیلی باران آمد.
-What was the weather like in Iran?|Che tempo faceva in Iran?|هوا در ایران چطور بود؟
-It's raining. Take your umbrella!|Piove. Prendi l'ombrello!|باران می‌آید. چترت را بردار!
 There was fog this morning.|Stamattina c'era la nebbia.|امروز صبح مه بود.
+Did you hear the thunder last night?|Hai sentito i tuoni stanotte?|دیشب صدای رعد را شنیدی؟
+We saw a rainbow after the rain.|Abbiamo visto un arcobaleno dopo la pioggia.|بعد از باران یک رنگین‌کمان دیدیم.
+It's freezing outside. Put on your coat!|Fuori si gela. Mettiti il cappotto!|بیرون یخبندان است. پالتویت را بپوش!
 How often does it snow here?|Ogni quanto nevica qui?|اینجا چند وقت یک بار برف می‌آید؟
+It was warm when we arrived.|Faceva caldo quando siamo arrivati.|وقتی رسیدیم هوا گرم بود.
+A||Di' che tempo faceva ieri.|بگو دیروز هوا چطور بود.|was/rained/snowed|It was cloudy and it rained in the evening.
+A|What do you do when it rains?|Di' cosa fai quando piove.|بگو وقتی باران می‌آید چه کار می‌کنی.|I|When it rains, I stay at home and watch a film.
 #comp
-Your house is bigger than my house.|La tua casa è più grande della mia.|خانه تو از خانه من بزرگ‌تر است.
-This book is more difficult than that one.|Questo libro è più difficile di quello.|این کتاب از آن یکی سخت‌تر است.
-Who is the youngest in your family?|Chi è il più giovane della tua famiglia?|کوچک‌ترین عضو خانواده‌ات کیست؟
-Which is the best restaurant in town?|Qual è il miglior ristorante della città?|بهترین رستوران شهر کدام است؟
 My car is older than your car.|La mia macchina è più vecchia della tua.|ماشین من از ماشین تو قدیمی‌تر است.
-Why is Monday the worst day?|Perché il lunedì è il giorno peggiore?|چرا دوشنبه بدترین روز است؟
+Is your sister taller than you?|Tua sorella è più alta di te?|خواهرت از تو قدبلندتر است؟
+The train was faster than the bus.|Il treno era più veloce dell'autobus.|قطار از اتوبوس سریع‌تر بود.
+This shop is cheaper than the supermarket.|Questo negozio è più economico del supermercato.|این مغازه از سوپرمارکت ارزان‌تر است.
+Our new flat is bigger and quieter.|Il nostro nuovo appartamento è più grande e più tranquillo.|آپارتمان جدیدمان بزرگ‌تر و آرام‌تر است.
+He is richer, but he isn't happier.|Lui è più ricco, ma non è più felice.|او پولدارتر است، ولی خوشحال‌تر نیست.
+A||Confronta te e una persona della tua famiglia: alto, giovane, vecchio…|خودت را با یکی از اعضای خانواده‌ات مقایسه کن: قدبلند، جوان، پیر…|than;taller/younger/older/shorter/bigger/smaller/happier|I'm taller than my mother.
+A||Di' perché il treno ti piace più dell'autobus.|بگو چرا قطار از اتوبوس بهتر است.|faster/quieter/cheaper/cleaner/bigger/nicer|The train is faster and quieter than the bus.
+#comp_more
+This book is more difficult than that one.|Questo libro è più difficile di quello.|این کتاب از آن یکی سخت‌تر است.
+Is French more important than Spanish?|Il francese è più importante dello spagnolo?|فرانسوی از اسپانیایی مهم‌تر است؟
+I feel better today.|Oggi mi sento meglio.|امروز حالم بهتر است.
+The food was worse than last year.|Il cibo era peggio dell'anno scorso.|غذا از پارسال بدتر بود.
+My phone is as old as your phone.|Il mio telefono è vecchio come il tuo.|تلفن من به اندازه تلفن تو قدیمی است.
+The sea is more beautiful in the morning.|Il mare è più bello la mattina.|دریا صبح‌ها زیباتر است.
+A|Which is better, the sea or the mountains?|Di' cosa è meglio per te.|بگو کدام برایت بهتر است.|better/more/prefer|The sea is better than the mountains.
+A||Confronta due cose usando «more» e «than».|دو چیز را با «more» و «than» مقایسه کن.|more;than|English is more important than French for me.
+#sup
+Who is the youngest in your family?|Chi è il più giovane della tua famiglia?|کوچک‌ترین عضو خانواده‌ات کیست؟
+This is the best restaurant in town.|Questo è il miglior ristorante della città.|این بهترین رستوران شهر است.
+It was the worst day of the year.|È stato il giorno peggiore dell'anno.|بدترین روز سال بود.
+She bought the most beautiful dress in the shop.|Lei ha comprato il vestito più bello del negozio.|او زیباترین لباس مغازه را خرید.
+What is the highest mountain in Iran?|Qual è la montagna più alta dell'Iran?|بلندترین کوه ایران کدام است؟
+My grandmother is the oldest woman in the village.|Mia nonna è la donna più anziana del paese.|مادربزرگم پیرترین زن روستاست.
+A|What is the best film of all time for you?|Di' qual è il film più bello per te.|بگو به نظرت بهترین فیلم کدام است.|the best/best film|The best film for me is Titanic.
+A||Di' chi è la persona più alta della tua famiglia.|بگو قدبلندترین فرد خانواده‌ات کیست.|tallest|My brother is the tallest in my family.
 #too
 This soup is too salty.|Questa zuppa è troppo salata.|این سوپ خیلی شور است.
 The room isn't big enough.|La stanza non è abbastanza grande.|اتاق به اندازه کافی بزرگ نیست.
 There are too many people here.|Ci sono troppe persone qui.|اینجا آدم‌های زیادی هست.
 Is the music too loud?|La musica è troppo alta?|صدای موسیقی زیاد بلند است؟
-It's too late, let's go home.|È troppo tardi, andiamo a casa.|خیلی دیر است، برویم خانه.
-Why don't we have enough money?|Perché non abbiamo abbastanza soldi?|چرا پول کافی نداریم؟
-#future
-What will you do tomorrow?|Cosa farai domani?|فردا چه کار خواهی کرد؟
-I'll help you with your bags.|Ti aiuto con le borse.|در بردن کیف‌هایت کمکت می‌کنم.
-She won't be late.|Non farà tardi.|دیر نخواهد کرد.
-Will they win the match?|Vinceranno la partita?|مسابقه را می‌برند؟
+Do we have enough chairs?|Abbiamo abbastanza sedie?|به اندازه کافی صندلی داریم؟
+I ate too much cake.|Ho mangiato troppa torta.|زیادی کیک خوردم.
+A||Di' perché non compri una macchina nuova: è troppo…|بگو چرا ماشین نو نمی‌خری: زیادی … است.|too|A new car is too big for my garage.
+A|Is your kitchen big enough?|Rispondi usando «enough» o «too».|با «enough» یا «too» جواب بده.|enough/too|No, it isn't. It's too small.
+#links
+I'm tired because I worked all day.|Sono stanco perché ho lavorato tutto il giorno.|خسته‌ام چون تمام روز کار کردم.
+It was cold, so we stayed inside.|Faceva freddo, quindi siamo rimasti dentro.|هوا سرد بود، پس داخل ماندیم.
+I called her, but she didn't answer.|L'ho chiamata, ma lei non ha risposto.|به او زنگ زدم، ولی جواب نداد.
+Would you like to walk or take the bus?|Vuoi andare a piedi o prendere l'autobus?|می‌خواهی پیاده بروی یا با اتوبوس؟
+Help me if you can.|Aiutami, se puoi.|اگر می‌توانی کمکم کن.
+Maybe he's late because there was a long queue.|Forse è in ritardo perché c'era una lunga coda.|شاید دیر کرده چون صف طولانی بود.
+A|Why are you learning English?|Di' perché studi l'inglese.|بگو چرا انگلیسی یاد می‌گیری.|because|I'm learning English because I want to travel.
+A||Finisci la frase: «It's raining, so…»|جمله را کامل کن: «It's raining, so…»|so|It's raining, so I'm going to stay at home.
+#will
+I'll call you after the meeting.|Ti chiamo dopo la riunione.|بعد از جلسه به تو زنگ می‌زنم.
+She will be a great boss.|Lei sarà un ottimo capo.|او رئیس خیلی خوبی خواهد شد.
+Wait, I'll open the door for you.|Aspetta, ti apro la porta.|صبر کن، در را برایت باز می‌کنم.
+I think he'll find a better job.|Penso che lui troverà un lavoro migliore.|فکر می‌کنم او کار بهتری پیدا می‌کند.
+Maybe we will work together one day.|Forse un giorno lavoreremo insieme.|شاید یک روز با هم کار کنیم.
+Don't worry, I'll help you with the computer.|Non preoccuparti, ti aiuto io con il computer.|نگران نباش، با کامپیوتر کمکت می‌کنم.
+A|The phone is ringing!|Di' che rispondi tu.|بگو تو جواب می‌دهی.|I'll/I will|I'll answer it!
+A||Di' cosa pensi che farai tra dieci anni. Comincia con «I think».|بگو فکر می‌کنی ده سال دیگر چه کار می‌کنی. با «I think» شروع کن.|I think;I'll/I will|I think I'll have a big house.
+#will_q
+Will you come to the game with me?|Vieni con me alla partita?|با من به مسابقه می‌آیی؟
+I won't forget your birthday.|Non dimenticherò il tuo compleanno.|تولدت را فراموش نمی‌کنم.
 When will you finish?|Quando finirai?|کی تمام می‌کنی؟
-I think it will rain on Sunday.|Penso che domenica pioverà.|فکر می‌کنم یکشنبه باران بیاید.
+They won't play tennis in the rain.|Non giocheranno a tennis sotto la pioggia.|آن‌ها زیر باران تنیس بازی نمی‌کنند.
+Will it be cold in the mountains?|Farà freddo in montagna?|در کوه هوا سرد خواهد بود؟
+Who will win? I don't know.|Chi vincerà? Non lo so.|کی می‌برد؟ نمی‌دانم.
+A|Will you help me with my homework?|Rispondi di sì o di no con la risposta breve.|با پاسخ کوتاه بگو بله یا نه.|yes/no;I will/I won't|Yes, I will.
+A||Chiedi a un amico quando sarà a casa.|از دوستت بپرس کی خانه خواهد بود.|when;will you;home|When will you be at home?
+#future
+I'm seeing the doctor on Thursday.|Giovedì vado dal medico.|پنجشنبه پیش دکتر می‌روم.
+We're going to watch a video.|Guarderemo un video.|می‌خواهیم یک ویدیو ببینیم.
+I think the concert will be great.|Penso che il concerto sarà bellissimo.|فکر می‌کنم کنسرت عالی خواهد بود.
+What time does the film start?|A che ora comincia il film?|فیلم ساعت چند شروع می‌شود؟
+Are you meeting Sara tonight?|Stasera incontri Sara?|امشب سارا را می‌بینی؟
+I'm hungry. I'll make a sandwich.|Ho fame. Mi faccio un panino.|گرسنه‌ام. یک ساندویچ درست می‌کنم.
+A|What are you doing on Saturday?|Racconta un impegno già fissato.|یک قرار قطعی را بگو.|I'm/I am/we're/we are|I'm having lunch with my sister.
+A|I'm thirsty!|Offriti di prendere dell'acqua.|پیشنهاد بده آب بیاوری.|I'll/I will|I'll get you some water.
+#someone
+Someone is calling you.|Qualcuno ti sta chiamando.|کسی دارد به تو زنگ می‌زند.
+Everyone liked the concert.|Il concerto è piaciuto a tutti.|همه از کنسرت خوششان آمد.
+I didn't see anyone in the street.|Non ho visto nessuno per strada.|هیچ‌کس را در خیابان ندیدم.
+There is nothing in this box.|Non c'è niente in questa scatola.|در این جعبه هیچ چیز نیست.
+Did you buy something for your mother?|Hai comprato qualcosa per tua madre?|برای مادرت چیزی خریدی؟
+Nobody knows his address.|Nessuno sa il suo indirizzo.|هیچ‌کس آدرسش را نمی‌داند.
+A|Is everyone in your family Italian?|Rispondi di sì o di no e aggiungi una cosa.|بله یا نه بگو و یک چیز اضافه کن.|yes/no|No, my wife is Persian.
+A||Chiedi a un ospite se vuole qualcosa da bere.|از مهمان بپرس چیزی برای نوشیدن می‌خواهد.|something/anything;drink|Would you like something to drink?
+#times
+I usually work at home, but yesterday I went to the office.|Di solito lavoro a casa, ma ieri sono andato in ufficio.|معمولاً در خانه کار می‌کنم، ولی دیروز به دفتر رفتم.
+She is studying now because she has a test tomorrow.|Adesso lei studia perché domani ha un test.|او الان درس می‌خواند چون فردا امتحان دارد.
+When I was a child, I didn't like fish.|Da bambino non mi piaceva il pesce.|وقتی بچه بودم ماهی دوست نداشتم.
+What are you going to do after the lesson?|Che cosa farai dopo la lezione?|بعد از کلاس می‌خواهی چه کار کنی؟
+He lives in Rome, but next year he's going to move to London.|Lui vive a Roma, ma l'anno prossimo si trasferirà a Londra.|او در رم زندگی می‌کند، ولی سال آینده به لندن می‌رود.
+I think it will be the best day of the year.|Penso che sarà il giorno più bello dell'anno.|فکر می‌کنم بهترین روز سال خواهد بود.
+A||Racconta una cosa di ieri e una di domani.|یک چیز از دیروز و یک چیز از فردا بگو.|yesterday;tomorrow|Yesterday I was at home. Tomorrow I'm going to see my friends.
+A||Di' com'era la tua vita dieci anni fa e com'è adesso.|بگو زندگی‌ات ده سال پیش چطور بود و حالا چطور است.|ago/was;now/today|Ten years ago I was a student. Now I work in an office.
+*z8
+She ___ tired in the evening.|is always;always is;always;does always|Con to be l'avverbio va dopo.|با to be قید بعد از آن می‌آید.
+We ___ the house every Saturday.|clean;are cleaning;cleans;cleaning|Every Saturday: di solito, present simple.|every Saturday: معمولاً، حال ساده.
+Look! The cat ___ my milk.|is drinking;drinks;drink;drinking|Look! = succede adesso: is + -ing.|کلمه Look یعنی الان در جریان است: is + ing.
+He ___ wearing a tie today.|isn't;doesn't;don't;not|Con il verbo in -ing la negativa è isn't.|با فعل ing منفی می‌شود isn't.
+He ___ wear a tie at work.|doesn't;isn't;don't;not|Con il verbo base la negativa è doesn't.|با فعل ساده منفی می‌شود doesn't.
+I call my mother twice ___ week.|a;the;in;for|Due volte alla settimana: twice a week.|هفته‌ای دو بار: twice a week.
+*z9
+What ___ you doing? — I'm cooking.|are;do;is;does|Doing vuole to be: are you.|doing با to be می‌آید: are you.
+What ___ you do in the evening? — I read.|do;are;does;is|Di solito: do + verbo base.|معمولاً: do + فعل ساده.
+I usually drink tea, but today I ___ coffee.|am drinking;drink;drinks;drinking|Today, diverso dal solito: present continuous.|امروز، متفاوت با همیشه: حال استمراری.
+There isn't ___ bread.|any;some;a;many|Negativa: any.|منفی: any.
+How ___ tickets do you want?|many;much;any;some|I biglietti si contano: how many.|بلیت شمردنی است: how many.
+I ___ a new jacket. This one is old.|need;am needing;needing;needs|Need di solito non va in -ing.|need معمولاً ing نمی‌گیرد.
+*z10
+We ___ at the cinema last night.|were;was;did;are|Essere al passato con we: were.|بودن در گذشته با we: were.
+He ___ to the cinema last night.|went;goes;was;going|Andare al passato: went.|رفتن در گذشته: went.
+She ___ dinner an hour ago.|finished;finishes;is finishing;finish|Ago = passato: finished.|ago یعنی گذشته: finished.
+___ the restaurant good?|Was;Were;Did;Does|Good vuole to be: was.|good با to be می‌آید: was.
+I ___ my friends every Sunday.|meet;met;meets;am meeting|Every Sunday: di solito, present simple.|every Sunday: معمولاً، حال ساده.
+I ___ my friends last Sunday.|met;meet;meeted;meets|Last Sunday: passato di meet, met.|last Sunday: گذشته meet می‌شود met.
+*z11
+___ you at home last night?|Were;Did;Was;Do|At home vuole to be: Were you…?|at home با to be می‌آید: Were you…?
+___ you stay at home last night?|Did;Were;Was;Do|Stay è un altro verbo: Did you…?|stay فعل دیگری است: Did you…?
+She ___ happy with the hotel.|wasn't;didn't;weren't;doesn't|Happy vuole to be: wasn't.|happy با to be می‌آید: wasn't.
+She ___ like the hotel.|didn't;wasn't;weren't;isn't|Con like: didn't + verbo base.|با like: didn't + فعل ساده.
+I had a dog ___ I was a child.|when;until;during;then|Quando ero bambino: when.|وقتی بچه بودم: when.
+Where ___ you buy that map?|did;were;was;are|Buy: did + persona + verbo base.|buy: did + فاعل + فعل ساده.
+*z12
+Tomorrow we ___ see the museum.|are going to;went to;are;did|Tomorrow e già deciso: going to.|tomorrow و تصمیم گرفته‌شده: going to.
+Yesterday we ___ the museum.|saw;see;are going to see;seeing|Yesterday: passato.|yesterday: گذشته.
+___ she going to come?|Is;Does;Did;Will|Going to vuole to be: Is she…?|going to با to be می‌آید: Is she…?
+What's the weather ___ today?|like;likes;how;is|Com'è il tempo: What's … like?|هوا چطور است: What's … like?
+We walked ___ the river for an hour.|along;at;between;until|Lungo il fiume: along.|در امتداد رودخانه: along.
+Look! It ___.|is snowing;snows;snowed;snow|Succede adesso: is snowing.|الان در جریان است: is snowing.
+*z13
+My brother is ___ than me.|taller;tallest;tall;more tall|Due persone: taller than.|دو نفر: taller than.
+My brother is ___ in the family.|the tallest;taller;tallest than;more tall|Tra tutti: the tallest.|بین همه: the tallest.
+This book is ___ than that one.|more difficult;difficulter;most difficult;the difficult|Aggettivo lungo: more difficult.|صفت بلند: more difficult.
+This coffee is ___ hot. I can't drink it.|too;enough;too much;more|C'è un problema: too hot.|مشکلی هست: too hot.
+The flat was ___ big, and we loved it.|very;too;enough;much|Nessun problema, ci piaceva: very.|مشکلی نیست، دوستش داشتیم: very.
+He is the ___ student in the class.|best;better;good;goodest|Il migliore: the best.|بهترین: the best.
+*z14
+I didn't go out ___ it was cold.|because;so;but;or|Il motivo: because.|دلیل: because.
+It was cold, ___ I didn't go out.|so;because;if;or|Il risultato: so.|نتیجه: so.
+Don't worry, I ___ you.|'ll help;helped;'m helping;helping|Una promessa: will.|قول: will.
+He ___ in this office two years ago.|worked;works;will work;is working|Ago: passato.|ago: گذشته.
+___ you help me, please?|Will;Are;Did;Were|Chiedi un favore: Will you…?|خواهش می‌کنی: Will you…?
+They ___ come tomorrow. They are sick.|won't;didn't;don't;aren't|Domani no: won't.|فردا نه: won't.
+*z15
+I ___ my dentist on Monday at ten.|am seeing;saw;sees;seeing|Appuntamento già fissato: present continuous.|قرار قطعی: حال استمراری.
+Nobody ___ the answer.|knows;know;don't know;doesn't know|Nobody è singolare e già negativo: knows.|nobody مفرد و خودش منفی است: knows.
+She ___ her keys yesterday.|forgot;forgets;will forget;is forgetting|Yesterday: passato di forget, forgot.|yesterday: گذشته forget می‌شود forgot.
+I think it ___ tomorrow.|will rain;rained;rains;raining|I think + domani: will.|I think و فردا: will.
+Dad ___ the newspaper every morning.|reads;is reading;are reading;reading|Every morning: di solito, present simple.|every morning: معمولاً، حال ساده.
+Please be quiet, the baby ___.|is sleeping;sleeps;slept;will sleep|Succede adesso: present continuous.|الان در جریان است: حال استمراری.
 #pp
 Have you ever visited Iran?|Hai mai visitato l'Iran?|تا حالا به ایران سفر کرده‌ای؟
 I've never flown before.|Non ho mai volato prima.|تا حالا پرواز نکرده‌ام.

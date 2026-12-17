@@ -132,13 +132,101 @@ F یکشنبه به باغ‌وحش می‌رویم. بچه‌ها عاشق می
 ? What does the daughter love?|The penguins|The snakes|The lions
 ? What does the son want at home?|A tiger|A monkey|A dog
 > What is your favourite animal, and why?|Di' qual è il tuo animale preferito e perché.|بگو حیوان مورد علاقه‌ات چیست و چرا.|My favourite animal is the cat because it is soft and quiet.
+=r_mood|1|Come ti senti|😴|Always tired
+E Marco is a teacher. He gets up at six. He is always tired in the evening. On Monday he is often stressed: he works ten hours! He never goes out on Monday. On Friday he is usually happy and relaxed. He sometimes has dinner with his friends. On Sunday he is free, and he gets up at ten o'clock!
+I Marco è un insegnante. Si alza alle sei. La sera è sempre stanco. Il lunedì è spesso stressato: lavora dieci ore! Il lunedì non esce mai. Il venerdì di solito è felice e rilassato. A volte cena con i suoi amici. La domenica è libero e si alza alle dieci!
+F مارکو معلم است. ساعت شش بیدار می‌شود. عصرها همیشه خسته است. دوشنبه‌ها اغلب استرس دارد: ده ساعت کار می‌کند! دوشنبه‌ها هیچ وقت بیرون نمی‌رود. جمعه‌ها معمولاً خوشحال و آرام است. گاهی با دوستانش شام می‌خورد. یکشنبه‌ها آزاد است و ساعت ده بیدار می‌شود!
+? Why is Marco stressed on Monday?|He works ten hours.|He is sick.|He doesn't like his friends.
+? How is he on Friday?|Happy and relaxed|Sad|Angry
+? When is he free?|On Sunday|On Monday|On Friday
+> When are you usually tired?|Di' quando sei di solito stanco e perché.|بگو معمولاً کی خسته‌ای و چرا.|I'm usually tired in the evening. I get up at six.
+=r_now|1|Adesso o di solito?|📞|On the phone
+E "Hi, Anna! What are you doing?" "Hi, Tom! I'm making the bed. And you?" "I'm walking in the park with my dog." "But you usually work on Thursday!" "Yes, but today I'm free. Are the children at home?" "Yes. Sara is doing her homework and Leo is looking for his shoes. He always looks for his shoes!"
+I "Ciao Anna! Cosa stai facendo?" "Ciao Tom! Sto rifacendo il letto. E tu?" "Sto passeggiando nel parco con il mio cane." "Ma di solito il giovedì lavori!" "Sì, ma oggi sono libero. I bambini sono a casa?" "Sì. Sara sta facendo i compiti e Leo sta cercando le sue scarpe. Cerca sempre le sue scarpe!"
+F «سلام آنا! داری چه کار می‌کنی؟» «سلام تام! دارم تخت را مرتب می‌کنم. تو چی؟» «دارم با سگم در پارک قدم می‌زنم.» «ولی تو معمولاً پنجشنبه‌ها کار می‌کنی!» «بله، ولی امروز آزادم. بچه‌ها خانه‌اند؟» «بله. سارا دارد تکلیفش را انجام می‌دهد و لئو دنبال کفش‌هایش می‌گردد. همیشه دنبال کفش‌هایش می‌گردد!»
+? What is Tom doing?|Walking in the park|Working|Making the bed
+? What does Tom usually do on Thursday?|He works.|He sleeps.|He goes to the park.
+? What is Leo looking for?|His shoes|His dog|His homework
+> What are the people in your house doing now?|Di' cosa stanno facendo le persone a casa tua.|بگو آدم‌های خانه‌ات الان چه کار می‌کنند.|My wife is reading and my son is playing.
+=r_market|1|Spesa e soldi|🧺|At the market
+E Maria is at the market. She needs some fruit and some vegetables. "How much are the apples?" "Two euros a kilo." "Great, a kilo of apples, please. Do you have any strawberries?" "I'm sorry, there aren't any today, but we have a lot of grapes." "OK, some grapes too. How much is it?" "Five euros, please." "I only have a fifty euro note." "No problem, I have a lot of change!"
+I Maria è al mercato. Le servono della frutta e delle verdure. "Quanto costano le mele?" "Due euro al chilo." "Benissimo, un chilo di mele, per favore. Ha delle fragole?" "Mi dispiace, oggi non ce ne sono, ma abbiamo molta uva." "OK, anche un po' d'uva. Quant'è?" "Cinque euro, per favore." "Ho solo una banconota da cinquanta." "Nessun problema, ho molti spiccioli!"
+F ماریا در بازار است. کمی میوه و سبزی لازم دارد. «سیب چند است؟» «کیلویی دو یورو.» «عالی، یک کیلو سیب لطفاً. توت‌فرنگی دارید؟» «متأسفم، امروز نداریم، ولی انگور زیاد داریم.» «باشه، کمی هم انگور. چند می‌شود؟» «پنج یورو، لطفاً.» «فقط یک اسکناس پنجاه یورویی دارم.» «مشکلی نیست، پول خرد زیاد دارم!»
+? How much is a kilo of apples?|Two euros|Five euros|Fifty euros
+? What is there a lot of today?|Grapes|Strawberries|Eggs
+? What does Maria have?|A fifty euro note|A lot of change|A credit card
+> What do you usually buy at the market?|Di' cosa compri di solito al mercato o al supermercato.|بگو معمولاً از بازار یا سوپرمارکت چه می‌خری.|I usually buy some fruit, a lot of vegetables and some bread.
+=r_party|1|Che cosa è successo|🎉|A birthday party
+E Yesterday was Leo's birthday. His parents invited ten children to their house. The party started at four o'clock. The children played in the garden and danced in the living room. Leo's grandmother cooked a big pizza, and everybody loved it. At six they opened the presents and Leo smiled all the time. The party finished at seven. His parents cleaned the house and then they watched TV. They were very tired!
+I Ieri era il compleanno di Leo. I suoi genitori hanno invitato dieci bambini a casa loro. La festa è cominciata alle quattro. I bambini hanno giocato in giardino e ballato in salotto. La nonna di Leo ha cucinato una grande pizza ed è piaciuta a tutti. Alle sei hanno aperto i regali e Leo ha sorriso tutto il tempo. La festa è finita alle sette. I suoi genitori hanno pulito la casa e poi hanno guardato la TV. Erano stanchissimi!
+F دیروز تولد لئو بود. پدر و مادرش ده بچه را به خانه‌شان دعوت کردند. مهمانی ساعت چهار شروع شد. بچه‌ها در باغ بازی کردند و در اتاق نشیمن رقصیدند. مادربزرگ لئو یک پیتزای بزرگ پخت و همه دوستش داشتند. ساعت شش هدیه‌ها را باز کردند و لئو تمام مدت لبخند می‌زد. مهمانی ساعت هفت تمام شد. پدر و مادرش خانه را تمیز کردند و بعد تلویزیون تماشا کردند. خیلی خسته بودند!
+? When was the party?|Yesterday|Last week|A month ago
+? Who cooked the pizza?|Leo's grandmother|Leo's father|The children
+? What happened at six?|They opened the presents.|The party started.|They cleaned the house.
+> What happened at your last birthday?|Racconta il tuo ultimo compleanno.|درباره آخرین تولدت بگو.|I invited my friends and we danced a lot.
+=r_child|1|Prima, dopo, quando|👧|When I was a child
+E When I was a child, I lived in a small house near a forest. Before school I fed the cat. After lunch I met my friends and we played until dinner. My brother played outside while I did my homework. One day we built a little house in a tree. When my mother saw it, she laughed. After two weeks it fell, but we were happy. Now I live in the city, but I often think about that tree.
+I Da bambina vivevo in una casetta vicino a un bosco. Prima della scuola davo da mangiare al gatto. Dopo pranzo incontravo i miei amici e giocavamo fino a cena. Mio fratello giocava fuori mentre io facevo i compiti. Un giorno abbiamo costruito una casetta su un albero. Quando mia madre l'ha vista, ha riso. Dopo due settimane è caduta, ma eravamo felici. Adesso vivo in città, ma penso spesso a quell'albero.
+F وقتی بچه بودم در خانه‌ای کوچک نزدیک جنگل زندگی می‌کردم. قبل از مدرسه به گربه غذا می‌دادم. بعد از ناهار دوستانم را می‌دیدم و تا شام بازی می‌کردیم. برادرم بیرون بازی می‌کرد در حالی که من تکلیفم را انجام می‌دادم. یک روز خانه کوچکی روی درخت ساختیم. وقتی مادرم آن را دید، خندید. بعد از دو هفته افتاد، ولی ما خوشحال بودیم. حالا در شهر زندگی می‌کنم، ولی اغلب به آن درخت فکر می‌کنم.
+? Where was the house?|Near a forest|Near the sea|In the city
+? What did they build?|A little house in a tree|A boat|A bridge
+? When did the writer meet the friends?|After lunch|Before school|After dinner
+> What did you do after school when you were a child?|Racconta cosa facevi dopo la scuola da bambino.|بگو وقتی بچه بودی بعد از مدرسه چه کار می‌کردی.|When I was a child, I played football after school.
+=r_two|1|Confrontare|👭|Two sisters
+E Sara and Nina are sisters, but they are very different. Sara is older and taller than Nina. Nina's hair is longer than Sara's hair. Sara is quieter: she likes books and museums. Nina is noisier, and she likes parties and music. For Sara, work is more important than money. For Nina, friends are more important than work. But they have the same smile, and they are better together!
+I Sara e Nina sono sorelle, ma sono molto diverse. Sara è più grande e più alta di Nina. I capelli di Nina sono più lunghi di quelli di Sara. Sara è più tranquilla: le piacciono i libri e i musei. Nina è più rumorosa e le piacciono le feste e la musica. Per Sara il lavoro è più importante dei soldi. Per Nina gli amici sono più importanti del lavoro. Ma hanno lo stesso sorriso, e insieme stanno meglio!
+F سارا و نینا خواهرند، ولی خیلی با هم فرق دارند. سارا از نینا بزرگ‌تر و قدبلندتر است. موهای نینا از موهای سارا بلندتر است. سارا آرام‌تر است: کتاب و موزه دوست دارد. نینا پرسروصداتر است و مهمانی و موسیقی دوست دارد. برای سارا کار از پول مهم‌تر است. برای نینا دوستان از کار مهم‌ترند. ولی لبخندشان یکی است و با هم بهترند!
+? Who is taller?|Sara|Nina|They are the same.
+? What is more important for Nina?|Friends|Work|Money
+? What is the same?|Their smile|Their hair|Their job
+> Are you different from your brother, your sister or your best friend?|Confrontati con un fratello, una sorella o un amico.|خودت را با برادر، خواهر یا دوستت مقایسه کن.|Yes, I am. I'm taller than my brother, but he is stronger than me.
+=r_flat|1|Troppo o abbastanza|🏢|Looking for a flat
+E Ali and Maria are looking for a new flat. Yesterday they saw three. The first flat was lovely, but it was too small: there weren't enough rooms for the children. The second was big enough, but there were too many cars in the street and it was too noisy. The third was quiet, clean and very bright. It was also the cheapest! "Is it warm enough in winter?" asked Maria. "Yes, it is," said the man. They are very happy now.
+I Ali e Maria cercano un appartamento nuovo. Ieri ne hanno visti tre. Il primo era bellissimo, ma era troppo piccolo: non c'erano abbastanza stanze per i bambini. Il secondo era abbastanza grande, ma c'erano troppe macchine in strada ed era troppo rumoroso. Il terzo era tranquillo, pulito e molto luminoso. Era anche il più economico! "È abbastanza caldo d'inverno?" ha chiesto Maria. "Sì", ha detto l'uomo. Adesso sono molto felici.
+F علی و ماریا دنبال یک آپارتمان جدید هستند. دیروز سه تا دیدند. اولی خیلی قشنگ بود، ولی زیادی کوچک بود: اتاق کافی برای بچه‌ها نداشت. دومی به اندازه کافی بزرگ بود، ولی ماشین‌های زیادی در خیابان بود و خیلی پرسروصدا بود. سومی آرام، تمیز و خیلی روشن بود. ارزان‌ترین هم بود! ماریا پرسید: «زمستان‌ها به اندازه کافی گرم است؟» مرد گفت: «بله». حالا خیلی خوشحال‌اند.
+? What was the problem with the first flat?|It was too small.|It was too noisy.|It was too cold.
+? What was in the street near the second flat?|Too many cars|A quiet park|A school
+? Which flat was the cheapest?|The third|The first|The second
+> What is your home like? Is it big enough?|Descrivi casa tua: è abbastanza grande?|خانه‌ات را توصیف کن: به اندازه کافی بزرگ است؟|My flat is bright, but the kitchen is too small.
+=r_job|1|Il lavoro|💼|The first day
+E Tomorrow will be Sam's first day in a new company. He thinks it will be difficult, because he doesn't know the people there. "Don't worry," says his wife. "They will like you. I'll make you a good breakfast and I'll drive you to the office." "What about lunch?" "You'll have lunch with your manager. She'll help you." Sam smiles. "You're right. I'll be fine. And tomorrow evening I'll tell you everything!"
+I Domani sarà il primo giorno di Sam in una nuova azienda. Pensa che sarà difficile, perché non conosce le persone lì. "Non preoccuparti", dice sua moglie. "Gli piacerai. Ti preparerò una buona colazione e ti accompagnerò in ufficio." "E per il pranzo?" "Pranzerai con la tua responsabile. Ti aiuterà lei." Sam sorride. "Hai ragione. Andrà tutto bene. E domani sera ti racconterò tutto!"
+F فردا اولین روز سم در یک شرکت جدید خواهد بود. فکر می‌کند سخت خواهد بود، چون آدم‌های آنجا را نمی‌شناسد. همسرش می‌گوید: «نگران نباش. از تو خوششان خواهد آمد. برایت یک صبحانه خوب درست می‌کنم و تو را با ماشین به دفتر می‌برم.» «ناهار چی؟» «با مدیرت ناهار می‌خوری. او کمکت می‌کند.» سم لبخند می‌زند. «حق با توست. خوب پیش می‌رود. و فردا شب همه چیز را برایت تعریف می‌کنم!»
+? Why does Sam think it will be difficult?|He doesn't know the people.|The office is too far.|He doesn't like the job.
+? Who will help Sam?|His manager|His wife|The doctor
+? How is he going to go to the office?|By car|By bus|On foot
+> Tell me about your life in ten years.|Di' come pensi che sarà la tua vita tra dieci anni.|بگو فکر می‌کنی ده سال دیگر زندگی‌ات چطور خواهد بود.|I think I'll have a good job and I'll live near the sea.
+=r_team|1|Sport e tempo libero|🏀|The last match
+E "Will you come to the basketball match on Saturday?" asks Nina. "It's the last one." "Yes, I will," says Tom. "What time will it start?" "At six. Our team will be great, but it won't be easy. The other players are very tall!" "Will Marco play?" "No, he won't. He has a bad knee. But he'll be there and he'll shout a lot!" "Good. I won't be late. And after the match I'll buy you a pizza!"
+I "Vieni alla partita di basket sabato?" chiede Nina. "È l'ultima." "Sì", dice Tom. "A che ora comincia?" "Alle sei. La nostra squadra sarà fortissima, ma non sarà facile. Gli altri giocatori sono molto alti!" "Marco gioca?" "No, ha male a un ginocchio. Ma ci sarà e griderà un sacco!" "Bene. Non farò tardi. E dopo la partita ti offro una pizza!"
+F نینا می‌پرسد: «شنبه به مسابقه بسکتبال می‌آیی؟ آخرین بازی است.» تام می‌گوید: «بله، می‌آیم. ساعت چند شروع می‌شود؟» «ساعت شش. تیم ما عالی خواهد بود، ولی آسان نخواهد بود. بازیکن‌های دیگر خیلی قدبلندند!» «مارکو بازی می‌کند؟» «نه. زانویش درد می‌کند. ولی آنجا خواهد بود و حسابی داد می‌زند!» «خوب است. دیر نمی‌کنم. و بعد از مسابقه برایت پیتزا می‌خرم!»
+? What time will the match start?|At six|At seven|At four
+? Why won't Marco play?|He has a bad knee.|He is too short.|He is late.
+? What will Tom do after the match?|Buy a pizza|Go home early|Play tennis
+> What will you do in your free time this week?|Di' cosa farai nel tempo libero questa settimana.|بگو این هفته در وقت آزادت چه کار می‌کنی.|Maybe I'll play tennis with my friend.
+=r_lost|1|Tutti, qualcuno, niente|🔑|Where are my keys?
+E Last Friday I finished work late. When I arrived home, I looked for my keys, but there was nothing in my bag. I knocked, but nobody answered. I asked everyone in the building, but nobody had my keys. I was cold and I had a big problem. Then someone called me. It was the waiter from the cafe near my office. "I found something on your table," he said. Everything was fine!
+I Venerdì scorso ho finito di lavorare tardi. Quando sono arrivato a casa ho cercato le chiavi, ma nella borsa non c'era niente. Ho bussato, ma non ha risposto nessuno. Ho chiesto a tutti nel palazzo, ma nessuno aveva le mie chiavi. Avevo freddo e un grosso problema. Poi qualcuno mi ha chiamato. Era il cameriere del bar vicino al mio ufficio. "Ho trovato qualcosa sul tuo tavolo", ha detto. Tutto a posto!
+F جمعه پیش دیر کارم تمام شد. وقتی به خانه رسیدم دنبال کلیدهایم گشتم، ولی در کیفم هیچ چیز نبود. در زدم، ولی هیچ‌کس جواب نداد. از همه در ساختمان پرسیدم، ولی کلیدهای من پیش هیچ‌کس نبود. سردم بود و مشکل بزرگی داشتم. بعد کسی به من زنگ زد. پیشخدمت کافه نزدیک دفترم بود. گفت: «چیزی روی میزت پیدا کردم». همه چیز درست شد!
+? What was the problem?|The keys weren't in the bag.|The bag was too big.|The office was closed.
+? Who answered the door?|Nobody|The waiter|Everyone
+? Where were the keys?|At the cafe|At home|In the car
+> Did you ever look for something important? Where was it?|Racconta di quando hai cercato una cosa importante.|بگو کی دنبال چیز مهمی گشتی و کجا بود.|Last month I looked for my passport everywhere. It was under the bed!
+=r_letter|1|Ieri, oggi e domani|💌|A message from London
+E Hi Sara! I'm writing from London. I arrived two weeks ago, and I love it here. I live in a small room near the river and I study English every morning. At first it was difficult, because everyone spoke too fast, but now I understand more. Yesterday I met a nice girl from Spain and we went to a concert. It was the best night of my holiday! At the moment I'm sitting in a cafe, and it's raining, of course. Next month I'm going to look for a job. Will you come and visit me? Love, Leo
+I Ciao Sara! Ti scrivo da Londra. Sono arrivato due settimane fa e qui mi piace tantissimo. Vivo in una piccola stanza vicino al fiume e studio inglese ogni mattina. All'inizio era difficile, perché tutti parlavano troppo in fretta, ma adesso capisco di più. Ieri ho conosciuto una ragazza simpatica, spagnola, e siamo andati a un concerto. È stata la sera più bella della mia vacanza! In questo momento sono seduto in un bar, e naturalmente piove. Il mese prossimo cercherò un lavoro. Vieni a trovarmi? Un abbraccio, Leo
+F سلام سارا! از لندن برایت می‌نویسم. دو هفته پیش رسیدم و اینجا را خیلی دوست دارم. در اتاق کوچکی نزدیک رودخانه زندگی می‌کنم و هر روز صبح انگلیسی می‌خوانم. اول سخت بود، چون همه خیلی تند حرف می‌زدند، ولی حالا بیشتر می‌فهمم. دیروز با یک دختر مهربان اسپانیایی آشنا شدم و به کنسرت رفتیم. بهترین شب سفرم بود! الان در یک کافه نشسته‌ام و البته باران می‌آید. ماه آینده می‌خواهم دنبال کار بگردم. به دیدنم می‌آیی؟ با عشق، لئو
+? When did Leo arrive in London?|Two weeks ago|Yesterday|A month ago
+? What is he doing now?|Sitting in a cafe|Looking for a job|Studying at school
+? What is he going to do next month?|Look for a job|Go home|Learn Spanish
+> Write to a friend: what did you do yesterday, what are you doing now, what are you going to do tomorrow?|Racconta a un amico ieri, adesso e domani.|برای دوستت از دیروز، الان و فردا بگو.|Yesterday I worked at home. Now I'm studying English, and tomorrow I'm going to see my sister.
 =r_feel|1|Come ti senti|🤒|Not a good day
 E Mark isn't at work today. He has a headache and a bad cough, and he is very tired. At the moment he is sitting on the sofa and he is drinking tea with lemon. His wife is making hot soup for him. The children are playing in the bedroom, because their dad needs a quiet room. Get well soon, Mark!
 I Oggi Mark non è al lavoro. Ha mal di testa e una brutta tosse, ed è molto stanco. In questo momento è seduto sul divano e sta bevendo un tè con il limone. Sua moglie gli sta preparando una zuppa calda. I bambini stanno giocando in camera, perché il loro papà ha bisogno di una stanza tranquilla. Guarisci presto, Mark!
 F مارک امروز سر کار نیست. سردرد و سرفهٔ بدی دارد و خیلی خسته است. الان روی مبل نشسته و دارد چای با لیمو می‌نوشد. همسرش دارد برایش سوپ داغ درست می‌کند. بچه‌ها در اتاق خواب بازی می‌کنند، چون پدرشان به یک اتاق آرام نیاز دارد. زود خوب شو، مارک!
 ? What is wrong with Mark?|He has a headache and a cough.|He is hungry.|He is sad.
-? What is his wife making?|Soup|A cake|Coffee
-? What are the children doing?|They are playing.|They are sleeping.|They are eating.
+? What does Mark need?|A quiet room|A cake|A coffee
+? Where are the children?|In the bedroom|In the garden|In the kitchen
 > How do you feel today, and why?|Di' come ti senti oggi e perché.|بگو امروز چه حسی داری و چرا.|I feel a bit tired today because I'm working a lot this week.
 =r_actions|1|Le azioni di ogni giorno|🧹|Saturday jobs
 E Every Saturday morning our family cleans the house. My dad does the shopping and my mum irons the clothes. My sister feeds the cat and waters the plants. I make the beds and take out the rubbish. In the afternoon we are free, so we go to the park together.
@@ -162,13 +250,13 @@ I Lo scorso fine settimana è stato fantastico. Sabato ho incontrato i miei amic
 F آخر هفتهٔ گذشته عالی بود. شنبه دوستانم را در شهر دیدم و به یک رستوران جدید رفتیم. یکشنبه باران آمد، پس در خانه ماندم و فیلم تماشا کردم. آخر هفتهٔ آینده قرار است به دیدن پدر و مادرم بروم. قرار است یک ناهار مفصل بخوریم، چون تولد پدرم است.
 ? What did the writer do on Saturday?|Went to a restaurant with friends|Watched a film|Visited the parents
 ? Why did they stay at home on Sunday?|It rained.|They were ill.|They were tired.
-? What is happening next weekend?|The dad's birthday lunch|A party with friends|A trip to the sea
+? What is the writer going to do next weekend?|Visit the parents|Go to a party with friends|Go to the sea
 > What did you do yesterday, and what are you going to do tomorrow?|Racconta cosa hai fatto ieri e cosa farai domani.|بگو دیروز چه کردی و فردا قرار است چه کنی.|Yesterday I worked and cooked dinner. Tomorrow I'm going to see a friend.
 =r_restaurant|1|Al ristorante|🍝|A table for two
 E Sam and Julia went to an Italian restaurant for their anniversary. The waiter gave them a table near the window. Julia ordered fish with vegetables and Sam had a pizza. The food was tasty, but the pizza was a bit salty. For dessert they shared a chocolate cake. Sam paid the bill and left a tip.
 I Sam e Julia sono andati in un ristorante italiano per il loro anniversario. Il cameriere ha dato loro un tavolo vicino alla finestra. Julia ha ordinato pesce con verdure e Sam ha preso una pizza. Il cibo era gustoso, ma la pizza era un po' salata. Come dolce hanno diviso una torta al cioccolato. Sam ha pagato il conto e ha lasciato la mancia.
 F سم و جولیا برای سالگرد ازدواجشان به یک رستوران ایتالیایی رفتند. پیشخدمت به آن‌ها میزی کنار پنجره داد. جولیا ماهی با سبزیجات سفارش داد و سم پیتزا خورد. غذا خوش‌مزه بود، اما پیتزا کمی شور بود. برای دسر یک کیک شکلاتی را با هم خوردند. سم صورت‌حساب را پرداخت و انعام گذاشت.
-? Why did they go to the restaurant?|For their anniversary|For a birthday|For work
+? Why were they at the restaurant?|For their anniversary|For a birthday|For work
 ? What was the problem with the pizza?|It was a bit salty.|It was cold.|It was small.
 ? Who paid the bill?|Sam|Julia|The waiter
 > What do you usually order at a restaurant?|Di' cosa ordini di solito al ristorante.|بگو معمولاً در رستوران چه سفارش می‌دهی.|I usually order grilled chicken with salad and a lemonade.
@@ -177,9 +265,9 @@ E I needed new shoes, so I went to the shopping centre. There was a sale and eve
 I Avevo bisogno di scarpe nuove, quindi sono andato al centro commerciale. C'erano i saldi e tutto era scontato del venti per cento. Ho trovato un bel paio di scarpe nere. Costavano sessanta euro, ma con lo sconto ho pagato solo quarantotto. Ho pagato con la carta e ho tenuto lo scontrino, per sicurezza.
 F کفش نو لازم داشتم، پس به مرکز خرید رفتم. حراج بود و همه چیز بیست درصد تخفیف داشت. یک جفت کفش مشکی قشنگ پیدا کردم. شصت یورو بود، اما با تخفیف فقط چهل‌وهشت یورو پرداختم. با کارت پرداخت کردم و رسید را نگه داشتم، محض احتیاط.
 ? How much was the discount?|Twenty per cent|Ten per cent|Fifty per cent
-? How much did the shoes cost in the end?|Forty-eight euros|Sixty euros|Forty euros
-? How did the writer pay?|By card|In cash|By phone
-> What was the last thing you bought, and how much was it?|Di' qual è l'ultima cosa che hai comprato e quanto costava.|بگو آخرین چیزی که خریدی چه بود و چقدر قیمت داشت.|The last thing I bought was a book. It was fifteen euros.
+? How much were the shoes in the end?|Forty-eight euros|Sixty euros|Forty euros
+? What was in the shopping centre?|A sale|A party|A concert
+> Tell me about your last shopping. How much was it?|Racconta una cosa che hai comprato e quanto costava.|بگو چه چیزی خریدی و چقدر قیمت داشت.|Last week I bought a book. It was fifteen euros.
 =r_travel|1|Viaggiare e muoversi|✈️|A trip to Scotland
 E Last summer we travelled to Scotland. We flew to Edinburgh and then we rented a car. We drove north through green hills and along beautiful lakes. We stayed in small hotels and ate a lot of fish. The weather was cool and it rained a lot, but the landscape was amazing.
 I L'estate scorsa siamo andati in Scozia. Abbiamo preso l'aereo per Edimburgo e poi abbiamo noleggiato un'auto. Abbiamo guidato verso nord attraverso verdi colline e lungo bellissimi laghi. Abbiamo dormito in piccoli hotel e mangiato molto pesce. Il tempo era fresco e ha piovuto molto, ma il paesaggio era stupendo.

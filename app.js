@@ -280,6 +280,12 @@ function migrateProfile(p) {
     LESSONS[0].forEach(x => { if ((x.kind === 'w' || x.kind === 'p') && !x.mix && !l[x.id] && x.items.every(it => cards[it.key])) l[x.id] = 2; });
     p.lessons = l; p.lsv = 6; localStorage.setItem('et_p_' + p.id, JSON.stringify(p));
   }
+  if (!(p.lsv >= 7)) { // A2 rifatto come l'A1: quello che era già fatto resta fatto
+    const l = p.lessons || {}, cards = p.cards || {};
+    'freq howoften|pc pc_neg pc_q cf_pc|some much|was was_q|past past_irr past_neg past_q|goingto goingto_q|comp comp_more sup|future will will_q'.split('|').map(x => x.split(' ')).forEach(([a, ...bs]) => bs.forEach(b => { if (l['g:' + a] && !l['g:' + b]) l['g:' + b] = l['g:' + a]; }));
+    LESSONS[1].forEach(x => { if ((x.kind === 'w' || x.kind === 'p') && !x.mix && !l[x.id] && x.items.every(it => cards[it.key])) l[x.id] = 2; });
+    p.lessons = l; p.lsv = 7; localStorage.setItem('et_p_' + p.id, JSON.stringify(p));
+  }
   return p;
 }
 
@@ -551,7 +557,7 @@ const SAPI_ALONE = {
 };
 const SAPI_TEXT = {
   gb: [[/\brefund\b/gi, 'reefund'], [/\bcontrast\b/gi, 'con-trarst'], [/\barticulate\b/gi, 'arti-cue-lit'], [/\bambivalent\b/gi, 'ambivolent'], [/\byoghurt\b/gi, 'yogget'], [/\baddress an\b/gi, 'adress an'],
-    [/\b(shops) close\b/gi, '$1 cloze'], [/^use\b/i, 'Yews'], [/\b(I|to) associate\b/g, '$1 uhso she eight'], [/\b(I|to) suspect\b/g, '$1 sespect']],
+    [/\b(shops|I'll) close\b/gi, '$1 cloze'], [/^use\b/i, 'Yews'], [/\b(I|to) associate\b/g, '$1 uhso she eight'], [/\b(I|to) suspect\b/g, '$1 sespect']],
   us: [[/\barticulate\b/gi, 'arti-cue-lit'], [/\b(stay|came) close\b/gi, '$1 kloass'], [/^use\b/i, 'Yews'], [/\b(I|to) associate\b/g, '$1 uhso she eight'], [/\b(I|to) suspect\b/g, '$1 sespect']],
 };
 function spoken(s, v) {
@@ -851,7 +857,8 @@ const GFORM_FA = [['frase affermativa, tag negativa', 'جمله مثبت، tag �
   ['ore e momenti', 'ساعت‌ها و لحظه‌ها'], ['giorni e date', 'روزها و تاریخ‌ها'], ['mesi, stagioni, anni', 'ماه‌ها، فصل‌ها، سال‌ها'], ['vicino', 'نزدیک'], ['lontano', 'دور'],
   ['aggettivo', 'صفت'], ['avverbio', 'قید'], ['preposizione', 'حرف اضافه'], ['nome', 'اسم'], ['cosa', 'چیز'], ['participio passato', 'اسم مفعول'], ['participio', 'اسم مفعول'], ['verbo base', 'فعل ساده'], ['verbo in -ing', 'فعل + ing'], ['verbo al passato', 'فعل گذشته'], ['verbo', 'فعل'],
   ['soggetto', 'فاعل'], ['ausiliare', 'فعل کمکی'], ['persona', 'شخص'], ['numero', 'عدد'], ['parte in risalto', 'بخش مورد تأکید'], ['mentre / perché', 'وقتی / چون'], ['dopo aver…', 'بعد از اینکه…'], ['passivo', 'مجهول']];
-const gForm = f => lang() === 'fa' ? GFORM_FA.reduce((s, [a, b]) => s.split(a).join(b), f) : f;
+const GFORM_FA_ALL = { 'a lot of + tutto': 'a lot of + همه چیز', "wasn't / weren't (senza did)": "wasn't / weren't (بدون did)", 'fino a quando': 'تا وقتی که', 'quando': 'وقتی', 'prima / dopo': 'قبل / بعد', 'mentre': 'در حالی که', 'verso / da': 'به سمت / از', "da un lato all'altro": 'از یک طرف به طرف دیگر', 'lungo': 'در امتداد', 'attraverso / intorno': 'از میان / دور', 'il motivo': 'دلیل', 'il risultato': 'نتیجه', 'ma / oppure': 'اما / یا', 'se': 'اگر', '-ed / verbo irregolare': '-ed / فعل بی‌قاعده' };
+const gForm = f => lang() === 'fa' ? GFORM_FA_ALL[f] || GFORM_FA.reduce((s, [a, b]) => s.split(a).join(b), f) : f;
 const gLabel = l => l === '+' ? '✅ ' + t('Affermativa') : l === '-' ? '❌ ' + t('Negativa') : l === '?' ? '❓ ' + t('Domanda') : esc(t(l));
 function gTheoryHtml(g) {
   return `<h2>${g.icon} ${esc(gTitle(g))}</h2><p dir="auto" style="line-height:1.7;margin-top:8px">${esc(gTx(g.x))}</p>
@@ -2536,7 +2543,7 @@ function playDialog(id, onEnd) {
     html(`<div class="play">${playHead(title, k + 1, s.steps.length, onEnd ? 'path' : 'talk')}
       <div class="chat" id="chat">${log.join('')}<div class="bubble npc"><div dir="ltr">${esc(st.npc)} ${sayBtn(st.npc)}</div></div></div>
       <div class="card qcard" style="margin-top:12px"><div class="qsub">🎯 ${t('Cosa devi dire')}</div><div dir="auto" style="font-size:1.1rem;margin:6px 0 12px"><b>${esc(gTx(st.task))}</b></div>
-        <div class="row" style="flex-wrap:nowrap"><input class="txt" id="ti" dir="ltr" autocomplete="off" spellcheck="false" style="flex:1" placeholder="${t('Scrivi in inglese…')}">
+        <div class="row" style="flex-wrap:nowrap"><input class="txt" id="ti" dir="ltr" autocomplete="off" spellcheck="false" style="flex:1;min-width:0" placeholder="${t('Scrivi in inglese…')}">
         ${SR ? `<button class="mic sm" id="mic" title="${t('Parla')}">🎤</button>` : ''}<button class="btn primary" id="go">${t('Invia')}</button></div>
         <div class="feedback" id="fb"></div>
         <div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost sm" id="help">💡 ${t('Aiuto')}</button><button class="btn primary" id="nx" hidden>${t('Avanti')}</button></div></div></div>`);
@@ -3569,7 +3576,7 @@ VIEWS.settings = () => {
   $('#svn').onclick = () => { const n = $('#nm').value.trim(); if (n) { P.name = n; save(); toast(t('Salvato')); stay(); } };
 
 };
-const APP_VERSION = '1.12.0', APP_DATE = '2026-12-16'; // aggiornati da build_telefono.py
+const APP_VERSION = '1.13.0', APP_DATE = '2026-12-17'; // aggiornati da build_telefono.py
 const versionLabel = () => `v${APP_VERSION} · ${new Date(APP_DATE + 'T12:00').toLocaleDateString(lang() === 'fa' ? 'fa-IR' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}`;
 const APP_URL = 'https://michelexh1.github.io/English-Together1/';
 const appLink = () => location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, '') : APP_URL;

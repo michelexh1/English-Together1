@@ -2,7 +2,7 @@
 // @n = livello (0 = A1) · U|icona|titolo italiano|titolo farsi · W|parole (separate da virgola) · P|frasi (separate da ;) · G|id della grammatica
 // X|id = «Metti insieme»: frasi di practice.js che uniscono la regola appena spiegata, le parole già viste e le domande
 // V|id = mini-verifica di fine unità · Z|id = riepilogo delle ultime 3 unità (domande *id di practice.js + tutto il resto)
-// struttura di un'unità (per ora A1): parole, una regola sola, esercizi, altre parole, regola, esercizi, lettura, mini-verifica
+// struttura di un'unità (per ora A1 e A2): parole, una regola sola, esercizi, altre parole, regola, esercizi, lettura, mini-verifica
 // regole: prima le parole che servono, poi la grammatica che le usa, poi le frasi dell'argomento.
 // Nessuna frase, lettura, dialogo o storia può usare una regola spiegata più avanti: lo verifica controlli/ordine.js
 const CURRICULUM_SRC = `
@@ -191,105 +191,218 @@ Z|z7
 
 @1
 U|🙂|Come ti senti|چه حسی داری
-W|hungry,thirsty,tired,bored,worried,angry,upset,sick,healthy,busy,free,ready
-W|glad,sleepy,relaxed,stressed,unhappy,headache,toothache,cough,flu,fever
-G|pc
-X|pc
-P|How's it going?;I'm doing great, thanks.;Long time no see!;I'm starving!;No worries.;Have a good one!
-R|r_feel
-U|🔁|Le azioni di ogni giorno|کارهای هر روز
-W|wash,wear,put on,turn on,turn off,open the window,close,clean the house,look for,sit,stand
-W|walk,drive,stay,wait,help,call,use,put,find,carry
-W|make the bed,do the shopping,iron,feed,water the plants,hurry,knock,push,pull,lock,pick up,hold
-P|I'm on my way.;I'm running a bit late.;What are you doing this weekend?;Can you give me a hand?;It's my turn.
-R|r_actions
-U|📆|Quanto spesso|چند وقت یک بار
-W|always,usually,often,sometimes,never,every,again,still,early,late,once,twice,ever,normally
+W|hungry,thirsty,tired,bored,worried,angry,busy,ready
+W|always,usually,often,sometimes,never,normally
 G|freq
 X|freq
+W|sick,healthy,headache,toothache,cough,flu,fever
+W|relaxed,glad,sleepy,stressed,unhappy,upset,free
+P|No worries.;Long time no see!;Have a good one!
+R|r_mood
+V|senti
+U|🔁|Quanto spesso|چند وقت یک بار
+W|every,once,twice,ever,early,late,again,still
+W|but,because,so,or,maybe
+G|howoften
+X|howoften
+W|do the shopping,make the bed,clean the house,wash,iron,feed,water the plants,walk,drive,call
 R|r_often
-U|⏳|Ieri, oggi e domani|دیروز، امروز و فردا
-W|yesterday,soon,later,before,after,during,then,already,almost,just
-G|was
-X|was
-W|meet,leave,arrive,bring,take,give,get,make,do,happen
-W|ago,last,next,tonight,until,while,at the moment,the day after tomorrow
-W|become,begin,build,catch,grow,let,steal,fight
-G|past
-X|past
-P|How was your day?;I didn't sleep well last night.;I forgot my keys at home.
-G|goingto
-X|goingto
-R|r_past
+R|r_actions
+V|spesso
+U|⏳|Cosa succede adesso|الان چه خبر است
+W|wear,carry,hold,sit,stand,wait,look for,at the moment
+G|pc
+X|pc
+W|put,put on,turn on,turn off,open the window,close,use,stay
+G|pc_neg
+X|pc_neg
+R|r_feel
+V|adesso
+Z|z8
+U|🆚|Adesso o di solito?|الان یا معمولاً؟
+W|help,find,knock,push,pull,lock,pick up,hurry
+G|pc_q
+X|pc_q
+P|I'm doing great, thanks.;How's it going?;I'm starving!;I'm on my way.;Can you give me a hand?;It's my turn.
+W|already,almost,just,only
+G|cf_pc
+X|cf_pc
+R|r_now
+V|solito
 U|🍽️|Al ristorante|در رستوران
-W|meal,delicious,book,book a table,bill,change,pay,full,empty
-W|menu,waiter,waitress,dessert,dish,tasty,sweet
-W|salty,sour,fried,slice,bowl,vegetarian
-P|A table for two, please.;Can I see the menu, please?;Could we have the menu, please?;What would you recommend?;What do you recommend?;I'm vegetarian.
-P|Could we have some water?;Could I have some more water?;I'm allergic to nuts.;Is this dish spicy?;This is delicious!;It was delicious, thank you.;This isn't what I ordered.
-P|Can we have the check, please?;Can we pay separately?;We'd like to split the check.;Is service included?;Can I pay by card?;Keep the change.;To go, please.;Can I have it to go?
-S|cafe
-D|rest
-R|r_restaurant
-U|🛍️|Spesa e soldi|خرید و پول
-W|buy,sell,shop,money,price,cost,cheap,size,ticket
-W|many,much,a lot of,few,little,enough,only
-W|cash,coin,credit card,discount,sale,receipt,market,queue,euro,dollar
+W|waiter,waitress,meal,menu,dessert,dish,bowl,slice
 G|some
 X|some
+W|delicious,tasty,sweet,salty,sour,fried,vegetarian
+P|A table for two, please.;Can I see the menu, please?;Could we have the menu, please?;What do you recommend?;What would you recommend?;I'm vegetarian.
+P|I'm allergic to nuts.;Could we have some water?;Could I have some more water?;Is this dish spicy?;This is delicious!;To go, please.;Can I have it to go?
+S|cafe
+V|ristorante
+U|🛍️|Spesa e soldi|خرید و پول
+W|sell,buy,shop,market,money,price,cost,cheap,size
+W|many,much,a lot of,few,little,enough
+G|much
+X|much
+W|pay,bill,change,cash,coin,credit card,euro,dollar
+W|discount,sale,receipt,queue
+P|Can we have the check, please?;Can we pay separately?;We'd like to split the check.;Is service included?;Can I pay by card?;Keep the change.
+R|r_market
+V|spesa
+Z|z9
+U|🕰️|Dov'eri ieri?|دیروز کجا بودی؟
+W|last,yesterday,ago,full,empty,book,book a table
+G|was
+X|was
+W|game,party,movie,concert,festival,theatre,match
+G|was_q
+X|was_q
+D|rest
+V|ieri
+U|📜|Che cosa è successo|چه اتفاقی افتاد
+W|finish,start,stop,move,arrive,happen,talk,ask,answer
+G|past
+X|past
+W|look,watch,try,laugh,cry,smile,kiss,hate,hope
+P|This isn't what I ordered.;It was delicious, thank you.;How was your day?
+R|r_party
+V|successo
+U|📖|Raccontare|تعریف کردن
+W|meet,leave,take,give,get,make,do,bring
+G|past_irr
+X|past_irr
+W|hear,see,say,tell,think,know,feel,forget,send
+R|r_restaurant
 R|r_shopping
-U|🗺️|Viaggiare e muoversi|سفر و جابه‌جایی
-W|city,town,village,country,road,bridge,map,abroad,vacation
-W|airport,hotel,hospital,office,beach,sea,mountain,river
-W|plane,bike,fly,travel,left,right,straight,near,far
-W|here,there,inside,outside,upstairs,together,with,without
-W|suitcase,passport,flight,tourist,guide,island,lake,forest,desert,hill,field,boat
-W|ship,motorbike,north,south,east,west,across,along,through,around,petrol station,seat
-X|trip
+V|raccontare
+Z|z10
+U|✈️|In viaggio|در سفر
+W|travel,fly,plane,flight,airport,passport,suitcase,hotel
+G|past_neg
+X|past_neg
+W|tourist,guide,map,island,beach,sea,boat,ship
+P|I didn't sleep well last night.;I forgot my keys at home.;I'm running a bit late.
 S|hotel
-S|directions
 D|airport
+V|viaggio
+U|🏔️|Città e natura|شهر و طبیعت
+W|town,city,village,country,mountain,river,lake,hill
+G|past_q
+X|past_q
+W|forest,field,desert,bridge,road
 R|r_travel
+V|natura
+U|🔗|Prima, dopo, quando|قبل، بعد، وقتی
+W|before,after,during,until,while,then
+G|when
+X|when
+W|become,begin,build,catch,grow,let,steal,fight
+R|r_child
+V|quando
+Z|z11
+U|🗺️|Muoversi in città|رفت‌وآمد در شهر
+W|left,right,straight,near,far,here,there
+W|across,along,through,around,with,without,together
+G|move
+X|move
+W|inside,outside,upstairs,north,south,east,west
+W|bike,motorbike,petrol station,seat,ticket,hospital,office
+X|trip
+S|directions
+V|strade
+U|🎯|I tuoi progetti|برنامه‌های تو
+W|soon,later,next,tonight,the day after tomorrow
+G|goingto
+X|goingto
+W|learn,teach,choose,abroad,vacation,place
+G|goingto_q
+X|goingto_q
+P|I'm going to have a shower.;Who's going to do the dishes?;Let's stay in tonight.
+R|r_past
+V|progetti
 U|☁️|Il meteo|هوا
 W|weather forecast,rain,snow,sun,wind,sky
-W|thunder,lightning,rainbow,freezing,fog
+G|whatlike
+X|whatlike
+W|lightning,thunder,rainbow,freezing,fog,warm
 X|sky
 R|r_weather
-U|⚖️|Descrivere e confrontare|توصیف و مقایسه
-W|better,best,ugly,fast,slow,rich,poor,warm,clean,dirty
-W|open,closed,easy,hard,difficult,important,different,same,favorite,dangerous,safe
-W|quiet,noisy,lovely,wrong,sure,very,really,too,also
-W|large,huge,tiny,wide,narrow,soft,loud,bright,round,high
-W|low,fresh,clever,stupid,horrible,fantastic,excellent,awful,quick
+V|meteo
+Z|z12
+U|⚖️|Confrontare|مقایسه کردن
+W|fast,slow,rich,poor,large,high,low,quiet,noisy
 G|comp
 X|comp
+W|easy,hard,difficult,important,different,same,dangerous,safe,better
+G|comp_more
+X|comp_more
+R|r_two
+V|confronti
+U|🏆|Il migliore|بهترین
+W|best,favorite,lovely,fantastic,excellent,horrible,awful,ugly
+G|sup
+X|sup
+W|huge,tiny,wide,narrow,soft,loud,bright,round
+R|r_compare
+V|migliore
+U|🎚️|Troppo o abbastanza|زیادی یا کافی
+W|too,very,really,also,clean,dirty,fresh,quick
 G|too
 X|too
-P|My brother is older than me.;It's freezing in here.;Make yourself at home.;Let's stay in tonight.
-R|r_compare
+W|clever,stupid,wrong,sure,open,closed
+P|Make yourself at home.;It's freezing in here.;Turn the music down, please.;My brother is older than me.
+R|r_flat
+V|troppo
+Z|z13
 U|💬|Parlare e capirsi|حرف زدن و فهمیدن
-W|see,look,watch,hear,talk,say,tell,ask,answer,explain
-W|know,think,understand,remember,forget,learn,teach,believe,agree,hope
-W|feel,hate,choose,try,smile,laugh,cry,kiss
-W|because,so,maybe,but,or,if,about
+W|if,about,language,word
+G|links
+X|links
+W|understand,remember,explain,believe,agree
 W|shout,whisper,chat,email,address,accent,sentence
 W|meaning,dictionary,lesson,class,test,course
 P|Sorry, I didn't catch that.;Could you say that again?;What do you mean?;I'm not sure.;That makes sense.;Let me think about it.;It's up to you.;Never mind.
 R|r_talk
-U|🎉|Lavoro, tempo libero e progetti|کار، اوقات فراغت و برنامه‌ها
-W|computer,message,picture,music,movie,game,party,gift,send,win
-W|start,finish,stop,move,job,doctor,word,language,story,question
-W|problem,idea,thing,place,way,life,world
-W|everyone,someone,nobody,nothing,something,everything
-W|hobby,sport,tennis,basketball,cycling,fishing,camping,concert,festival,theatre,team
-W|match,player,band,song,singer,actor,actress,artist,newspaper,magazine,programme
-W|video,internet,website,online,nurse,driver,farmer,police officer,engineer,lawyer,shop assistant
-W|manager,boss,mechanic,dentist,pilot,writer,factory,company,meeting
+V|parlare
+U|💼|Il lavoro|کار
+W|job,company,factory,boss,manager,meeting,computer
+G|will
+X|will
+W|doctor,nurse,dentist,engineer,lawyer,mechanic
+W|farmer,pilot,driver,writer,police officer,shop assistant
+P|What do you do for a living?;What time do you finish work?;I'll be right back.;I'll cook tonight.;I'll have the chicken, please.
+R|r_job
+V|lavoro
+U|⚽|Sport e tempo libero|ورزش و اوقات فراغت
+W|sport,tennis,basketball,hobby,team,player,win
+G|will_q
+X|will_q
+W|cycling,fishing,camping
+R|r_team
+V|sport
+Z|z14
+U|📰|Notizie, musica e internet|خبر، موسیقی و اینترنت
+W|newspaper,magazine,programme,video,internet,website,online,message,picture
 G|future
 X|future
-P|Who's going to do the dishes?;I'm going to have a shower.;My parents are coming to visit.;I'll cook tonight.;What do you do for a living?;What time do you finish work?;I'm looking forward to it.;I'll have the chicken, please.;I'll be right back.
-P|Can you take out the trash?;The washing machine is broken.;Can you turn on the heating?;Turn the music down, please.;Do you need anything from the shop?
+W|music,song,singer,band,actor,actress,artist
+P|What are you doing this weekend?;My parents are coming to visit.;I'm looking forward to it.
 R|r_plans
+V|media
+U|🙋|Tutti, qualcuno, niente|همه، کسی، هیچ چیز
+W|everyone,someone,nobody,everything,something,nothing
+G|someone
+X|someone
+W|question,problem,thing,gift
+P|Can you take out the trash?;The washing machine is broken.;Can you turn on the heating?;Do you need anything from the shop?
+R|r_lost
+V|tutti
+U|🎓|Ieri, oggi e domani|دیروز، امروز و فردا
+W|life,world,way,idea,story
+G|times
+X|times
+R|r_letter
+V|tempi
+Z|z15
 
 @2
 U|✈️|Viaggi ed esperienze|سفر و تجربه‌ها
@@ -596,8 +709,13 @@ const EX_AFTER = {
   can: 'jump,can,play the guitar',
   there: 'wall',
   would: 'egg',
-  freq: 'always,usually,often,sometimes,never,once,twice',
-  past: 'yesterday,ago,last',
+  freq: 'always,usually,often,sometimes,never',
+  howoften: 'once,twice',
+  past_irr: 'last,yesterday,ago,few,theatre',
   too: 'too',
   usedto: 'used to,get used to',
+  was: 'meal,cheap',
+  past_q: 'say',
+  when: 'while',
+  future: 'tonight,the day after tomorrow,dentist',
 };
