@@ -696,3 +696,5 @@ details.rmore summary { cursor: pointer; color: var(--muted); }
 .support hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0 8px; }
 .support-btns { margin: 16px 0 8px; }
 .story-link { cursor: pointer; text-align: center; }
+mark.neww { background: #fff1b8; color: #1c2340; border-radius: 6px; padding: 0 4px; }
+.ctxtr { font-size: .95rem; font-weight: 500; margin-top: 8px; }

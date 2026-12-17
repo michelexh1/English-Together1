@@ -1,8 +1,9 @@
 // English Together – il percorso: livelli divisi in unità, ogni riga è una lezione, in ordine di apprendimento
 // @n = livello (0 = A1) · U|icona|titolo italiano|titolo farsi · W|parole (separate da virgola) · P|frasi (separate da ;) · G|id della grammatica
 // X|id = «Metti insieme»: frasi di practice.js che uniscono la regola appena spiegata, le parole già viste e le domande
+// C|id = esercizi con parole nuove dentro (context.js), dal B1 in su: la lezione non comincia con un elenco di parole
 // V|id = mini-verifica di fine unità · Z|id = riepilogo delle ultime 3 unità (domande *id di practice.js + tutto il resto)
-// struttura di un'unità (per ora A1 e A2): parole, una regola sola, esercizi, altre parole, regola, esercizi, lettura, mini-verifica
+// struttura di un'unità (A1 e A2). Dal B1: una regola, esercizi con quella regola che contengono già le parole nuove, poi la regola dopo: parole, una regola sola, esercizi, altre parole, regola, esercizi, lettura, mini-verifica
 // regole: prima le parole che servono, poi la grammatica che le usa, poi le frasi dell'argomento.
 // Nessuna frase, lettura, dialogo o storia può usare una regola spiegata più avanti: lo verifica controlli/ordine.js
 const CURRICULUM_SRC = `
@@ -406,102 +407,152 @@ Z|z15
 
 @2
 U|✈️|Viaggi ed esperienze|سفر و تجربه‌ها
-W|journey,trip,visit,explore,foreign,traffic,crowded,available,arrange,return,guest
-W|ancient,famous,history,culture,nature,climate,environment,area,direction,experience
-W|accommodation,backpack,booking,border,capital,coast,countryside,departure,arrival,destination
-W|hostel,landscape,luggage,monument,castle,palace,souvenir,sightseeing,tour,valley
-W|waterfall,sunset,check in,check out,land,customs,visa,currency
 G|pp
 X|pp
-G|forsince
-X|forsince
+C|v1
+C|v2
 P|Where is the nearest station?;How do I get to the city center?;Is there a bus to the city center?;What's the best way to get to the airport?;How long does it take to get there?;Is it within walking distance?;Where can I buy a ticket?;How much is a ticket to London?
+G|pp_just
+X|pp_just
+C|v3
+C|v4
 P|I'd like to check in, please.;I have a reservation under the name Rossi.;What time is check-out?;We'd like to check out, please.;Is breakfast included?;The room is too noisy.;I'm here on vacation.;Could you take a photo of us?
+C|v5
+C|v6
 P|I've lost my luggage.;I've lost my passport.;Have you seen my phone?;We've run out of milk.;Can you recommend a good place to eat?;Can you recommend a good restaurant nearby?
 D|hotel
 R|r_trip
+V|b1_viaggi
 U|🛍️|Fare acquisti|خرید کردن
-W|expensive,afford,spend,save,worth,amount,customer,offer,order,fit
-W|fashion,quality,tip,waste,rent,borrow,lend,own,run out of,useful,useless
-W|brand,cashier,delivery,fitting room,label,refund,second-hand,shopping centre,try on,wrap,purchase
+G|pp_past
+X|pp_past
+C|b1
+C|b2
 P|I'm just looking, thanks.;Do you have this in a smaller size?;Do you have it in another color?;Can I try it on?;Where are the fitting rooms?;It doesn't fit me.;Is it on sale?
+C|b3
+C|b4
 P|How much does this cost?;It's too expensive for me.;Do you take cards?;Could I get a receipt?;I'd like to return this.;Can I get a refund?
 S|shop
 R|r_buy
+V|b1_acquisti
 U|😊|Emozioni e carattere|احساسات و شخصیت
-W|emotion,feeling,mood,fear,proud,nervous,anxious,embarrassed,disappointed,frightened,scared
-W|surprised,excited,pleased,grateful,jealous,lonely,calm,cheerful,confident,brave,shy
-W|attractive,honest,polite,rude,generous,friendly,kind,lazy,patient,serious,silly,funny,personality
-W|annoying,boring,exciting,frightening,interesting,interested,weird,strange,terrible,wonderful,tired of,behave
-W|ambitious,arrogant,creative,easy-going,energetic,helpful,moody,selfish,sociable
-W|talkative,delighted,furious,terrified,thrilled,ashamed,annoyed,hopeful
-G|rel
-X|rel
+G|forsince
+X|forsince
+C|e1
+C|e2
+C|e3
+C|e4
+C|e5
+C|e6
+C|e7
+C|e8
 R|r_people
+V|b1_emozioni
+Z|z16
+U|🏡|Casa e relazioni|خانه و رابطه‌ها
+G|pastcont
+X|pastcont
+C|h1
+C|h2
+C|h3
+G|pastcont_when
+X|pastcont_when
+C|h4
+C|h5
+C|h6
+C|h7
+C|h8
+C|h9
+S|friends
+R|r_home
+V|b1_casa
 U|🏥|La salute|سلامتی
-W|disease,ill,pain,hurt,injured,medicine,accident,breath,brain,exercise
-W|weight,stress,pressure,rest,relax,take care of,look after,heavy,thick,thin,strong,weak
-W|ambulance,bandage,blood,bone,cure,diet,heal,illness,injury,operation
-W|pill,prescription,recover,sneeze,sore throat,symptom,treatment,virus,allergic,breathe
+G|should
+X|should
+C|s1
+C|s2
+P|I don't feel well.;I don't feel very well.;I need to see a doctor.;It hurts here.;I've got a headache.;I have a terrible headache.;I think I've got a cold.;I've hurt my ankle.
 G|modals
 X|modals
+C|s3
+C|s4
+P|Do I need a prescription?;Where is the nearest pharmacy?;Get well soon!;Help!;Call an ambulance!;Someone stole my wallet.
 G|cond1
 X|cond1
-P|I don't feel well.;I don't feel very well.;I need to see a doctor.;It hurts here.;I've got a headache.;I have a terrible headache.;I think I've got a cold.;I've hurt my ankle.
-P|Do I need a prescription?;Where is the nearest pharmacy?;Get well soon!;Help!;Call an ambulance!;Someone stole my wallet.
+C|s5
 S|doctor
 D|doctor
 R|r_health
-U|🎬|Tempo libero e passioni|اوقات فراغت و علاقه‌ها
-W|fun,joke,celebrate,event,competition,wedding,invite,join,attend,practice
-W|dream,imagine,prefer,popular,download,design,create,secret,surprise,present,luck,lucky
-W|board game,chess,collect,documentary,episode,exhibition,gallery,gardening,hiking
-W|instrument,lyrics,photography,puzzle,sailing,series,stage,score,champion
-W|coach,fan,referee,yoga,novel,poem,comedy,cartoon
-G|gerinf
-X|gerinf
-P|Do you feel like going to the movies?;What kind of music do you like?;What do you do in your free time?;I'm really into photography.;I'm not a big fan of horror movies.;I've always wanted to learn to dance.;I go to the gym three times a week.;Have you seen the new series?
-P|Let's go for a walk.;Let's have a picnic in the park.;Let's watch something funny.;Shall we play a game?;Who's coming to the party?;That was so much fun!;The concert was amazing.
-R|r_free
+V|b1_salute
 U|💼|Studio e lavoro|درس و کار
-W|career,apply for,appointment,skill,education,degree,exam,knowledge,employee,salary,earn,duty
-W|goal,effort,achieve,succeed,successful,fail,manage,improve,develop,challenge,opportunity,chance
-W|plan,organize,prepare,pass,result,future,decide,decision,choice,possible,probably,promise
-W|application,candidate,certificate,department,employer,full-time,part-time,graduate,interview,lecture,notes,qualification
-W|shift,staff,subject,task,training,uniform,unemployed,university,maths,science,geography,art
 G|passive
 X|passive
+C|w1
+C|w2
+C|w3
+G|passive_past
+X|passive_past
+C|w4
+C|w5
+C|w6
+C|w7
 P|My flight has been delayed.;Our flight has been delayed.;I'd like a window seat.
 R|r_work
-U|🏡|Casa e relazioni|خانه و رابطه‌ها
-W|apartment,comfortable,furniture,fridge,neighbor,tidy,fix,break,damage,light,dark,noise
-W|recipe,smell,taste,spicy,add,fill,throw,hide,keep
-W|couple,married,marry,divorced,relationship,elderly,get along,argue,complain,forgive,trust,lie,truth
-W|believe in,look forward to,mind,bother,remind,memory,habit,voice
-W|washing machine,dishwasher,heating,landlord,neighbourhood,downstairs,microwave,kettle,light bulb,curtain,carpet
-W|shelf,drawer,anniversary,best friend,bride,honeymoon,single,partner,relatives,get married,fall in love
-W|bake,boil,chop,fry,mix,peel,roast,ingredients,flour,pan
-G|pastcont
-X|pastcont
-S|friends
-R|r_home
-U|🧩|Problemi e decisioni|مشکل‌ها و تصمیم‌ها
-W|realize,figure out,guess,suggest,recommend,convince,describe,discuss,compare,conversation
-W|announce,advertise,reply,repeat,information,reason,warn,allow,permission,prevent,avoid,protect
-W|accept,turn down,give up,deal with,solve,situation,condition,rule,law,government,public,safety
-W|trouble,mistake,correct,deserve,pretend,belong,follow,continue,reach,receive,search,include
-W|connect,appear,discover,destroy,increase,decrease,difference,similar,common,normal,modern,basic
-W|simple,necessary,average,deep,final,exactly,especially,recently,eventually,instead,although,quite
-W|rather,yet,worse,worst,aware,careful,energy,equipment,background,mean,alone,special,perfect
+V|b1_lavoro
+Z|z17
+U|🎬|Tempo libero e passioni|اوقات فراغت و علاقه‌ها
+G|ger
+X|ger
+C|t1
+C|t2
+P|Do you feel like going to the movies?;What kind of music do you like?;What do you do in your free time?;I'm really into photography.;I'm not a big fan of horror movies.;I've always wanted to learn to dance.;I go to the gym three times a week.;Have you seen the new series?
+G|gerinf
+X|gerinf
+C|t3
+C|t4
+C|t5
+C|t6
+P|Let's go for a walk.;Let's have a picnic in the park.;Let's watch something funny.;Shall we play a game?;Who's coming to the party?;That was so much fun!;The concert was amazing.
+R|r_free
+V|b1_tempo
+U|🧩|Problemi e soluzioni|مشکل‌ها و راه‌حل‌ها
+G|rel
+X|rel
+C|p1
+C|p2
+C|p3
+C|p4
+C|p5
+R|r_wallet
+V|b1_problemi
+U|🤔|Idee e decisioni|فکرها و تصمیم‌ها
+G|might
+X|might
+C|i1
+C|i2
+C|i3
+C|i4
+C|i5
 R|r_decide
+V|b1_idee
+Z|z18
 U|📱|La tecnologia|فناوری
-W|battery,charger,screen,keyboard,laptop,tablet,smartphone,app,password,click,delete,upload
-W|install,update,file,folder,wifi,print,printer,link,social media,selfie,notification
+G|rel2
+X|rel2
+C|c1
+C|c2
+C|c3
 R|r_tech
+V|b1_tech
 U|🌍|Ambiente e società|محیط زیست و جامعه
-W|pollution,recycle,plastic,rubbish,global warming,solar,wildlife,endangered,flood,earthquake,crime
-W|thief,prison,vote,election,tax,citizen,population,poverty,charity,volunteer,homeless
+G|cf_b1
+X|cf_b1
+C|m1
+C|m2
+C|m3
 R|r_world
+V|b1_mondo
+Z|z19
 
 @3
 U|💼|Al lavoro|سر کار
@@ -695,6 +746,8 @@ R|r_causes
 `;
 // parole che arrivano prima della regola usata nel loro esempio: la frase di esempio compare solo dopo quella regola
 const EX_AFTER = {
+  should: 'elderly',
+  ger: 'tired of',
   qbe: 'excuse me,sad,lady,key,whose,name,what,who,where,when,why,how much,how old,age',
   be_q: 'you',
   poss: 'nice,desk,bag,phone,glasses,my,your,his,her,our,this,its,their',

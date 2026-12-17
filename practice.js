@@ -640,53 +640,77 @@ I think it ___ tomorrow.|will rain;rained;rains;raining|I think + domani: will.|
 Dad ___ the newspaper every morning.|reads;is reading;are reading;reading|Every morning: di solito, present simple.|every morning: معمولاً، حال ساده.
 Please be quiet, the baby ___.|is sleeping;sleeps;slept;will sleep|Succede adesso: present continuous.|الان در جریان است: حال استمراری.
 #pp
-Have you ever visited Iran?|Hai mai visitato l'Iran?|تا حالا به ایران سفر کرده‌ای؟
+Have you ever been to Iran?|Sei mai stato in Iran?|تا حالا به ایران رفته‌ای؟
 I've never flown before.|Non ho mai volato prima.|تا حالا پرواز نکرده‌ام.
-She has already arranged the trip.|Ha già organizzato il viaggio.|او سفر را از قبل هماهنگ کرده است.
-Where have you been?|Dove sei stato?|کجا بوده‌ای؟
-We haven't booked the hotel yet.|Non abbiamo ancora prenotato l'hotel.|هنوز هتل را رزرو نکرده‌ایم.
+She has read this book twice.|Ha letto questo libro due volte.|این کتاب را دو بار خوانده است.
+We've never eaten Persian food.|Non abbiamo mai mangiato cibo persiano.|تا حالا غذای ایرانی نخورده‌ایم.
+Has he ever played tennis?|Lui ha mai giocato a tennis?|تا حالا تنیس بازی کرده است؟
+They haven't seen the sea.|Non hanno visto il mare.|دریا را ندیده‌اند.
+A|Have you ever been to Rome?|Rispondi: sì o no, con una frase intera.|جواب بده: بله یا نه، با جمله کامل.|have/haven't/I've|Yes, I have been to Rome twice.
+A||Di' una cosa che non hai mai fatto.|کاری را بگو که هیچ وقت نکرده‌ای.|never;have/I've|I've never driven a bus.
 #forsince
 I've lived here since 2015.|Vivo qui dal 2015.|از سال ۲۰۱۵ اینجا زندگی می‌کنم.
 She has known him for ten years.|Lo conosce da dieci anni.|ده سال است که او را می‌شناسد.
 How long have you been in London?|Da quanto tempo sei a Londra?|چند وقت است که در لندنی؟
 We haven't seen them for months.|Non li vediamo da mesi.|ماه‌هاست که آن‌ها را ندیده‌ایم.
 He hasn't called since Monday.|Non chiama da lunedì.|از دوشنبه زنگ نزده است.
+I've had this bag since I was at school.|Ho questa borsa da quando andavo a scuola.|این کیف را از زمان مدرسه دارم.
+A|How long have you lived in your city?|Rispondi con for o since.|با for یا since جواب بده.|for/since;have/I've|I've lived in my city for ten years.
+A|How long have you known your best friend?|Rispondi con for o since.|با for یا since جواب بده.|for/since;have/I've|I've known her since 2012.
 #rel
 The woman who lives next door is very kind.|La donna che abita accanto è molto gentile.|زنی که همسایه ماست خیلی مهربان است.
 This is the book that I told you about.|Questo è il libro di cui ti ho parlato.|این همان کتابی است که درباره‌اش به تو گفتم.
 Do you know anyone who speaks Persian?|Conosci qualcuno che parla persiano?|کسی را می‌شناسی که فارسی حرف بزند؟
-The restaurant where we met is closed now.|Il ristorante dove ci siamo conosciuti adesso è chiuso.|رستورانی که در آن آشنا شدیم الان بسته است.
 I like people who are honest.|Mi piacciono le persone sincere.|از آدم‌های صادق خوشم می‌آید.
+The bus which goes to the center is late.|L'autobus che va in centro è in ritardo.|اتوبوسی که به مرکز شهر می‌رود دیر کرده است.
+The food we ate was delicious.|Il cibo che abbiamo mangiato era delizioso.|غذایی که خوردیم خوشمزه بود.
+A||Descrivi un amico: «I have a friend who…».|یک دوست را توصیف کن: «I have a friend who…».|who/that|I have a friend who speaks four languages.
+A|What kind of people do you like?|Di' che tipo di persone ti piacciono.|بگو از چه جور آدم‌هایی خوشت می‌آید.|who/that|I like people who are funny and kind.
 #modals
-You should see a doctor.|Dovresti andare dal medico.|باید پیش دکتر بروی.
-What should I do?|Cosa dovrei fare?|چه کار باید بکنم؟
 I have to take this medicine twice a day.|Devo prendere questa medicina due volte al giorno.|باید این دارو را روزی دو بار بخورم.
 You mustn't smoke in the hospital.|In ospedale è vietato fumare.|در بیمارستان نباید سیگار بکشی.
-She might be ill.|Potrebbe essere malata.|شاید مریض باشد.
+She has to get up at six.|Lei deve alzarsi alle sei.|او باید ساعت شش بیدار شود.
+You don't have to pay now.|Non è necessario pagare adesso.|لازم نیست الان پول بدهی.
+Do I have to come with you?|Devo venire con te?|باید با تو بیایم؟
+We had to wait for an hour.|Abbiamo dovuto aspettare un'ora.|مجبور شدیم یک ساعت صبر کنیم.
+A|What do you have to do tomorrow?|Di' una cosa che devi fare domani.|کاری را بگو که فردا باید بکنی.|have to/must|Tomorrow I have to go to the dentist.
+A||Di' una cosa che la domenica non sei obbligato a fare.|کاری را بگو که یکشنبه‌ها لازم نیست بکنی.|don't have to|On Sundays I don't have to get up early.
 #cond1
 If it rains, we'll take a taxi.|Se piove, prenderemo un taxi.|اگر باران بیاید، تاکسی می‌گیریم.
 What will you do if you miss the train?|Cosa farai se perdi il treno?|اگر به قطار نرسی چه می‌کنی؟
 You'll be tired if you don't rest.|Sarai stanco se non ti riposi.|اگر استراحت نکنی خسته می‌شوی.
 If you feel ill, stay at home.|Se ti senti male, resta a casa.|اگر حالت خوب نیست، خانه بمان.
 I won't go if you don't come.|Non andrò se non vieni.|اگر تو نیایی، من نمی‌روم.
+If she calls, I'll tell her.|Se lei chiama, glielo dirò.|اگر زنگ بزند، به او می‌گویم.
+A|What will you do if it rains tomorrow?|Di' cosa farai se domani piove.|بگو اگر فردا باران بیاید چه می‌کنی.|if;will/I'll/won't|If it rains tomorrow, I'll stay at home.
+A|What will you do if you have free time this weekend?|Di' cosa farai se hai tempo libero.|بگو اگر وقت آزاد داشته باشی چه می‌کنی.|if;will/I'll|If I have free time, I'll see my friends.
 #gerinf
-I enjoy cooking for my friends.|Mi piace cucinare per i miei amici.|از آشپزی برای دوستانم لذت می‌برم.
 She wants to learn to dance.|Vuole imparare a ballare.|می‌خواهد رقصیدن یاد بگیرد.
 We decided to stay at home.|Abbiamo deciso di restare a casa.|تصمیم گرفتیم خانه بمانیم.
-Do you mind opening the window?|Ti dispiace aprire la finestra?|می‌شود لطفاً پنجره را باز کنی؟
-He stopped smoking last year.|Ha smesso di fumare l'anno scorso.|پارسال سیگار را ترک کرد.
+I called to say hello.|Ho chiamato per salutarti.|زنگ زدم تا سلام کنم.
+Don't forget to close the door.|Non dimenticare di chiudere la porta.|یادت نرود در را ببندی.
+He promised not to be late.|Ha promesso di non fare tardi.|قول داد دیر نکند.
+She told me to wait here.|Mi ha detto di aspettare qui.|به من گفت اینجا منتظر بمانم.
+A|What do you want to do this weekend?|Di' cosa vuoi fare nel fine settimana.|بگو آخر هفته می‌خواهی چه کار کنی.|want to/would like to/I'd like to|I want to visit my parents.
+A|Why are you learning English?|Di' per quale scopo impari l'inglese.|بگو برای چه هدفی انگلیسی یاد می‌گیری.|to|I'm learning English to travel more.
 #passive
-This house was built in 1950.|Questa casa è stata costruita nel 1950.|این خانه در سال ۱۹۵۰ ساخته شد.
 English is spoken here.|Qui si parla inglese.|اینجا انگلیسی صحبت می‌شود.
-When was the letter sent?|Quando è stata spedita la lettera?|نامه کی فرستاده شد؟
-The meeting was cancelled.|La riunione è stata annullata.|جلسه لغو شد.
 Where are these shoes made?|Dove sono fatte queste scarpe?|این کفش‌ها کجا ساخته می‌شوند؟
+Breakfast is served at eight.|La colazione è servita alle otto.|صبحانه ساعت هشت سرو می‌شود.
+The rooms are cleaned every day.|Le camere vengono pulite ogni giorno.|اتاق‌ها هر روز تمیز می‌شوند.
+Fish isn't sold in this shop.|In questo negozio non si vende il pesce.|در این مغازه ماهی فروخته نمی‌شود.
+These cakes are made by my aunt.|Questi dolci sono fatti da mia zia.|این کیک‌ها را عمه‌ام درست می‌کند.
+A|What is made in your country?|Di' una cosa che si fa nel tuo paese.|چیزی را بگو که در کشورت ساخته می‌شود.|is made/are made|Good cheese is made in my country.
+A|Which languages are spoken in your family?|Di' quali lingue si parlano nella tua famiglia.|بگو در خانواده‌ات به چه زبان‌هایی صحبت می‌شود.|is spoken/are spoken|Italian and English are spoken in my family.
 #pastcont
 What were you doing at eight last night?|Cosa stavi facendo ieri sera alle otto?|دیشب ساعت هشت داشتی چه کار می‌کردی؟
-I was cooking when you called.|Stavo cucinando quando hai chiamato.|وقتی زنگ زدی داشتم آشپزی می‌کردم.
+I was washing my hair.|Mi stavo lavando i capelli.|داشتم موهایم را می‌شستم.
 They weren't listening to the teacher.|Non stavano ascoltando l'insegnante.|به حرف معلم گوش نمی‌دادند.
-It was raining when we left.|Pioveva quando siamo usciti.|وقتی رفتیم باران می‌آمد.
 Why was she crying?|Perché piangeva?|چرا داشت گریه می‌کرد؟
+It was snowing this morning.|Stamattina nevicava.|امروز صبح برف می‌بارید.
+We were having dinner at nine.|Alle nove stavamo cenando.|ساعت نه داشتیم شام می‌خوردیم.
+A|What were you doing at ten last night?|Di' cosa stavi facendo ieri sera alle dieci.|بگو دیشب ساعت ده داشتی چه کار می‌کردی.|was;-ing|At ten last night I was watching TV.
+A|What were you doing at seven this morning?|Di' cosa stavi facendo stamattina alle sette.|بگو امروز صبح ساعت هفت داشتی چه کار می‌کردی.|was;-ing|At seven I was having breakfast.
 #usedto
 I used to live near the sea.|Una volta vivevo vicino al mare.|قبلاً نزدیک دریا زندگی می‌کردم.
 Where did you use to work?|Dove lavoravi prima?|قبلاً کجا کار می‌کردی؟
@@ -801,6 +825,123 @@ Having finished the work, she went out.|Finito il lavoro, è uscita.|بعد از
 Not knowing what to say, he smiled.|Non sapendo cosa dire, ha sorriso.|چون نمی‌دانست چه بگوید، لبخند زد.
 Built in 1900, the hotel is still beautiful.|Costruito nel 1900, l'hotel è ancora bello.|این هتل که در سال ۱۹۰۰ ساخته شده هنوز زیباست.
 Feeling tired, I went to bed early.|Sentendomi stanco, sono andato a letto presto.|چون خسته بودم، زود خوابیدم.
+#pp_just
+I've just woken up.|Mi sono appena svegliato.|تازه از خواب بیدار شده‌ام.
+She has already paid the bill.|Ha già pagato il conto.|صورت‌حساب را پرداخت کرده است.
+Have you done your homework yet?|Hai già fatto i compiti?|تکالیفت را انجام داده‌ای؟
+We haven't had lunch yet.|Non abbiamo ancora pranzato.|هنوز ناهار نخورده‌ایم.
+The film has just started.|Il film è appena iniziato.|فیلم تازه شروع شده است.
+He hasn't called me yet.|Non mi ha ancora chiamato.|هنوز به من زنگ نزده است.
+A|What have you already done today?|Di' una cosa che oggi hai già fatto.|کاری را بگو که امروز انجام داده‌ای.|already;have/I've|I've already had breakfast.
+A||Di' una cosa che non hai ancora fatto.|کاری را بگو که هنوز نکرده‌ای.|yet;haven't/have not|I haven't cleaned my room yet.
+#pp_past
+I've lost my keys. I lost them this morning.|Ho perso le chiavi. Le ho perse stamattina.|کلیدهایم را گم کرده‌ام. امروز صبح گمشان کردم.
+When did you buy that coat?|Quando hai comprato quel cappotto?|آن پالتو را کی خریدی؟
+She has been to Paris. She went there in May.|È stata a Parigi. Ci è andata a maggio.|او به پاریس رفته است. در ماه مه آنجا رفت.
+We saw that film two weeks ago.|Abbiamo visto quel film due settimane fa.|آن فیلم را دو هفته پیش دیدیم.
+I've never met your brother.|Non ho mai conosciuto tuo fratello.|تا حالا برادرت را ندیده‌ام.
+They sold the car last month.|Hanno venduto la macchina il mese scorso.|ماه پیش ماشین را فروختند.
+A|Have you ever lost something? When?|Di' che hai perso qualcosa e quando è successo.|بگو چیزی گم کرده‌ای و کی بود.|lost|Yes, I lost my phone last summer.
+A||Di' una cosa che hai comprato la settimana scorsa.|چیزی را بگو که هفته پیش خریدی.|bought|I bought a new bag last week.
+#pastcont_when
+I was cooking when you called.|Stavo cucinando quando hai chiamato.|وقتی زنگ زدی داشتم آشپزی می‌کردم.
+It was raining when we left.|Pioveva quando siamo usciti.|وقتی رفتیم باران می‌آمد.
+While she was driving, she saw a fox.|Mentre guidava, ha visto una volpe.|وقتی داشت رانندگی می‌کرد، یک روباه دید.
+He broke his leg while he was playing football.|Si è rotto una gamba mentre giocava a calcio.|وقتی داشت فوتبال بازی می‌کرد پایش شکست.
+What were you doing when the train arrived?|Cosa stavi facendo quando è arrivato il treno?|وقتی قطار رسید داشتی چه کار می‌کردی؟
+I was reading while the children were sleeping.|Io leggevo mentre i bambini dormivano.|من کتاب می‌خواندم و بچه‌ها خواب بودند.
+A||Racconta: stavi camminando quando hai visto qualcosa o qualcuno.|تعریف کن: داشتی راه می‌رفتی که چیزی یا کسی را دیدی.|was walking;saw|I was walking in the park when I saw my teacher.
+A||Di' cosa stavi facendo quando qualcuno ti ha chiamato.|بگو وقتی کسی به تو زنگ زد داشتی چه کار می‌کردی.|was;called|I was cooking when my mum called.
+#should
+You should see a doctor.|Dovresti andare dal medico.|باید پیش دکتر بروی.
+What should I do?|Cosa dovrei fare?|چه کار باید بکنم؟
+You shouldn't work so much.|Non dovresti lavorare così tanto.|نباید این‌قدر کار کنی.
+She should drink more water.|Lei dovrebbe bere più acqua.|او باید آب بیشتری بنوشد.
+Should we wait for him?|Dovremmo aspettarlo?|باید منتظرش بمانیم؟
+They should sleep more.|Dovrebbero dormire di più.|باید بیشتر بخوابند.
+A|I have a headache.|Dai un consiglio con should.|با should توصیه کن.|should/shouldn't|You should drink some water and rest.
+A|My friend is always tired.|Dai un consiglio per questa persona.|برای این آدم توصیه‌ای بکن.|should/shouldn't|He should go to bed early.
+#passive_past
+This house was built in 1950.|Questa casa è stata costruita nel 1950.|این خانه در سال ۱۹۵۰ ساخته شد.
+When was the letter sent?|Quando è stata spedita la lettera?|نامه کی فرستاده شد؟
+The meeting was cancelled.|La riunione è stata annullata.|جلسه لغو شد.
+My phone was stolen on the bus.|Mi è stato rubato il telefono sull'autobus.|گوشی‌ام در اتوبوس دزدیده شد.
+We weren't invited to the party.|Non siamo stati invitati alla festa.|به مهمانی دعوت نشدیم.
+Those photos were taken by my sister.|Quelle foto sono state fatte da mia sorella.|آن عکس‌ها را خواهرم گرفت.
+A|Where were you born?|Di' dove o quando sei nato.|بگو کجا یا کی به دنیا آمدی.|was born|I was born in Italy.
+A|When was your house built?|Di' quando è stata costruita la tua casa, anche più o meno.|بگو خانه‌ات کی ساخته شد، حتی تقریبی.|was built|My house was built in 1980.
+#ger
+I enjoy cooking for my friends.|Mi piace cucinare per i miei amici.|از آشپزی برای دوستانم لذت می‌برم.
+Do you mind opening the window?|Ti dispiace aprire la finestra?|می‌شود لطفاً پنجره را باز کنی؟
+He stopped smoking last year.|Ha smesso di fumare l'anno scorso.|پارسال سیگار را ترک کرد.
+Swimming is good for your back.|Nuotare fa bene alla schiena.|شنا برای کمر خوب است.
+She's good at telling stories.|È brava a raccontare storie.|در قصه گفتن خوب است.
+Have you finished eating?|Hai finito di mangiare?|غذا خوردنت تمام شد؟
+A|What do you enjoy doing at the weekend?|Di' cosa ti piace fare nel fine settimana.|بگو آخر هفته از چه کاری لذت می‌بری.|enjoy;-ing|I enjoy walking in the park.
+A|What are you good at?|Di' in cosa sei bravo.|بگو در چه کاری خوب هستی.|good at;-ing|I'm good at cooking.
+#might
+She might be ill.|Potrebbe essere malata.|شاید مریض باشد.
+It might snow tonight.|Stanotte potrebbe nevicare.|امشب شاید برف ببارد.
+We might not have time.|Potremmo non avere tempo.|شاید وقت نداشته باشیم.
+I might go to Spain next year.|Forse l'anno prossimo vado in Spagna.|شاید سال آینده به اسپانیا بروم.
+They might be at the station.|Potrebbero essere alla stazione.|شاید در ایستگاه باشند.
+You might need a coat.|Potresti aver bisogno di un cappotto.|شاید پالتو لازم داشته باشی.
+A|What are you doing this evening?|Non sei sicuro: rispondi con might.|مطمئن نیستی: با might جواب بده.|might|I might go to the cinema.
+A|Your friend is late. Why?|Di' un motivo possibile con might.|با might یک دلیل ممکن بگو.|might|He might be on the bus.
+#rel2
+The restaurant where we met is closed now.|Il ristorante dove ci siamo conosciuti adesso è chiuso.|رستورانی که در آن آشنا شدیم الان بسته است.
+I know a man whose son is a pilot.|Conosco un uomo il cui figlio è pilota.|مردی را می‌شناسم که پسرش خلبان است.
+This is the town where I was born.|Questa è la città dove sono nato.|این شهری است که در آن به دنیا آمدم.
+She's the girl whose dog ran away.|È la ragazza a cui è scappato il cane.|او دختری است که سگش فرار کرد.
+That's the school where my mother works.|Quella è la scuola dove lavora mia madre.|آن مدرسه‌ای است که مادرم در آن کار می‌کند.
+The people whose house was sold moved to Spain.|Le persone la cui casa è stata venduta si sono trasferite in Spagna.|کسانی که خانه‌شان فروخته شد به اسپانیا رفتند.
+A||Parla di un posto che ti piace: «I know a place where…».|درباره جایی که دوست داری بگو: «I know a place where…».|where|I know a place where you can eat very well.
+A||Parla di qualcuno con whose: «I have a friend whose…».|با whose درباره کسی بگو: «I have a friend whose…».|whose|I have a friend whose mother is a doctor.
+#cf_b1
+I've worked here since I left school.|Lavoro qui da quando ho finito la scuola.|از وقتی مدرسه را تمام کردم اینجا کار می‌کنم.
+If you haven't eaten yet, I'll cook something.|Se non hai ancora mangiato, cucinerò qualcosa.|اگر هنوز غذا نخورده‌ای، چیزی می‌پزم.
+The man who was sitting next to me was asleep.|L'uomo che era seduto accanto a me dormiva.|مردی که کنارم نشسته بود خواب بود.
+My car was stolen while I was shopping.|Mi hanno rubato la macchina mentre facevo spese.|وقتی داشتم خرید می‌کردم ماشینم دزدیده شد.
+You should call her. She might be worried.|Dovresti chiamarla. Potrebbe essere preoccupata.|باید به او زنگ بزنی. شاید نگران باشد.
+We decided to leave because we had to work.|Abbiamo deciso di andare via perché dovevamo lavorare.|تصمیم گرفتیم برویم چون باید کار می‌کردیم.
+A||Racconta una cosa che ti è successa mentre facevi altro.|چیزی را تعریف کن که وقتی مشغول کار دیگری بودی برایت اتفاق افتاد.|while/when;was/were|I was waiting for the bus when I met an old friend.
+A|What have you learned this year?|Di' una cosa che hai imparato o fatto quest'anno.|چیزی را بگو که امسال یاد گرفته‌ای یا انجام داده‌ای.|have/I've|This year I've learned a lot of English words.
+*z16
+I ___ in this flat since March.|have lived;live;lived;am living|Con since e ancora adesso: present perfect.|با since و ادامه تا الان: حال کامل.
+We ___ to the museum last Saturday.|went;have gone;have been;go|Last Saturday: past simple.|last Saturday: گذشته ساده.
+She ___ her ticket yet.|hasn't bought;didn't bought;doesn't buy;hasn't buy|Con yet: hasn't + participio.|با yet: hasn't + اسم مفعول.
+He has known her ___ a long time.|for;since;ago;from|Durata: for.|مدت زمان: for.
+Have you ever ___ a camel?|ridden;rode;ride;riding|Have + participio: ridden.|have + اسم مفعول: ridden.
+Mum ___ every morning before work.|runs;has run;is running;ran just|Di solito: present simple.|معمولاً: حال ساده.
+When ___ you start this course?|did;have;are;do|When e momento finito: did.|when و زمان تمام‌شده: did.
+Look! The bus ___.|is coming;comes;has come yet;came|Succede adesso: present continuous.|الان در جریان است: حال استمراری.
+*z17
+I ___ dinner when the lights went off.|was cooking;cooked;have cooked;am cooking|Azione in corso interrotta: was cooking.|کار در جریان که قطع شد: was cooking.
+You ___ touch that. It's hot!|mustn't;don't have to;mustn't to;haven't to|È vietato o pericoloso: mustn't.|ممنوع یا خطرناک: mustn't.
+If he ___ late, we'll start without him.|is;will be;was;be|Dopo if: presente.|بعد از if: حال ساده.
+The windows ___ every Friday.|are cleaned;is cleaned;clean;are clean by|Plurale, passivo al presente: are cleaned.|جمع، مجهول حال: are cleaned.
+This photo ___ in 1975.|was taken;took;is taken;has taken|Passivo al passato: was taken.|مجهول گذشته: was taken.
+You ___ wear a tie. It isn't necessary.|don't have to;mustn't;must;have to|Non è necessario: don't have to.|لازم نیست: don't have to.
+We ___ each other since 2010.|have known;know;knew;are knowing|Con since: present perfect.|با since: حال کامل.
+She ___ asleep while she was reading.|fell;was falling;has fallen;falls|Fatto breve: past simple, fell.|اتفاق کوتاه: گذشته ساده، fell.
+*z18
+He's thinking about ___ a new job.|finding;find;to find;found|Dopo una preposizione: -ing.|بعد از حرف اضافه: ing.
+We decided ___ the train.|to take;taking;take;took|Dopo decide: to + verbo.|بعد از decide: to + فعل.
+The woman ___ called you is my boss.|who;which;where;whose|Una persona: who.|برای آدم: who.
+I'm not sure, but she ___ be French.|might;will;might to;is|Non sei sicuro: might.|مطمئن نیستی: might.
+I finished ___ the book last night.|reading;to read;read;reads|Dopo finish: -ing.|بعد از finish: ing.
+It's a film ___ made me cry.|that;who;where;what|Una cosa: that.|برای چیز: that.
+If you ask her, she ___ you.|will help;helps yesterday;helped;help|If + presente, will.|if + حال، will.
+They ___ to us since Christmas.|haven't written;don't write;didn't write;aren't writing|Con since: present perfect.|با since: حال کامل.
+*z19
+That's the beach ___ we met.|where;which;who;whose|Un luogo: where.|برای مکان: where.
+I know a girl ___ father is an actor.|whose;who;which;where|Possesso: whose.|مالکیت: whose.
+The castle ___ in 1400.|was built;built;is built;has built|Passivo al passato: was built.|مجهول گذشته: was built.
+While they ___, the thief came in.|were sleeping;slept yet;have slept;are sleeping|Azione in corso: were sleeping.|کار در جریان: were sleeping.
+I ___ eaten here before. It's my first time.|have never;never have;didn't;am never|Esperienza: have never + participio.|تجربه: have never + اسم مفعول.
+Take some water. You ___ be thirsty later.|might;might to;are;must to|Forse: might.|شاید: might.
+I'd like ___ to the beach.|to go;going;go;went|Would like + to + verbo.|would like + to + فعل.
+We ___ go home now. It's very late.|should;should to;are should;shoulds|Consiglio: should.|توصیه: should.
 `;
 const PRACTICE = {}, ASKS = {}, RECAP = {};
 { let id = '', z = false; PRACTICE_SRC.trim().split('\n').forEach(l => {
