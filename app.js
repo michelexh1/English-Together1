@@ -143,13 +143,29 @@ const AVATARS = ['🦊', '🐼', '🐱', '🐶', '🦁', '🐸', '🐵', '🦄',
 let P = null;
 let UI_LANG = localStorage.getItem('et_ui') || 'it';
 const lang = () => (P && P.lang) || UI_LANG;
-function t(s, v) { let r = (lang() === 'fa' && FA[s]) || s; if (v) for (const k in v) r = r.split('{' + k + '}').join(v[k]); return r; }
-const mean = x => (lang() === 'fa' ? x.fa : x.it) || x.it;          // traduzione nella lingua del profilo
+// lingue in cui si può usare l'app: italiano e farsi sono nei dati, le altre stanno in lang_xx.js e si caricano solo quando servono
+const LANG_NAMES = { it: 'Italiano', es: 'Español', fr: 'Français', fa: 'فارسی' };
+const LOCALE = () => ({ fa: 'fa-IR', es: 'es-ES', fr: 'fr-FR' })[lang()] || 'it-IT';
+const langReady = l => !LANG_NAMES[l] || l === 'it' || l === 'fa' || !!LANGS[l];
+const loadLang = l => langReady(l) ? Promise.resolve() : new Promise(ok => {
+  const e = document.createElement('script'); e.src = `lang_${l}.js`; e.onload = ok;
+  e.onerror = () => { LANGS[l] = { ui: {}, w: {}, tx: {}, form: {}, pit: PITFALLS.it }; ok(); }; // file non trovato: si vede l'italiano
+  document.head.appendChild(e);
+});
+// traduzione di un dato del corso (parola, frase, spiegazione): it/fa sono campi del dato, le altre lingue si cercano dal testo italiano
+function tr2(o, it = 'it', fa = 'fa') {
+  const l = lang(), L = LANGS[l]; if (l === 'fa') return o[fa] || o[it];
+  if (!L || o.mine) return o[it];
+  const src = ORIG.get(o.of || o) || o.of || o, k = src[it], r = (it === 'it' && !o.of && L.w[o.key]) || L.tx[k] || L.ui[k];
+  return !r ? o[it] : o[it] !== k && !o.of ? toUS(r) : r; // inglese americano: si cambiano solo le parole inglesi citate nelle spiegazioni
+}
+function t(s, v) { const l = lang(), L = LANGS[l]; let r = (l === 'fa' ? FA[s] : L && (L.ui[s] || L.tx[s])) || s; if (v) for (const k in v) r = r.split('{' + k + '}').join(v[k]); return r; }
+const mean = x => tr2(x);          // traduzione nella lingua del profilo
 const val = (x, f) => f === 'en' ? x.en : mean(x);
 const E = s => `<span class="en" dir="ltr">${esc(s)}</span>`;          // testo inglese sempre da sinistra a destra
 const M = s => `<span dir="auto">${esc(s)}</span>`;
 function applyLang() { const l = lang(); document.documentElement.lang = l; document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr'; }
-const fmtDate = ts => new Date(ts).toLocaleDateString(lang() === 'fa' ? 'fa-IR' : 'it-IT');
+const fmtDate = ts => new Date(ts).toLocaleDateString(LOCALE());
 const BACK = () => lang() === 'fa' ? '→' : '←';
 
 // ================= dati =================
@@ -799,12 +815,11 @@ async function appAlreadyInstalled() {
 function langFirst(then) {
   const m = modal(`<div class="gate"><div class="gate-ic"><img src="icon-192.png" alt=""></div>
     <h2><span dir="ltr">English Together</span></h2>
-    <p class="muted">Scegli la tua lingua · <span dir="rtl">زبانت را انتخاب کن</span></p>
-    <button class="btn primary lg" data-l="it">Italiano</button>
-    <button class="btn primary lg" data-l="fa" dir="rtl">فارسی</button></div>`);
+    <p class="muted">Scegli la tua lingua · Elige tu idioma · Choisis ta langue · <span dir="rtl">زبانت را انتخاب کن</span></p>
+    ${Object.keys(LANG_NAMES).map(l => `<button class="btn primary lg" data-l="${l}" lang="${l}" dir="${l === 'fa' ? 'rtl' : 'ltr'}">${LANG_NAMES[l]}</button>`).join('')}</div>`);
   m.onclick = null; // qui bisogna scegliere
-  m.querySelectorAll('[data-l]').forEach(b => b.onclick = () => {
-    UI_LANG = b.dataset.l; localStorage.setItem('et_ui', UI_LANG); m.remove();
+  m.querySelectorAll('[data-l]').forEach(b => b.onclick = async () => {
+    await loadLang(b.dataset.l); UI_LANG = b.dataset.l; localStorage.setItem('et_ui', UI_LANG); m.remove();
     if (!P) go('profiles'); then();
   });
 }
@@ -951,25 +966,25 @@ const sameMean = (a, b) => { const k = x => mean(x).toLowerCase().split(/\s*[,/(
 const ctxGram = (c, g) => { const o = ctxOpts(c); return { sub: '📗 ' + t('Scegli la forma giusta'), prompt: ctxHtml(c, 'g') + `<div class="muted ctxtr" dir="auto">${esc(gTx(c))}</div>`, ltr: true, opts: o, right: o[0], full: esc(ctxPlain(c)), sayFull: ctxPlain(c), g, few: true }; };
 const ctxFill = (c, ctx) => ({ sub: '✏️ ' + t('Quale parola manca?'), prompt: ctxHtml(c, 'w') + `<div class="muted ctxtr" dir="auto">${esc(gTx(c))}</div>`, ltr: true, few: true, key: c.w.key, right: ctxWord(c), sayFull: ctxPlain(c), full: esc(ctxPlain(c)),
   opts: [ctxWord(c), ...shuffle(ctx.filter(x => x.src !== c.src && !sameMean(x.w, c.w) && ctxWord(x) !== ctxWord(c))).sort((a, b) => (isVerb(b.w) === isVerb(c.w)) - (isVerb(a.w) === isVerb(c.w))).map(ctxWord).filter((w, i, a) => a.indexOf(w) === i).slice(0, 3)] });
-const unitName = u => lang() === 'fa' ? u.fa : u.it;
+const unitName = u => tr2(u);
 const lessonStars = (lv, i) => (P.lessons || {})[LESSONS[lv][i].id] || 0;
 const kindIcon = k => ({ p: '💬', g: '📗', r: '📖', d: '🗣️', s: '🎭', v: '🎯', z: '🔁', c: '✏️', m: '♻️' })[k] || '📘';
-const lessonTitle = l => l.kind === 'm' ? t('Parole che conosci, frasi nuove') : l.kind === 'v' ? t('Mini-verifica') : l.kind === 'z' ? t('Riepilogo delle unità {a}-{b}', { a: Math.max(1, l.unit.n - 2), b: l.unit.n }) : l.kind === 'g' ? gTitle(l.g) : l.kind === 'r' ? l.r.title : l.kind === 'd' ? (lang() === 'fa' ? l.d.fa : l.d.it) : l.kind === 's' ? t(l.s.title) : l.items.slice(0, 3).map(x => x.en).join(' · ');
+const lessonTitle = l => l.kind === 'm' ? t('Parole che conosci, frasi nuove') : l.kind === 'v' ? t('Mini-verifica') : l.kind === 'z' ? t('Riepilogo delle unità {a}-{b}', { a: Math.max(1, l.unit.n - 2), b: l.unit.n }) : l.kind === 'g' ? gTitle(l.g) : l.kind === 'r' ? l.r.title : l.kind === 'd' ? tr2(l.d) : l.kind === 's' ? t(l.s.title) : l.items.slice(0, 3).map(x => x.en).join(' · ');
 const lessonLabel = l => ({ m: t('{n} frasi', { n: new Set(l.ctx?.map(c => c.src)).size }), g: t('Grammatica'), r: t('Lettura'), d: t('Dialogo'), s: t('Storia'), v: t('{n} domande', { n: 10 }), z: t('{n} domande', { n: 20 }) })[l.kind] || (l.kind === 'c' ? t('Esercizi con parole nuove') : l.mix ? t('Metti insieme') : l.kind === 'p' ? t('Frasi') : t('Parole')) + ' · ' + l.items.length;
-const gTx = o => o ? (lang() === 'fa' ? (/^[A-Za-z]/.test(o.fa) ? '\u200f' : '') + o.fa : o.it) : ''; // \u200f: una spiegazione in farsi che comincia con una parola inglese resta da destra a sinistra
-const gTitle = g => lang() === 'fa' ? g.fa : g.it;
+const gTx = o => o ? (lang() === 'fa' && /^[A-Za-z]/.test(o.fa) ? '\u200f' : '') + tr2(o) : ''; // \u200f: una spiegazione in farsi che comincia con una parola inglese resta da destra a sinistra
+const gTitle = g => tr2(g);
 const GFORM_FA = [['frase affermativa, tag negativa', 'جمله مثبت، tag منفی'], ['frase negativa, tag affermativa', 'جمله منفی، tag مثبت'], ['verbo normale', 'فعل معمولی'],
   ['parola domanda', 'کلمه پرسشی'], ['dentro · sopra · sotto', 'داخل · روی · زیر'], ['accanto · dietro · davanti', 'کنار · پشت · جلو'], ['tra · in un punto', 'بین · در یک نقطه'],
   ['ore e momenti', 'ساعت‌ها و لحظه‌ها'], ['giorni e date', 'روزها و تاریخ‌ها'], ['mesi, stagioni, anni', 'ماه‌ها، فصل‌ها، سال‌ها'], ['vicino', 'نزدیک'], ['lontano', 'دور'],
   ['aggettivo', 'صفت'], ['avverbio', 'قید'], ['preposizione', 'حرف اضافه'], ['nome', 'اسم'], ['cosa', 'چیز'], ['participio passato', 'اسم مفعول'], ['participio', 'اسم مفعول'], ['verbo base', 'فعل ساده'], ['verbo in -ing', 'فعل + ing'], ['verbo al passato', 'فعل گذشته'], ['verbo', 'فعل'],
   ['soggetto', 'فاعل'], ['ausiliare', 'فعل کمکی'], ['persona', 'شخص'], ['numero', 'عدد'], ['parte in risalto', 'بخش مورد تأکید'], ['mentre / perché', 'وقتی / چون'], ['dopo aver…', 'بعد از اینکه…'], ['passivo', 'مجهول']];
 const GFORM_FA_ALL = { 'will … when + presente': 'will … when + حال', 'will … as soon as + presente': 'will … as soon as + حال', 'will … until + presente': 'will … until + حال', 'will … before / after + presente': 'will … before / after + حال', 'am / is / are able to + verbo': 'am / is / are able to + فعل', 'will be able to + verbo': 'will be able to + فعل', 'was / were able to + verbo': 'was / were able to + فعل', 'have / has been able to + verbo': 'have / has been able to + فعل', 'so that + soggetto + can / could…': 'so that + فاعل + can / could…', 'where / what / who + soggetto + is': 'where / what / who + فاعل + is', 'when / how… + soggetto + verbo': 'when / how… + فاعل + فعل', 'if + soggetto + verbo': 'if + فاعل + فعل', 'am / is / are used to + -ing': 'am / is / are used to + ing', 'am getting used to + -ing': 'am getting used to + ing', 'past simple + past simple': 'گذشته ساده + گذشته ساده', 'because + had + participio': 'because + had + اسم مفعول', 'make + persona + verbo': 'make + شخص + فعل', 'let + persona + verbo': 'let + شخص + فعل', 'want + persona + to + verbo': 'want + شخص + to + فعل', 'ask / tell + persona + to + verbo': 'ask / tell + شخص + to + فعل', 'so + aggettivo': 'so + صفت', 'such a / an + aggettivo + nome': 'such a / an + صفت + اسم', 'such + aggettivo + nome': 'such + صفت + اسم', 'If + presente, will + verbo': 'If + حال، will + فعل', 'although + soggetto + verbo': 'although + فاعل + فعل', 'despite + nome / -ing': 'despite + اسم / ing', 'However, + frase': 'However, + جمله', 'has / have been + participio': 'has / have been + اسم مفعول', 'a few + plurale': 'a few + اسم جمع', 'few + plurale': 'few + اسم جمع', 'asked where I + passato': 'asked where I + گذشته', 'asked if I + passato': 'asked if I + گذشته', 'said + passato': 'said + گذشته', 'an + a, e, i, o, u': 'an + a, e, i, o, u', 'nome al plurale': 'اسم جمع', 'have/has + participio + for + durata': 'have/has + اسم مفعول + for + مدت', 'have/has + participio + since + inizio': 'have/has + اسم مفعول + since + شروع', 'was / were + -ing + when + passato': 'was / were + ing + when + گذشته', 'While + was / were + -ing, passato': 'While + was / were + ing، گذشته', 'If + presente, will': 'If + حال، will', 'a lot of + tutto': 'a lot of + همه چیز', "wasn't / weren't (senza did)": "wasn't / weren't (بدون did)", 'fino a quando': 'تا وقتی که', 'quando': 'وقتی', 'prima / dopo': 'قبل / بعد', 'mentre': 'در حالی که', 'verso / da': 'به سمت / از', "da un lato all'altro": 'از یک طرف به طرف دیگر', 'lungo': 'در امتداد', 'attraverso / intorno': 'از میان / دور', 'il motivo': 'دلیل', 'il risultato': 'نتیجه', 'ma / oppure': 'اما / یا', 'se': 'اگر', '-ed / verbo irregolare': '-ed / فعل بی‌قاعده' };
-const gForm = f => lang() === 'fa' ? (GFORM_FA_ALL[f] || GFORM_FA.reduce((s, [a, b]) => s.split(a).join(b), f)).replace(/ ([+/]) /g, '\u200e $1 \u200e') : f; // \u200e: i pezzi restano nell'ordine inglese, da sinistra a destra
+const gForm = f => lang() === 'fa' ? (GFORM_FA_ALL[f] || GFORM_FA.reduce((s, [a, b]) => s.split(a).join(b), f)).replace(/ ([+/]) /g, '\u200e $1 \u200e') : LANGS[lang()]?.form[f] || f; // \u200e: i pezzi restano nell'ordine inglese, da sinistra a destra
 const gLabel = l => l === '+' ? '✅ ' + t('Affermativa') : l === '-' ? '❌ ' + t('Negativa') : l === '?' ? '❓ ' + t('Domanda') : esc(t(l));
 function gTheoryHtml(g) {
   return `<h2>${g.icon} ${esc(gTitle(g))}</h2><p dir="auto" style="line-height:1.7;margin-top:8px">${esc(gTx(g.x))}</p>
-    ${g.uses ? `<h3 class="gsub">📌 ${t('Quando si usa')}</h3><ol class="guses">${g.uses.map(u => `<li><b dir="auto">${esc(lang() === 'fa' ? u.fa : u.it)}</b>
-      <div class="gex"><i dir="ltr">${esc(u.en)}</i> ${sayBtn(u.en)}<div class="muted" dir="auto">${esc(lang() === 'fa' ? u.tfa : u.tit)}</div></div></li>`).join('')}</ol>` : ''}
+    ${g.uses ? `<h3 class="gsub">📌 ${t('Quando si usa')}</h3><ol class="guses">${g.uses.map(u => `<li><b dir="auto">${esc(tr2(u))}</b>
+      <div class="gex"><i dir="ltr">${esc(u.en)}</i> ${sayBtn(u.en)}<div class="muted" dir="auto">${esc(tr2(u, 'tit', 'tfa'))}</div></div></li>`).join('')}</ol>` : ''}
     ${g.keys ? `<div class="gkeys"><b>🔍 ${t('Parole spia')}</b><div dir="ltr">${g.keys.split(/,\s*/).map(k => `<span>${esc(k)}</span>`).join('')}</div></div>` : ''}
     ${g.tb.length ? `<h3 class="gsub">🧩 ${t('Come si forma')}</h3>` : ''}
     <table class="gtable"><tbody>${g.tb.map(r => `<tr><th>${gLabel(r[0])}</th><td dir="ltr"><b>${esc(gForm(r[1]))}</b></td><td dir="ltr"><i>${esc(r[2])}</i> ${sayBtn(r[2])}</td></tr>`).join('')}</tbody></table>
@@ -1012,8 +1027,8 @@ function pathSection() {
 // due frasi uguali: accetta le forme corte e lunghe (I'm = I am), un errore di battitura e he/she o his/her quando l'italiano o il farsi non li distingue
 function sameSentence(a, b, tr = '') {
   const tk = s => expandEn(numWords(norm(s)).replace(/\b(is|are|do|does|did|was|were|have|has|ca|would|could)nt\b/g, "$1n't").replace(/\bim\b/g, "i'm")).replace(/\b(where|how|when)'s\b/g, '$1 is').replace(/'s\b(?= (?:a|an|the|not|my|your|his|her|in|on|at)\b)/g, ' is').split(' '), x = tk(a), y = tk(b);
-  const free = lang() === 'fa' || !/\b(?:lui|lei)\b/i.test(tr), sw = { he: 'she', she: 'he', his: 'her', her: 'his', him: 'her' };
-  return x.length === y.length && x.every((w, k) => w === y[k] || (free && sw[y[k]] === w && !/\((?:di|مال)/.test(tr)) || (y[k].length > 4 && lev(w, y[k]) === 1 && w.replace(/s$/, '') !== y[k].replace(/s$/, '')));
+  const free = !({ it: /\b(?:lui|lei)\b/i, es: /(?<!\p{L})(?:él|ella)(?!\p{L})/iu, fr: /(?<!\p{L})(?:il|elle|lui)(?!\p{L})/iu })[lang()]?.test(tr), sw = { he: 'she', she: 'he', his: 'her', her: 'his', him: 'her' };
+  return x.length === y.length && x.every((w, k) => w === y[k] || (free && sw[y[k]] === w && !/\((?:di|de|à|مال)/.test(tr)) || (y[k].length > 4 && lev(w, y[k]) === 1 && w.replace(/s$/, '') !== y[k].replace(/s$/, '')));
 }
 const letterMask = s => s.split(' ').map(w => w.replace(/[a-z]/gi, (c, k) => k === 0 ? c : '_')).join('  ');
 const shortPrompt = s => s.split(' ').length <= 7;
@@ -1079,7 +1094,7 @@ function startLesson(lv, i) {
     html(`<div class="play"><div class="playhead"><button class="btn ghost" onclick="go('path')">${BACK()} ${t('Esci')}</button><b>${title()}</b><span></span></div>
       <div class="card"><h2 dir="ltr">${R.icon} ${esc(R.title)} ${sayBtn(R.en)}</h2><p class="muted">${t('Leggi con calma. Tocca una frase per ascoltarla.')}</p>
       ${readHtml()}
-      <button class="trbtn" style="margin-top:10px" onclick="this.nextElementSibling.hidden=false;this.remove()">🌐 ${t('Traduci')}</button><div class="tr" hidden dir="auto">${esc(lang() === 'fa' ? R.fa : R.it)}</div></div>
+      <button class="trbtn" style="margin-top:10px" onclick="this.nextElementSibling.hidden=false;this.remove()">🌐 ${t('Traduci')}</button><div class="tr" hidden dir="auto">${esc(tr2(R))}</div></div>
       <div style="text-align:center;margin-bottom:20px"><button class="btn primary lg" id="go">${t('Rispondi alle domande')} ▶️</button></div></div>`);
     bindRead(); $('#go').onclick = next;
   };
@@ -1180,7 +1195,7 @@ function startLesson(lv, i) {
     draw();
   };
   // --- dal B1: la parola nuova si incontra nella frase. Provare a indovinarla non toglie stelle ---
-  const sents = L.ctx ? ctxOnce(L.ctx).map(c => ({ key: c.w.key, type: 'p', lv, en: ctxPlain(c), it: c.it, fa: c.fa })) : items;
+  const sents = L.ctx ? ctxOnce(L.ctx).map(c => ({ key: c.w.key, type: 'p', lv, en: ctxPlain(c), it: c.it, fa: c.fa, of: c })) : items;
   const meet = () => {
     let k = 0;
     const draw = () => {
@@ -1463,19 +1478,19 @@ const MOTTOS = ['Pochi minuti al giorno fanno la differenza.', 'Ogni parola di o
 // ================= profili =================
 VIEWS.profiles = () => {
   P = null; topbar();
-  const list = store.list(); const fa = UI_LANG === 'fa';
+  const list = store.list();
   html(`<div class="welcome"><h1><img class="logo" src="icon-192.png" alt=""> <span dir="ltr">English Together</span></h1><div class="appver">${versionLabel()}</div></div>
     <div class="langpick"><span class="muted">🌍</span>
-      <button class="${!fa ? 'on' : ''}" onclick="setUiLang('it')">Italiano</button>
-      <button class="${fa ? 'on' : ''}" onclick="setUiLang('fa')" dir="rtl">فارسی</button></div>
+      <div class="langgrid">${Object.keys(LANG_NAMES).map(l => `<button class="${UI_LANG === l ? 'on' : ''}" onclick="setUiLang('${l}')" dir="${l === 'fa' ? 'rtl' : 'ltr'}" lang="${l}">${LANG_NAMES[l]}</button>`).join('')}</div></div>
     <p class="muted" style="text-align:center;margin:6px 0 22px">${list.length ? t('Chi sta imparando oggi?') : t('Scegli la lingua e crea il tuo profilo per iniziare.')}</p>
-    <div class="profiles">${list.map(p => `<div class="card pcard tile" onclick="login('${p.id}')"><div class="av">${p.avatar}</div><h2 dir="auto">${esc(p.name)}</h2><span class="muted">${p.lang === 'fa' ? 'فارسی' : 'Italiano'}</span></div>`).join('')}
-    <div class="card pcard tile" onclick="go('createName')"><div class="av">➕</div><h2>${t('Nuovo profilo')}</h2><span class="muted">${fa ? 'فارسی' : 'Italiano'}</span></div></div>
+    <div class="profiles">${list.map(p => `<div class="card pcard tile" onclick="login('${p.id}')"><div class="av">${p.avatar}</div><h2 dir="auto">${esc(p.name)}</h2><span class="muted">${LANG_NAMES[p.lang] || LANG_NAMES.it}</span></div>`).join('')}
+    <div class="card pcard tile" onclick="go('createName')"><div class="av">➕</div><h2>${t('Nuovo profilo')}</h2><span class="muted">${LANG_NAMES[UI_LANG] || LANG_NAMES.it}</span></div></div>
     <p class="muted" style="text-align:center;margin-top:20px"><button class="btn ghost sm" onclick="importBackup()">📂 ${t('Ripristina un backup')}</button></p>`);
 };
-function setUiLang(l) { UI_LANG = l; localStorage.setItem('et_ui', l); go('profiles'); }
+function setUiLang(l) { loadLang(l).then(() => { UI_LANG = l; localStorage.setItem('et_ui', l); go('profiles'); }); }
 function login(id) {
   const p = store.load(id); if (!p) return toast(t('Profilo non trovato'));
+  if (!langReady(p.lang)) return loadLang(p.lang).then(() => login(id));
   P = Object.assign(newProfile('', ''), p); loadMine();
   if (P.lastExport === undefined) P.lastExport = Date.now(); // profili creati prima di questa versione
   const d = today(); P.newLog = { [d]: P.newLog?.[d] || 0 };
@@ -1861,10 +1876,10 @@ const SYN = [['look after', 'take care of', 'deal with'], ['convince', 'persuade
   ['assume', 'take for granted'], ['lose', 'miss'], ['wrong', 'mistake'], ['bring', 'take', 'carry'], ['remember', 'remind'], ['handle', 'manage', 'deal with'],
   ['bother', 'annoying'], ['eager', 'willing'], ['skeptical', 'wary of'], ['moreover', 'however', 'whereas'], ['tired', 'tired of', 'bored'], ['upset', 'angry', 'disappointed']];
 const senses = s => (s || '').toLowerCase().split(/[,/;()]+/).map(x => x.trim()).filter(x => x.length > 2);
-const sensesOf = (x, f) => (x._s || (x._s = {}))[f] || (x._s[f] = senses(x[f]));
+const sensesOf = (x, f) => (x._s || (x._s = {}))[f] || (x._s[f] = senses(LANGS[f] ? tr2(x) : x[f]));
 function similar(a, b) {
   if (SYN.some(g => g.includes(a.en) && g.includes(b.en))) return true;
-  return ['it', 'fa'].some(f => { const sa = sensesOf(a, f); return sensesOf(b, f).some(x => sa.includes(x)); });
+  return ['it', 'fa', ...(LANGS[lang()] ? [lang()] : [])].some(f => { const sa = sensesOf(a, f); return sensesOf(b, f).some(x => sa.includes(x)); });
 }
 function distract(item, field, n = 3) { // field: 'en' oppure 'm' (traduzione)
   const src = item.type === 'w' ? WORDS : PHRASES; const seen = new Set([val(item, field)]); const out = [];
@@ -2423,7 +2438,7 @@ function playStory(id, onEnd) {
     const st = s.steps[k]; const opts = shuffle([st.ok, ...st.no]); let miss = false, done = false; SAY.length = 0;
     html(`<div class="play">${playHead(s.icon + ' ' + t(s.title), k + 1, s.steps.length, onEnd ? 'path' : 'stories')}
       <div class="chat" id="chat">${log.join('')}<div class="bubble npc"><div dir="ltr">${esc(st.npc)} ${sayBtn(st.npc)}</div>
-        <button class="trbtn" onclick="this.nextElementSibling.hidden=false;this.remove()">🌐 ${t('Traduci')}</button><div class="tr" hidden dir="auto">${esc(lang() === 'fa' ? st.fa : st.it)}</div></div></div>
+        <button class="trbtn" onclick="this.nextElementSibling.hidden=false;this.remove()">🌐 ${t('Traduci')}</button><div class="tr" hidden dir="auto">${esc(tr2(st))}</div></div></div>
       <div class="qsub" style="margin:12px 0 8px">${t('Cosa rispondi?')}</div>
       ${optsHtml(opts, true)}<div class="feedback" id="fb"></div></div>`);
     speak(st.npc);
@@ -2550,7 +2565,7 @@ VIEWS.verbs = () => {
     <button class="btn primary lg" onclick="verbsGame()">▶️ ${t('Allenati')}</button></div>
     ${LEVELS.map((L, i) => { const vs = IRREGULAR.filter(v => v.lv === i); if (!vs.length) return '';
       return `<div class="card"><h2 style="color:${L.color}">${i > lv ? '🔒 ' : ''}${L.code} · ${lvName(i)}</h2><table class="gtable vtable"><thead><tr><th>${t('Base')}</th><th>${t('Passato')}</th><th>${t('Participio')}</th><th>${t('Significato')}</th></tr></thead><tbody>
-        ${vs.map(v => `<tr><td dir="ltr"><b>${v.base}</b></td><td dir="ltr">${v.past}</td><td dir="ltr">${v.pp}</td><td dir="auto">${esc(lang() === 'fa' ? v.fa : v.it)} ${sayBtn(`${v.base}, ${v.past.replace('/', ' or ')}, ${v.pp.replace('/', ' or ')}`)}</td></tr>`).join('')}</tbody></table></div>`; }).join('')}`);
+        ${vs.map(v => `<tr><td dir="ltr"><b>${v.base}</b></td><td dir="ltr">${v.past}</td><td dir="ltr">${v.pp}</td><td dir="auto">${esc(tr2(v))} ${sayBtn(`${v.base}, ${v.past.replace('/', ' or ')}, ${v.pp.replace('/', ' or ')}`)}</td></tr>`).join('')}</tbody></table></div>`; }).join('')}`);
 };
 function verbsGame() {
   clearTimers(); currentView = 'games'; topbar(); window.scrollTo(0, 0);
@@ -2563,7 +2578,7 @@ function verbsGame() {
     const all = `${v.base}, ${v.past.replace('/', ' or ')}, ${v.pp.replace('/', ' or ')}`;
     html(`<div class="play">${playHead('🏋️ ' + t('Verbi irregolari'), i + 1, items.length)}
       <div class="card qcard"><div class="qsub">${t('Scrivi il passato e il participio')}</div>
-      <div class="qprompt">${E(v.base)} ${sayBtn(v.base)}</div><div class="muted" dir="auto">${esc(lang() === 'fa' ? v.fa : v.it)}</div>
+      <div class="qprompt">${E(v.base)} ${sayBtn(v.base)}</div><div class="muted" dir="auto">${esc(tr2(v))}</div>
       <div class="vgrid" dir="ltr"><label>${t('Passato')}<input class="spell-in" id="v1" autocomplete="off" spellcheck="false"></label><label>${t('Participio')}<input class="spell-in" id="v2" autocomplete="off" spellcheck="false"></label></div>
       <div class="feedback" id="fb"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn primary" id="go">${t('Controlla')}</button></div></div></div>`);
     $('#v1').focus();
@@ -2586,7 +2601,7 @@ function verbsGame() {
 // ================= errori tipici (italiani o iraniani, secondo la lingua del profilo) =================
 function errorsGame() {
   clearTimers(); currentView = 'games'; topbar(); window.scrollTo(0, 0);
-  const src = PITFALLS[lang() === 'fa' ? 'fa' : 'it'].map(l => { const [ok, ko, why] = l.split('|'); return { ok, ko, why }; });
+  const src = (LANGS[lang()]?.pit.map(l => l.split('|').map((x, i) => VARIANT === 'us' && i < 2 ? toUS(x, true) : x).join('|')) || PITFALLS[lang() === 'fa' ? 'fa' : 'it']).map(l => { const [ok, ko, why] = l.split('|'); return { ok, ko, why }; });
   const S = { ok: 0, n: 0, wrong: [] };
   const qs = shuffle(src).slice(0, 10).map(x => ({ sub: '🚧 ' + t('Quale frase è giusta?'), prompt: '🤔', opts: [x.ok, x.ko], right: x.ok, full: `<b class="gok">${esc(x.ok)}</b> <s class="muted">${esc(x.ko)}</s>`, sayFull: x.ok, why: { it: x.why, fa: x.why } }));
   qRun({ qs, S, head: (k, n) => playHead('🚧 ' + t('Errori tipici'), k, n), onDone: () => {
@@ -2658,12 +2673,12 @@ VIEWS.talk = () => {
     <h1>🗣️ ${t('Dialoghi')}</h1><p class="muted" style="margin-bottom:16px">${t('Ti dico cosa dire e tu rispondi in inglese, scrivendo o con il microfono. Non serve la frase perfetta: conta che si capisca.')}</p>
     <div class="grid3">${DIALOGS.map(s => { const L = LEVELS[s.lv]; const b = P.best['talk_' + s.id];
       return `<div class="card tile" onclick="playDialog('${s.id}')"><div class="spread"><span class="ic">${s.icon}</span><span class="tag" style="background:${L.color}22;color:${L.color}">${L.code}</span></div>
-        <h2 dir="auto">${esc(lang() === 'fa' ? s.fa : s.it)}</h2><p class="muted">${t('{n} battute', { n: s.steps.length })}</p>${b != null ? `<div class="best">⭐ ${b}/${s.steps.length}</div>` : ''}</div>`; }).join('')}</div>`);
+        <h2 dir="auto">${esc(tr2(s))}</h2><p class="muted">${t('{n} battute', { n: s.steps.length })}</p>${b != null ? `<div class="best">⭐ ${b}/${s.steps.length}</div>` : ''}</div>`; }).join('')}</div>`);
 };
 function playDialog(id, onEnd) {
   clearTimers(); currentView = 'games'; topbar(); window.scrollTo(0, 0);
   const s = DIALOGS.find(x => x.id === id); let k = 0, ok = 0; const log = [], wrong = [];
-  const title = s.icon + ' ' + (lang() === 'fa' ? s.fa : s.it);
+  const title = s.icon + ' ' + (tr2(s));
   const draw = () => {
     if (k >= s.steps.length) {
       const n = s.steps.length; if (!DUEL_PLAY) { const prev = P.best['talk_' + s.id]; if (prev == null || ok > prev) P.best['talk_' + s.id] = ok; }
@@ -3001,11 +3016,11 @@ function plantCard(d) {
 
 // ================= frase dolce del giorno =================
 function sweetOfDay() { let h = 11; for (const c of today()) h = (h * 33 + c.charCodeAt(0)) >>> 0; return SWEET[h % SWEET.length]; }
-const sweetTr = en => { const s = SWEET.find(x => x.en === en); return s ? (lang() === 'fa' ? s.fa : s.it) : ''; };
+const sweetTr = en => { const s = SWEET.find(x => x.en === en); return s ? (tr2(s)) : ''; };
 function sweetCard(d) {
   const s = sweetOfDay(), sent = P.sweet && P.sweet.en === s.en && dstr(P.sweet.at) === today(), got = d?.sweet;
   return `<div class="card sweet"><h2>💌 ${t('Frase dolce del giorno')}</h2>
-    <div class="sweet-en" dir="ltr">${esc(s.en)} ${sayBtn(s.en)}</div><div class="muted" dir="auto">${esc(lang() === 'fa' ? s.fa : s.it)}</div>
+    <div class="sweet-en" dir="ltr">${esc(s.en)} ${sayBtn(s.en)}</div><div class="muted" dir="auto">${esc(tr2(s))}</div>
     <div class="row" style="margin-top:12px">${sent ? `<span class="mile done">✓ ${t('Mandata a {n}', { n: esc(d.name) })}</span>` : `<button class="btn primary" onclick="sendSweet()">💌 ${t('Mandala a {n}', { n: esc(d.name) })}</button>`}</div>
     ${got ? `<div class="bubble npc big" style="margin-top:14px"><div class="muted" style="font-size:.8rem">${d.avatar} ${t('{n} ti ha mandato', { n: esc(d.name) })} · ${fmtDate(got.at)}</div>
       <div dir="ltr" style="font-size:1.1rem">💕 ${esc(got.en)} ${sayBtn(got.en)}</div><div class="muted" dir="auto">${esc(sweetTr(got.en))}</div></div>` : ''}</div>`;
@@ -3585,7 +3600,7 @@ VIEWS.partner = fid => {
   const tl = duelTally();
   html(`<div class="playhead"><button class="btn ghost" onclick="go('${fid ? 'friends' : 'couple'}')">${BACK()} ${fid ? t('Amici') : t('Partner')}</button><span class="muted">${P.partner?.local && !fid ? '' : t('Aggiornato il {d}', { d: fmtDate(d.at) })}</span></div>
     <div class="card" style="text-align:center"><div style="font-size:3.4rem">${d.avatar}</div><h1 dir="auto">${esc(d.name)}</h1>
-      <div class="kv"><span>${LEVELS[d.level].code} · ${lvName(d.level)}</span><span>${d.lang === 'fa' ? 'فارسی' : 'Italiano'}</span></div>
+      <div class="kv"><span>${LEVELS[d.level].code} · ${lvName(d.level)}</span><span>${LANG_NAMES[d.lang] || LANG_NAMES.it}</span></div>
       ${old ? `<p class="muted" style="margin-top:8px">${t("Questo file viene da una versione vecchia dell'app: chiedi al partner di aggiornarla e di rimandarti il file per vedere tutti i dettagli.")}</p>` : ''}
       ${age >= 48 && !P.partner?.local ? `<p class="muted">${t('chiedigli di sincronizzare!')}</p>` : ''}</div>
     <div class="grid3" style="margin-bottom:16px">
@@ -3671,7 +3686,7 @@ VIEWS.settings = () => {
     <div class="card"><h2>👤 ${t('Profilo')}</h2><div class="setgrid">
       <div><b>${t('Nome e avatar')}</b><div class="row" style="margin-top:6px"><input class="txt" id="nm" dir="auto" value="${esc(P.name)}" maxlength="20"><button class="btn" id="svn">${t('Salva')}</button></div>
         <div class="row" style="margin-top:10px;align-items:center"><span class="curav">${P.avatar}</span><button class="btn" onclick="pickAvatar()">🎭 ${t('Cambia avatar')}</button></div></div>
-      <div><b>🌍 ${t('Lingua')}</b><br>${seg(['it', 'fa'], P.lang, 'setLang', v => v === 'fa' ? 'فارسی' : 'Italiano')}</div>
+      <div><b>🌍 ${t('Lingua')}</b><br>${seg(Object.keys(LANG_NAMES), P.lang, 'setLang', v => LANG_NAMES[v])}</div>
       <div><b>🔁 ${t('Cambia utente')}</b><p class="muted">${t('Solo se usate l\'app in più persone sullo stesso telefono o computer: ognuno ha il suo profilo.')}</p><button class="btn" style="margin-top:6px" onclick="go('profiles')">🔁 ${t('Cambia utente')}</button></div>
     </div></div>
     <div class="card"><h2>📚 ${t('Studio')}</h2><div class="setgrid">
@@ -3709,8 +3724,8 @@ VIEWS.settings = () => {
   $('#svn').onclick = () => { const n = $('#nm').value.trim(); if (n) { P.name = n; save(); toast(t('Salvato')); stay(); } };
 
 };
-const APP_VERSION = '1.17.0', APP_DATE = '2026-12-17'; // aggiornati da build_telefono.py
-const versionLabel = () => `v${APP_VERSION} · ${new Date(APP_DATE + 'T12:00').toLocaleDateString(lang() === 'fa' ? 'fa-IR' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+const APP_VERSION = '1.18.0', APP_DATE = '2026-12-18'; // aggiornati da build_telefono.py
+const versionLabel = () => `v${APP_VERSION} · ${new Date(APP_DATE + 'T12:00').toLocaleDateString(LOCALE(), { day: 'numeric', month: 'short', year: 'numeric' })}`;
 const APP_URL = 'https://michelexh1.github.io/English-Together1/';
 const appLink = () => location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, '') : APP_URL;
 function shareApp() {
@@ -3740,7 +3755,7 @@ function resetProfile() {
   };
 }
 
-function setLang(l) { P.lang = l; UI_LANG = l; localStorage.setItem('et_ui', l); save(); stay(); }
+function setLang(l) { loadLang(l).then(() => { P.lang = l; UI_LANG = l; localStorage.setItem('et_ui', l); save(); stay(); }); }
 function setGoal(v) { P.goal = v; save(); stay(); }
 function setNew(v) { P.newPerDay = v; save(); stay(); }
 function setVoice(v) { P.voice = v; save(); stay(); }
@@ -3816,7 +3831,7 @@ async function showUpdate() {
   if (document.querySelector('.updbar')) return;
   let info = null; try { info = await (await fetch('version.json?' + Date.now(), { cache: 'no-store' })).json(); } catch (e) { }
   if (info && info.v === APP_VERSION) return; // stessa versione: niente da dire
-  const fa = lang() === 'fa', notes = info?.notes?.[fa ? 'fa' : 'it'];
+  const fa = lang() === 'fa', notes = info?.notes?.[lang()] || info?.notes?.it;
   const bar = document.createElement('div'); bar.className = 'updbar card'; bar.dir = fa ? 'rtl' : 'ltr';
   bar.innerHTML = `<div class="updtxt"><b>✨ ${t('È pronta la versione nuova')}${info?.v ? ` <span dir="ltr">(v${esc(info.v)})</span>` : ''}</b>${notes ? `<p class="muted">${t('Novità')}: ${esc(notes)}</p>` : ''}</div>
     <div class="row"><button class="btn primary" id="updgo">🔄 ${t('Aggiorna ora')}</button><button class="btn ghost" id="updno">${t('Più tardi')}</button></div>`;
@@ -3824,12 +3839,12 @@ async function showUpdate() {
   bar.querySelector('#updgo').onclick = () => location.reload();
   bar.querySelector('#updno').onclick = () => bar.remove();
 }
-(function start() {
+function start() {
   const list = store.list(); const last = localStorage.getItem('et_last');
   if (list.length === 1) return login(list[0].id);
   if (list.length > 1 && last && list.find(x => x.id === last) && sessionStorage.getItem('et_session')) return login(last);
   sessionStorage.setItem('et_session', '1');
   go('profiles');
-})();
-checkShared();
-installGate();
+}
+const boot = () => { start(); checkShared(); installGate(); };
+if (langReady(UI_LANG)) boot(); else loadLang(UI_LANG).then(boot); // prima la lingua, poi la prima schermata

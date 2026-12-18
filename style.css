@@ -244,6 +244,8 @@ input.txt:focus, select.txt:focus { outline: 2px solid var(--brand); outline-off
 [dir="rtl"] .qsub { letter-spacing: 0; text-transform: none; }
 [dir="rtl"] .tag { letter-spacing: 0; }
 .langpick { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.langgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .langgrid { grid-template-columns: repeat(4, auto); } }
 .langpick button { border: 2px solid var(--line); background: var(--card); font: inherit; font-weight: 700; font-size: 1.1rem; padding: 10px 26px; border-radius: 14px; cursor: pointer; }
 @media (hover: hover) { .langpick button:hover { border-color: var(--brand); } }
 .langpick button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -425,6 +427,7 @@ html.dark .story { background: linear-gradient(180deg, #3a1428, var(--card) 60%)
   .vgrid { grid-template-columns: 1fr; }
   .gtable { font-size: .86rem; }
   .gtable th { white-space: normal; }
+  .vtable th, .vtable td { padding: 9px 4px; }
   .plant-card { flex-direction: column; text-align: center; }
   .cert-in { padding: 22px 14px; }
   .cert h1 { font-size: 2rem; }
