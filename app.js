@@ -670,8 +670,9 @@ function spoken(s, v) {
   if (sapi) for (const [re, r] of SAPI_TEXT[vr]) s = s.replace(re, r);
   return s;
 }
+let UTT_WAIT = false, TALK = 0; // c'è una lettura che sta per partire; frasi ancora da finire di leggere
 let UTT = 0; // numero dell'ultima lettura chiesta: quelle vecchie non parlano più
-function hush() { UTT++; if (window.speechSynthesis) speechSynthesis.cancel(); }
+function hush() { UTT++; UTT_WAIT = false; TALK = 0; if (window.speechSynthesis) speechSynthesis.cancel(); }
 function utter(s, rate) {
   const mk = (p, v) => { const u = new SpeechSynthesisUtterance(spoken(p, v)); u.lang = (v?.lang || recLang()).replace('_', '-'); if (v) u.voice = v; u.rate = effRate(rate, v); u.pitch = 1; u.volume = voiceVol(); return u; };
   const busy = speechSynthesis.speaking || speechSynthesis.pending; hush(); const me = UTT;
@@ -685,10 +686,11 @@ function utter(s, rate) {
       if (me !== UTT || e.error === 'interrupted' || e.error === 'canceled') return;
       NET_BAD = true; VOICE_HELD = ''; EN_VOICE = EN_LOCAL; speechSynthesis.cancel(); from(n + j, EN_LOCAL);
     };
+    const over = () => { if (me === UTT) TALK--; }; u.addEventListener('end', over); u.addEventListener('error', over); TALK++;
     speechSynthesis.speak(u);
   });
   // se stava già parlando, un attimo di pausa: altrimenti sul telefono si mangia l'inizio della parola
-  if (busy) setTimeout(() => { if (me === UTT) from(0, EN_VOICE); }, 90); else from(0, EN_VOICE);
+  if (busy) { UTT_WAIT = true; setTimeout(() => { if (me === UTT) { UTT_WAIT = false; from(0, EN_VOICE); } }, 90); } else from(0, EN_VOICE);
 }
 // se l'app va in secondo piano la voce si ferma (e su Android non resta bloccata quando torni)
 document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); });
@@ -720,6 +722,12 @@ const sayBtn = s => window.speechSynthesis ? `<button class="say" title="${t('As
 let timers = [];
 function clearTimers() { if (window.CUR_REC) { try { CUR_REC.abort(); } catch { } CUR_REC = null; } timers.forEach(x => { clearInterval(x); clearTimeout(x); }); timers = []; document.onkeydown = null; }
 const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+// come later, ma non passa avanti mentre la voce sta leggendo (al massimo aspetta altri 12 secondi, se la voce si blocca)
+const afterVoice = (fn, ms) => {
+  const end = Date.now() + ms + 12000, talking = () => window.speechSynthesis && !document.hidden && (UTT_WAIT || TALK > 0 && (speechSynthesis.speaking || speechSynthesis.pending));
+  const go = () => { if (talking() && Date.now() < end) { quiet = false; return later(go, 120); } if (!quiet) { quiet = true; return later(go, 350); } if (talking()) hush(); fn(); }; let quiet = true;
+  later(go, ms);
+};
 function toast(msg) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; $('#toasts').appendChild(d); setTimeout(() => d.remove(), 3200); }
 function confetti() {
   const em = ['🎉', '✨', '⭐', '💜', '🎊', '💛'];
@@ -1311,7 +1319,7 @@ function startLesson(lv, i) {
         b[j].classList.add(right ? 'right' : 'wrong'); if (!right) b[opts.indexOf(x.en)].classList.add('right');
         if (right) { S.ok++; later(() => offerRev(x.key), 0); addXP(3); sfx('ok'); } else { S.wrong.push(pair('🎧 ' + E(x.en), M(mean(x)))); markWeak(x.key); sfx('ko'); }
         $('#fb').innerHTML = M(mean(x));
-        later(() => { k++; draw(); }, right ? 900 : 1800);
+        afterVoice(() => { k++; draw(); }, right ? 900 : 1800);
       };
       $$('.opt').forEach(b => b.onclick = () => pick(+b.dataset.j));
       document.onkeydown = e => { const n = +e.key; if (n >= 1 && n <= opts.length) pick(n - 1); };
@@ -1432,6 +1440,7 @@ function startLesson(lv, i) {
         checked = true; S.n++; const ok = placed.map(j => tokens[j]).join(' ') === r[2];
         if (ok) { S.ok++; $('#sl').classList.add('ok'); $('#fb').className = 'feedback ok'; $('#fb').textContent = '✓ ' + t('Perfetto!'); addXP(4); sfx('ok'); }
         else { $('#sl').classList.add('ko'); $('#fb').className = 'feedback ko'; $('#fb').innerHTML = '✗ ' + t('Era: {w}', { w: E(r[2]) }); S.wrong.push(`<span dir="ltr">${esc(r[2])}</span> <span class="muted">(${esc(gForm(r[1]))})</span>`); sfx('ko'); }
+        const tx = TB_TX.get(r); if (tx) $('#fb').insertAdjacentHTML('beforeend', `<div class="muted" style="margin-top:6px">${M(tx[lang()] || tx.it)}</div>`);
         speak(r[2]); $('#go').textContent = t('Avanti'); $('#go').disabled = false;
       };
       render();
@@ -1603,7 +1612,7 @@ function placement(back = 'levelchoice') {
       if (done) return; done = true;
       res.push({ lv, ok, skill: q.skill, q: q.q, a: shown, why: q.why });
       sfx(ok ? 'ok' : 'ko');
-      later(() => { i++; draw(); }, ok ? 700 : 1600);
+      afterVoice(() => { i++; draw(); }, ok ? 700 : 1600);
     };
     if (typed) {
       const inp = $('#si'); inp.focus();
@@ -1940,7 +1949,7 @@ function runQuiz(cfg) {
       if (right) { S.ok++; S.combo++; if (!cfg.noXP) addXP(cfg.xpPer || 5); } else { S.wrong.push(q); S.combo = 0; }
       sfx(right ? 'ok' : 'ko');
       if (q.sayAfter) speak(q.sayAfter);
-      later(() => { S.i++; draw(); }, right ? (q.sayAfter ? 1400 : 650) : 1800);
+      afterVoice(() => { S.i++; draw(); }, right ? (q.sayAfter ? 1400 : 650) : 1800);
     };
     $$('.opt').forEach(b => b.onclick = () => answer(+b.dataset.j));
     document.onkeydown = e => { const n = +e.key; if (n >= 1 && n <= opts.length) answer(n - 1); };
@@ -1979,7 +1988,7 @@ function fillGame() {
 // --- abbinamenti (anche a gruppi, per la sfida da 30 parole) ---
 function matchRun({ items, title, back = 'games', limit = 0, onFinish }) { // limit: millisecondi massimi (0 = nessuno)
   const rounds = []; for (let i = 0; i < items.length; i += 6) rounds.push(items.slice(i, i + 6));
-  let r = 0, errors = 0, got = 0; const t0 = Date.now(); let finished = false;
+  let r = 0, errors = 0, got = 0, t0 = Date.now(), finished = false;
   const clockTxt = () => limit ? '⏳ ' + Math.max(0, Math.ceil((limit - (Date.now() - t0)) / 1000)) + ' s' : Math.floor((Date.now() - t0) / 1000) + ' s';
   const clock = () => {
     const c = $('#clock'); if (c) c.textContent = clockTxt();
@@ -2000,8 +2009,8 @@ function matchRun({ items, title, back = 'games', limit = 0, onFinish }) { // li
         markGood(b.dataset.k); done++; got++; sel = null;
         if (done === set.length) {
           r++;
-          if (r < rounds.length) { sfx('win'); later(board, 350); }
-          else { finished = true; sfx('win'); const ms = Date.now() - t0; later(() => { clearTimers(); onFinish(ms, errors, got, false); }, 450); }
+          if (r < rounds.length) { sfx('win'); const w = Date.now(); (limit ? later : afterVoice)(() => { t0 += Math.max(0, Date.now() - w - 350); board(); }, 350); } // nelle gare a tempo non si aspetta la voce; altrove l'attesa non conta
+          else { finished = true; sfx('win'); const ms = Date.now() - t0; afterVoice(() => { clearTimers(); onFinish(ms, errors, got, false); }, 450); }
         } else sfx('ok');
       } else {
         errors++; sfx('ko'); const a = sel; markWeak(a.dataset.s === 'L' ? a.dataset.k : b.dataset.k);
@@ -2447,7 +2456,7 @@ function playStory(id, onEnd) {
       if (opts[j] === st.ok) {
         done = true; b.classList.add('right'); sfx('ok'); if (!miss) first++;
         log.push(`<div class="bubble npc"><div dir="ltr">${esc(st.npc)}</div></div><div class="bubble me" dir="ltr">${esc(st.ok)}</div>`);
-        $$('.opt').forEach(x => x.disabled = true); speak(st.ok); later(() => { k++; draw(); }, 1400);
+        $$('.opt').forEach(x => x.disabled = true); speak(st.ok); afterVoice(() => { k++; draw(); }, 1400);
       } else { miss = true; b.classList.add('wrong'); b.disabled = true; sfx('ko'); $('#fb').className = 'feedback ko'; $('#fb').textContent = t('Non ha molto senso qui: riprova!'); }
     };
     $$('.opt').forEach(b => b.onclick = () => pick(+b.dataset.j));
@@ -2483,7 +2492,7 @@ function qRun({ qs, head, S, onDone }) {
         S.ok++; addXP(4); sfx('ok');
         $('#fb').innerHTML = `<div class="gwhy ok"><b>✓ ${t('Giusto!')}</b>${q.why ? `<div dir="auto">${esc(gTx(q.why))}</div>` : ''}</div>`;
         if (q.sayFull) speak(q.sayFull);
-        later(go2, q.why ? 1800 : 900);
+        afterVoice(go2, q.why ? 1800 : 900);
       } else {
         sfx('ko'); S.wrong.push(`<span dir="ltr">${full}</span>${q.why ? `<div class="muted" dir="auto">💡 ${esc(gTx(q.why))}</div>` : ''}`);
         $('#fb').innerHTML = `<div class="gwhy ko">${q.why ? `<b>💡 ${t('Perché?')}</b><div dir="auto">${esc(gTx(q.why))}</div>` : ''}<div dir="ltr" style="margin-top:8px">✓ ${full} ${q.sayFull ? sayBtn(q.sayFull) : ''}</div>
@@ -3724,7 +3733,7 @@ VIEWS.settings = () => {
   $('#svn').onclick = () => { const n = $('#nm').value.trim(); if (n) { P.name = n; save(); toast(t('Salvato')); stay(); } };
 
 };
-const APP_VERSION = '1.18.0', APP_DATE = '2026-12-18'; // aggiornati da build_telefono.py
+const APP_VERSION = '1.18.1', APP_DATE = '2026-12-19'; // aggiornati da build_telefono.py
 const versionLabel = () => `v${APP_VERSION} · ${new Date(APP_DATE + 'T12:00').toLocaleDateString(LOCALE(), { day: 'numeric', month: 'short', year: 'numeric' })}`;
 const APP_URL = 'https://michelexh1.github.io/English-Together1/';
 const appLink = () => location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, '') : APP_URL;

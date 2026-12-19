@@ -1351,3 +1351,360 @@ GRAMMAR_SRC.trim().split('\n').forEach(line => {
   else if (k === 'T') g.tb.push(f);
   else if (k === 'Q') g.qs.push({ q: f[0], opts: f[1][0] === '=' ? null : f[1].split(';'), ans: f[1][0] === '=' ? f[1].slice(1).split('/') : null, why: { it: f[2], fa: f[3] } });
 });
+// traduzione delle frasi d'esempio delle tabelle (inglese|italiano|farsi|spagnolo|francese): si vede dopo aver costruito la frase
+const TB_TX = new Map(), TB_TX_SRC = `
+I am happy.|Sono felice.|من خوشحالم.|Estoy feliz.|Je suis content(e).
+We are fine.|Stiamo bene.|ما خوبیم.|Estamos bien.|Nous allons bien.
+She is sad.|Lei è triste.|او غمگین است.|Ella está triste.|Elle est triste.
+We work in Spain.|Lavoriamo in Spagna.|ما در اسپانیا کار می‌کنیم.|Trabajamos en España.|Nous travaillons en Espagne.
+She works in Spain.|Lei lavora in Spagna.|او در اسپانیا کار می‌کند.|Ella trabaja en España.|Elle travaille en Espagne.
+He studies in Rome.|Lui studia a Roma.|او در رم درس می‌خواند.|Él estudia en Roma.|Il étudie à Rome.
+She can play football.|Lei sa giocare a calcio.|او می‌تواند فوتبال بازی کند.|Ella sabe jugar al fútbol.|Elle sait jouer au football.
+There is a garden.|C'è un giardino.|یک باغ هست.|Hay un jardín.|Il y a un jardin.
+There are three rooms.|Ci sono tre stanze.|سه اتاق هست.|Hay tres habitaciones.|Il y a trois pièces.
+There is an orange wall.|C'è un muro arancione.|یک دیوار نارنجی هست.|Hay una pared naranja.|Il y a un mur orange.
+I'm working now.|Adesso sto lavorando.|من الان دارم کار می‌کنم.|Ahora estoy trabajando.|Je suis en train de travailler.
+They are sitting on the sofa.|Sono seduti sul divano.|آن‌ها روی مبل نشسته‌اند.|Están sentados en el sofá.|Ils sont assis sur le canapé.
+She is wearing a hat.|Lei porta un cappello.|او کلاه به سر دارد.|Ella lleva un sombrero.|Elle porte un chapeau.
+I was tired yesterday.|Ieri ero stanco.|دیروز خسته بودم.|Ayer estaba cansado.|Hier, j'étais fatigué.
+We were at home last night.|Ieri sera eravamo a casa.|دیشب خانه بودیم.|Anoche estábamos en casa.|Hier soir, nous étions à la maison.
+There were ten people.|C'erano dieci persone.|ده نفر بودند.|Había diez personas.|Il y avait dix personnes.
+She worked yesterday.|Ieri lei ha lavorato.|او دیروز کار کرد.|Ella trabajó ayer.|Elle a travaillé hier.
+We lived in Rome.|Abitavamo a Roma.|ما در رم زندگی می‌کردیم.|Vivíamos en Roma.|Nous habitions à Rome.
+He studied English.|Lui ha studiato inglese.|او انگلیسی خواند.|Él estudió inglés.|Il a étudié l'anglais.
+The car stopped.|La macchina si è fermata.|ماشین ایستاد.|El coche se paró.|La voiture s'est arrêtée.
+I'm going to study tonight.|Stasera studierò.|امشب می‌خواهم درس بخوانم.|Esta noche voy a estudiar.|Ce soir, je vais étudier.
+They're going to buy a house.|Compreranno una casa.|آن‌ها می‌خواهند یک خانه بخرند.|Van a comprar una casa.|Ils vont acheter une maison.
+She's going to call you later.|Lei ti chiamerà più tardi.|او بعداً به تو زنگ می‌زند.|Ella te va a llamar más tarde.|Elle va t'appeler plus tard.
+There are some eggs.|Ci sono delle uova.|چند تا تخم‌مرغ هست.|Hay algunos huevos.|Il y a des œufs.
+There isn't any milk.|Non c'è latte.|هیچ شیری نیست.|No hay leche.|Il n'y a pas de lait.
+Are there any apples?|Ci sono delle mele?|سیب هست؟|¿Hay manzanas?|Est-ce qu'il y a des pommes ?
+She has visited ten countries.|Lei ha visitato dieci paesi.|او از ده کشور دیدن کرده است.|Ella ha visitado diez países.|Elle a visité dix pays.
+I haven't seen this film.|Non ho visto questo film.|من این فیلم را ندیده‌ام.|No he visto esta película.|Je n'ai pas vu ce film.
+Have you ever been to Iran?|Sei mai stato in Iran?|تا حالا ایران رفته‌ای؟|¿Has estado alguna vez en Irán?|Es-tu déjà allé en Iran ?
+I've lived here for two years.|Abito qui da due anni.|دو سال است که اینجا زندگی می‌کنم.|Vivo aquí desde hace dos años.|J'habite ici depuis deux ans.
+She's been ill since Monday.|Lei è malata da lunedì.|او از دوشنبه مریض است.|Ella está enferma desde el lunes.|Elle est malade depuis lundi.
+How long have you known him?|Da quanto tempo lo conosci?|چند وقت است که او را می‌شناسی؟|¿Cuánto hace que lo conoces?|Depuis combien de temps le connais-tu ?
+I was sleeping at midnight.|A mezzanotte stavo dormendo.|نیمه‌شب خواب بودم.|A medianoche estaba durmiendo.|À minuit, je dormais.
+She wasn't listening.|Lei non stava ascoltando.|او گوش نمی‌داد.|Ella no estaba escuchando.|Elle n'écoutait pas.
+What were you doing at nine?|Cosa stavi facendo alle nove?|ساعت نه داشتی چه کار می‌کردی؟|¿Qué estabas haciendo a las nueve?|Que faisais-tu à neuf heures ?
+I'll open the door!|Apro io la porta!|من در را باز می‌کنم!|¡Yo abro la puerta!|Je vais ouvrir la porte !
+I'm going to learn the guitar.|Imparerò a suonare la chitarra.|می‌خواهم گیتار یاد بگیرم.|Voy a aprender a tocar la guitarra.|Je vais apprendre la guitare.
+She's seeing the dentist on Monday.|Lunedì lei va dal dentista.|او دوشنبه پیش دندان‌پزشک می‌رود.|El lunes ella va al dentista.|Lundi, elle va chez le dentiste.
+If you study, you'll pass.|Se studi, passerai l'esame.|اگر درس بخوانی، قبول می‌شوی.|Si estudias, aprobarás.|Si tu étudies, tu réussiras.
+If we don't hurry, we'll miss the train.|Se non ci sbrighiamo, perderemo il treno.|اگر عجله نکنیم، به قطار نمی‌رسیم.|Si no nos damos prisa, perderemos el tren.|Si nous ne nous dépêchons pas, nous raterons le train.
+What will you do if it rains?|Cosa farai se piove?|اگر باران ببارد چه کار می‌کنی؟|¿Qué harás si llueve?|Que feras-tu s'il pleut ?
+You mustn't smoke here.|Qui è vietato fumare.|اینجا نباید سیگار بکشی.|Aquí no se puede fumar.|Il est interdit de fumer ici.
+She has to get up early.|Lei deve alzarsi presto.|او باید زود بیدار شود.|Ella tiene que levantarse temprano.|Elle doit se lever tôt.
+You don't have to come.|Non sei obbligato a venire.|مجبور نیستی بیایی.|No tienes que venir.|Tu n'es pas obligé de venir.
+Do you have to work today?|Oggi devi lavorare?|امروز باید کار کنی؟|¿Tienes que trabajar hoy?|Dois-tu travailler aujourd'hui ?
+She had already left when I called.|Quando ho chiamato, lei era già andata via.|وقتی زنگ زدم، او قبلاً رفته بود.|Ella ya se había ido cuando llamé.|Elle était déjà partie quand j'ai appelé.
+I hadn't eaten before the meeting.|Non avevo mangiato prima della riunione.|قبل از جلسه غذا نخورده بودم.|No había comido antes de la reunión.|Je n'avais pas mangé avant la réunion.
+Had you met him before?|L'avevi già incontrato prima?|قبلاً او را دیده بودی؟|¿Lo habías conocido antes?|L'avais-tu déjà rencontré avant ?
+If I won the lottery, I'd buy a house.|Se vincessi alla lotteria, comprerei una casa.|اگر در لاتاری برنده می‌شدم، یک خانه می‌خریدم.|Si ganara la lotería, compraría una casa.|Si je gagnais à la loterie, j'achèterais une maison.
+If I lived there, I wouldn't need a car.|Se abitassi lì, non avrei bisogno della macchina.|اگر آنجا زندگی می‌کردم، به ماشین نیاز نداشتم.|Si viviera allí, no necesitaría coche.|Si j'habitais là-bas, je n'aurais pas besoin de voiture.
+What would you do if you were rich?|Cosa faresti se fossi ricco?|اگر پولدار بودی چه کار می‌کردی؟|¿Qué harías si fueras rico?|Que ferais-tu si tu étais riche ?
+These shoes are made in Italy.|Queste scarpe sono fatte in Italia.|این کفش‌ها در ایتالیا ساخته می‌شوند.|Estos zapatos se fabrican en Italia.|Ces chaussures sont fabriquées en Italie.
+Meat isn't sold here.|Qui non si vende carne.|اینجا گوشت فروخته نمی‌شود.|Aquí no se vende carne.|On ne vend pas de viande ici.
+Where is it made?|Dove viene prodotto?|کجا ساخته می‌شود؟|¿Dónde se fabrica?|Où est-ce fabriqué ?
+The office is cleaned by Tom.|L'ufficio viene pulito da Tom.|دفتر را تام تمیز می‌کند.|La oficina la limpia Tom.|Le bureau est nettoyé par Tom.
+I've been learning English for two years.|Studio inglese da due anni.|دو سال است که دارم انگلیسی یاد می‌گیرم.|Llevo dos años aprendiendo inglés.|J'apprends l'anglais depuis deux ans.
+She hasn't been feeling well.|Ultimamente lei non si sente bene.|او این روزها حالش خوب نیست.|Últimamente ella no se encuentra bien.|Elle ne se sent pas bien ces derniers temps.
+How long have you been waiting?|Da quanto tempo aspetti?|چند وقت است که منتظری؟|¿Cuánto tiempo llevas esperando?|Depuis combien de temps attends-tu ?
+At nine tomorrow I'll be working.|Domani alle nove starò lavorando.|فردا ساعت نه مشغول کار خواهم بود.|Mañana a las nueve estaré trabajando.|Demain à neuf heures, je serai en train de travailler.
+By 2030 she'll have graduated.|Entro il 2030 lei si sarà laureata.|او تا سال ۲۰۳۰ فارغ‌التحصیل شده است.|Para 2030 ella se habrá graduado.|D'ici 2030, elle aura obtenu son diplôme.
+Will you have finished by Friday?|Avrai finito entro venerdì?|تا جمعه تمام کرده‌ای؟|¿Habrás terminado para el viernes?|Auras-tu fini d'ici vendredi ?
+If I'd known, I would have come.|Se l'avessi saputo, sarei venuto.|اگر می‌دانستم، می‌آمدم.|Si lo hubiera sabido, habría venido.|Si j'avais su, je serais venu.
+If it hadn't rained, we wouldn't have stayed in.|Se non avesse piovuto, non saremmo rimasti in casa.|اگر باران نباریده بود، خانه نمی‌ماندیم.|Si no hubiera llovido, no nos habríamos quedado en casa.|S'il n'avait pas plu, nous ne serions pas restés à la maison.
+What would you have done if you'd lost?|Cosa avresti fatto se avessi perso?|اگر باخته بودی چه کار می‌کردی؟|¿Qué habrías hecho si hubieras perdido?|Qu'aurais-tu fait si tu avais perdu ?
+I wish I lived by the sea.|Vorrei tanto vivere vicino al mare.|کاش کنار دریا زندگی می‌کردم.|Ojalá viviera junto al mar.|J'aimerais tant habiter au bord de la mer.
+I wish I hadn't said that.|Vorrei non averlo detto.|کاش آن حرف را نزده بودم.|Ojalá no hubiera dicho eso.|Je regrette d'avoir dit ça.
+I wish you would stop shouting.|Vorrei che smettessi di urlare.|کاش دیگر داد نمی‌زدی.|Ojalá dejaras de gritar.|J'aimerais que tu arrêtes de crier.
+He must be tired.|Lui dev'essere stanco.|او حتماً خسته است.|Él debe de estar cansado.|Il doit être fatigué.
+They can't have seen us.|Non possono averci visto.|امکان ندارد ما را دیده باشند.|No pueden habernos visto.|Ils n'ont pas pu nous voir.
+She might have missed the bus.|Forse lei ha perso l'autobus.|شاید او به اتوبوس نرسیده باشد.|Puede que ella haya perdido el autobús.|Elle a peut-être raté le bus.
+They had been driving for hours.|Guidavano da ore.|ساعت‌ها بود که رانندگی می‌کردند.|Llevaban horas conduciendo.|Ils conduisaient depuis des heures.
+He hadn't been sleeping well.|In quel periodo lui non dormiva bene.|او مدتی بود که خوب نمی‌خوابید.|Él llevaba un tiempo sin dormir bien.|Il ne dormait pas bien depuis un moment.
+How long had you been living there?|Da quanto tempo abitavi lì?|چند وقت بود که آنجا زندگی می‌کردی؟|¿Cuánto tiempo llevabas viviendo allí?|Depuis combien de temps habitais-tu là-bas ?
+If I'd slept, I wouldn't be tired now.|Se avessi dormito, adesso non sarei stanco.|اگر خوابیده بودم، الان خسته نبودم.|Si hubiera dormido, ahora no estaría cansado.|Si j'avais dormi, je ne serais pas fatigué maintenant.
+If she were braver, she'd have said yes.|Se lei fosse più coraggiosa, avrebbe detto di sì.|اگر او شجاع‌تر بود، بله گفته بود.|Si ella fuera más valiente, habría dicho que sí.|Si elle était plus courageuse, elle aurait dit oui.
+Not only did he lie, he also stole.|Non solo ha mentito, ha anche rubato.|او نه تنها دروغ گفت، بلکه دزدی هم کرد.|No solo mintió, también robó.|Non seulement il a menti, mais il a aussi volé.
+Rarely do we eat out.|Raramente mangiamo fuori.|به‌ندرت بیرون غذا می‌خوریم.|Rara vez comemos fuera.|Nous mangeons rarement au restaurant.
+No sooner had I sat down than it rang.|Mi ero appena seduto che è squillato.|تازه نشسته بودم که زنگ خورد.|Apenas me había sentado cuando sonó.|À peine m'étais-je assis que ça a sonné.
+You'd better take an umbrella.|Faresti meglio a prendere un ombrello.|بهتر است یک چتر برداری.|Más vale que lleves un paraguas.|Tu ferais mieux de prendre un parapluie.
+I'd rather you came tomorrow.|Preferirei che tu venissi domani.|ترجیح می‌دهم فردا بیایی.|Preferiría que vinieras mañana.|Je préférerais que tu viennes demain.
+It's time you went to bed.|È ora che tu vada a letto.|وقتش است که بروی بخوابی.|Ya es hora de que te vayas a la cama.|Il est temps que tu ailles au lit.
+Should you have questions, call us.|Se doveste avere domande, chiamateci.|اگر سؤالی داشتید، با ما تماس بگیرید.|Si tiene alguna pregunta, llámenos.|Si vous avez des questions, appelez-nous.
+Were I rich, I'd travel the world.|Se fossi ricco, girerei il mondo.|اگر پولدار بودم، دور دنیا سفر می‌کردم.|Si fuera rico, viajaría por el mundo.|Si j'étais riche, je parcourrais le monde.
+Had we left earlier, we'd have arrived.|Se fossimo partiti prima, saremmo arrivati.|اگر زودتر راه افتاده بودیم، رسیده بودیم.|Si hubiéramos salido antes, habríamos llegado.|Si nous étions partis plus tôt, nous serions arrivés.
+It was my brother who broke it.|È stato mio fratello a romperlo.|برادرم بود که آن را شکست.|Fue mi hermano quien lo rompió.|C'est mon frère qui l'a cassé.
+What I love is the silence.|Quello che amo è il silenzio.|چیزی که دوست دارم سکوت است.|Lo que me encanta es el silencio.|Ce que j'aime, c'est le silence.
+All I need is some sleep.|Ho solo bisogno di dormire un po'.|تنها چیزی که لازم دارم کمی خواب است.|Lo único que necesito es dormir un poco.|Tout ce qu'il me faut, c'est un peu de sommeil.
+It is believed that the painting is fake.|Si ritiene che il quadro sia falso.|عقیده بر این است که این تابلو تقلبی است.|Se cree que el cuadro es falso.|On pense que le tableau est un faux.
+The painting is believed to be fake.|Il quadro è ritenuto falso.|تصور می‌شود این تابلو تقلبی باشد.|Se considera que el cuadro es falso.|Le tableau est considéré comme un faux.
+He is thought to have left the country.|Si pensa che lui abbia lasciato il paese.|گمان می‌رود او کشور را ترک کرده باشد.|Se cree que él ha salido del país.|On pense qu'il a quitté le pays.
+Feeling tired, she went to bed.|Sentendosi stanca, lei andò a letto.|چون احساس خستگی می‌کرد، رفت بخوابد.|Como se sentía cansada, se fue a la cama.|Se sentant fatiguée, elle est allée se coucher.
+Having eaten, we left.|Dopo aver mangiato, siamo andati via.|بعد از غذا خوردن، رفتیم.|Después de comer, nos fuimos.|Après avoir mangé, nous sommes partis.
+Built in 1900, the house needs repairs.|Costruita nel 1900, la casa ha bisogno di lavori.|این خانه که در سال ۱۹۰۰ ساخته شده، به تعمیر نیاز دارد.|Construida en 1900, la casa necesita reparaciones.|Construite en 1900, la maison a besoin de travaux.
+This is my bag.|Questa è la mia borsa.|این کیف من است.|Este es mi bolso.|C'est mon sac.
+Her phone is nice.|Il telefono di lei è bello.|گوشی او قشنگ است.|El teléfono de ella es bonito.|Son téléphone (à elle) est joli.
+Their baby is beautiful.|Il loro bambino è bellissimo.|بچه‌ی آن‌ها خوشگل است.|Su bebé es precioso.|Leur bébé est magnifique.
+This is Anna's key.|Questa è la chiave di Anna.|این کلید آنا است.|Esta es la llave de Anna.|C'est la clé d'Anna.
+I have two sons.|Ho due figli maschi.|من دو پسر دارم.|Tengo dos hijos varones.|J'ai deux fils.
+She has a brother.|Lei ha un fratello.|او یک برادر دارد.|Ella tiene un hermano.|Elle a un frère.
+I have two pens.|Ho due penne.|من دو خودکار دارم.|Tengo dos bolígrafos.|J'ai deux stylos.
+We have three boxes.|Abbiamo tre scatole.|ما سه جعبه داریم.|Tenemos tres cajas.|Nous avons trois boîtes.
+The children are happy.|I bambini sono felici.|بچه‌ها خوشحال‌اند.|Los niños están felices.|Les enfants sont heureux.
+These glasses are beautiful.|Questi bicchieri sono belli.|این لیوان‌ها قشنگ‌اند.|Estos vasos son bonitos.|Ces verres sont beaux.
+Those bottles are green.|Quelle bottiglie sono verdi.|آن بطری‌ها سبزند.|Esas botellas son verdes.|Ces bouteilles-là sont vertes.
+Where is your teacher?|Dov'è il tuo insegnante?|معلمت کجاست؟|¿Dónde está tu profesor?|Où est ton professeur ?
+What do you do?|Che lavoro fai?|شغلت چیست؟|¿A qué te dedicas?|Que fais-tu dans la vie ?
+How many hours do you work?|Quante ore lavori?|چند ساعت کار می‌کنی؟|¿Cuántas horas trabajas?|Combien d'heures travailles-tu ?
+The keys are on the table.|Le chiavi sono sul tavolo.|کلیدها روی میز هستند.|Las llaves están en la mesa.|Les clés sont sur la table.
+The chair is next to the desk.|La sedia è accanto alla scrivania.|صندلی کنار میز تحریر است.|La silla está al lado del escritorio.|La chaise est à côté du bureau.
+I'm at home now.|Adesso sono a casa.|من الان خانه‌ام.|Ahora estoy en casa.|Je suis à la maison maintenant.
+Come home at six.|Vieni a casa alle sei.|ساعت شش بیا خانه.|Ven a casa a las seis.|Rentre à la maison à six heures.
+Don't go to bed!|Non andare a letto!|نرو بخوابی!|¡No te vayas a la cama!|Ne va pas au lit !
+Let's go out!|Usciamo!|بیا برویم بیرون!|¡Salgamos!|Sortons !
+I usually get up at seven.|Di solito mi alzo alle sette.|من معمولاً ساعت هفت بیدار می‌شوم.|Normalmente me levanto a las siete.|D'habitude, je me lève à sept heures.
+He is never at home.|Lui non è mai a casa.|او هیچ‌وقت خانه نیست.|Él nunca está en casa.|Il n'est jamais à la maison.
+Are you always busy?|Sei sempre occupato?|همیشه سرت شلوغ است؟|¿Siempre estás ocupado?|Es-tu toujours occupé ?
+I get up at nine.|Mi alzo alle nove.|من ساعت نه بیدار می‌شوم.|Me levanto a las nueve.|Je me lève à neuf heures.
+I work on Mondays.|Il lunedì lavoro.|من دوشنبه‌ها کار می‌کنم.|Trabajo los lunes.|Je travaille le lundi.
+My birthday is in August.|Il mio compleanno è ad agosto.|تولد من در ماه اوت است.|Mi cumpleaños es en agosto.|Mon anniversaire est en août.
+She is taller than you.|Lei è più alta di te.|او از تو قدبلندتر است.|Ella es más alta que tú.|Elle est plus grande que toi.
+Rome is bigger than Milan.|Roma è più grande di Milano.|رم از میلان بزرگ‌تر است.|Roma es más grande que Milán.|Rome est plus grande que Milan.
+My street is noisier than your street.|La mia strada è più rumorosa della tua.|خیابان من از خیابان تو پرسروصداتر است.|Mi calle es más ruidosa que la tuya.|Ma rue est plus bruyante que la tienne.
+She loves him.|Lei ama lui.|او آن مرد را دوست دارد.|Ella lo ama.|Elle l'aime.
+He loves me.|Lui ama me.|او مرا دوست دارد.|Él me ama.|Il m'aime.
+My sister lives with us.|Mia sorella vive con noi.|خواهرم با ما زندگی می‌کند.|Mi hermana vive con nosotros.|Ma sœur vit avec nous.
+This coffee is too hot.|Questo caffè è troppo caldo.|این قهوه بیش از حد داغ است.|Este café está demasiado caliente.|Ce café est trop chaud.
+He isn't tall enough.|Lui non è abbastanza alto.|او به اندازه‌ی کافی قدبلند نیست.|Él no es lo bastante alto.|Il n'est pas assez grand.
+We don't have enough chairs.|Non abbiamo abbastanza sedie.|به اندازه‌ی کافی صندلی نداریم.|No tenemos suficientes sillas.|Nous n'avons pas assez de chaises.
+There are too many cars.|Ci sono troppe macchine.|ماشین بیش از حد زیاد است.|Hay demasiados coches.|Il y a trop de voitures.
+She's the woman who helped me.|È la donna che mi ha aiutato.|او زنی است که به من کمک کرد.|Es la mujer que me ayudó.|C'est la femme qui m'a aidé.
+This is the phone which I bought.|Questo è il telefono che ho comprato.|این گوشی‌ای است که خریدم.|Este es el teléfono que compré.|C'est le téléphone que j'ai acheté.
+The film we saw was great.|Il film che abbiamo visto era bellissimo.|فیلمی که دیدیم عالی بود.|La película que vimos fue genial.|Le film que nous avons vu était génial.
+We decided to stay at home.|Abbiamo deciso di restare a casa.|تصمیم گرفتیم خانه بمانیم.|Decidimos quedarnos en casa.|Nous avons décidé de rester à la maison.
+He went out to buy milk.|Lui è uscito a comprare il latte.|او بیرون رفت تا شیر بخرد.|Él salió a comprar leche.|Il est sorti acheter du lait.
+She promised not to be late.|Lei ha promesso di non fare tardi.|او قول داد دیر نکند.|Ella prometió no llegar tarde.|Elle a promis de ne pas être en retard.
+He told me to wait.|Lui mi ha detto di aspettare.|او به من گفت صبر کنم.|Él me dijo que esperara.|Il m'a dit d'attendre.
+You're Italian, aren't you?|Sei italiano, vero?|تو ایتالیایی هستی، مگر نه؟|Eres italiano, ¿verdad?|Tu es italien, n'est-ce pas ?
+She can't swim, can she?|Lei non sa nuotare, vero?|او شنا بلد نیست، نه؟|Ella no sabe nadar, ¿verdad?|Elle ne sait pas nager, si ?
+You live here, don't you?|Abiti qui, vero?|تو اینجا زندگی می‌کنی، مگر نه؟|Vives aquí, ¿verdad?|Tu habites ici, n'est-ce pas ?
+We have the car washed every month.|Facciamo lavare la macchina ogni mese.|هر ماه ماشین را می‌دهیم بشویند.|Llevamos el coche a lavar todos los meses.|Nous faisons laver la voiture chaque mois.
+I had my phone repaired yesterday.|Ieri ho fatto riparare il telefono.|دیروز گوشی‌ام را دادم تعمیر کنند.|Ayer me arreglaron el teléfono.|Hier, j'ai fait réparer mon téléphone.
+You should get your eyes tested.|Dovresti farti controllare la vista.|باید بدهی چشم‌هایت را معاینه کنند.|Deberías hacerte revisar la vista.|Tu devrais te faire contrôler la vue.
+I'd like a coffee, please.|Vorrei un caffè, per favore.|یک قهوه می‌خواستم، لطفاً.|Quisiera un café, por favor.|Je voudrais un café, s'il vous plaît.
+I'd like to eat, please.|Vorrei mangiare, per favore.|می‌خواستم غذا بخورم، لطفاً.|Quisiera comer, por favor.|Je voudrais manger, s'il vous plaît.
+Would you like a tea?|Vuoi un tè?|چای میل داری؟|¿Quieres un té?|Voudrais-tu un thé ?
+Could I have the bread, please?|Potrei avere il pane, per favore?|می‌شود نان را به من بدهید، لطفاً؟|¿Me puede dar el pan, por favor?|Puis-je avoir le pain, s'il vous plaît ?
+What is your name?|Come ti chiami?|اسمت چیست؟|¿Cómo te llamas?|Comment t'appelles-tu ?
+Who is that girl?|Chi è quella ragazza?|آن دختر کیست؟|¿Quién es esa chica?|Qui est cette fille ?
+Where are my keys?|Dove sono le mie chiavi?|کلیدهایم کجا هستند؟|¿Dónde están mis llaves?|Où sont mes clés ?
+Why are they happy?|Perché sono felici?|چرا خوشحال‌اند؟|¿Por qué están felices?|Pourquoi sont-ils heureux ?
+How is your friend?|Come sta il tuo amico?|دوستت چطور است؟|¿Cómo está tu amigo?|Comment va ton ami ?
+I'm not sad.|Non sono triste.|من غمگین نیستم.|No estoy triste.|Je ne suis pas triste.
+They aren't happy.|Loro non sono felici.|آن‌ها خوشحال نیستند.|Ellos no están felices.|Ils ne sont pas heureux.
+The baby isn't cold.|Il bambino non ha freddo.|بچه سردش نیست.|El bebé no tiene frío.|Le bébé n'a pas froid.
+Are you happy?|Sei felice?|خوشحالی؟|¿Estás feliz?|Es-tu heureux ?
+Yes, she is.|Sì (lei).|بله، هست.|Sí (ella).|Oui (elle).
+No, they aren't.|No (loro).|نه، نیستند.|No (ellos).|Non (ils / elles).
+I don't want this.|Non voglio questo.|من این را نمی‌خواهم.|No quiero esto.|Je ne veux pas ça.
+He doesn't need it.|Lui non ne ha bisogno.|او به آن نیاز ندارد.|Él no lo necesita.|Il n'en a pas besoin.
+Do you study English?|Studi inglese?|انگلیسی می‌خوانی؟|¿Estudias inglés?|Étudies-tu l'anglais ?
+Does she live in Rome?|Lei abita a Roma?|او در رم زندگی می‌کند؟|¿Ella vive en Roma?|Habite-t-elle à Rome ?
+Yes, I do.|Sì (io).|بله (من).|Sí (yo).|Oui (moi).
+No, he doesn't.|No (lui).|نه (او).|No (él).|Non (lui).
+Are you a student?|Sei uno studente?|دانشجو هستی؟|¿Eres estudiante?|Es-tu étudiant ?
+She isn't my teacher.|Lei non è la mia insegnante.|او معلم من نیست.|Ella no es mi profesora.|Elle n'est pas ma professeure.
+She doesn't work in Rome.|Lei non lavora a Roma.|او در رم کار نمی‌کند.|Ella no trabaja en Roma.|Elle ne travaille pas à Rome.
+We don't have time.|Non abbiamo tempo.|ما وقت نداریم.|No tenemos tiempo.|Nous n'avons pas le temps.
+Do you have a pen?|Hai una penna?|خودکار داری؟|¿Tienes un bolígrafo?|As-tu un stylo ?
+How many children do you have?|Quanti figli hai?|چند تا بچه داری؟|¿Cuántos hijos tienes?|Combien d'enfants as-tu ?
+There aren't any chairs.|Non ci sono sedie.|هیچ صندلی‌ای نیست.|No hay sillas.|Il n'y a pas de chaises.
+Is there a shower?|C'è una doccia?|دوش هست؟|¿Hay una ducha?|Y a-t-il une douche ?
+How many beds are there?|Quanti letti ci sono?|چند تا تخت هست؟|¿Cuántas camas hay?|Combien de lits y a-t-il ?
+Yes, there is.|Sì, c'è.|بله، هست.|Sí, hay.|Oui, il y en a.
+I can't ski today.|Oggi non posso sciare.|امروز نمی‌توانم اسکی کنم.|Hoy no puedo esquiar.|Je ne peux pas skier aujourd'hui.
+Can you play football?|Sai giocare a calcio?|می‌توانی فوتبال بازی کنی؟|¿Sabes jugar al fútbol?|Sais-tu jouer au football ?
+Yes, I can.|Sì, so farlo.|بله، می‌توانم.|Sí, sé hacerlo.|Oui, je sais le faire.
+No, he can't.|No, lui non sa farlo.|نه، او نمی‌تواند.|No, él no sabe hacerlo.|Non, il ne sait pas le faire.
+How often do you cook?|Ogni quanto cucini?|هر چند وقت یک بار آشپزی می‌کنی؟|¿Con qué frecuencia cocinas?|Tu cuisines tous les combien ?
+I cook twice a week.|Cucino due volte alla settimana.|هفته‌ای دو بار آشپزی می‌کنم.|Cocino dos veces por semana.|Je cuisine deux fois par semaine.
+She gets up early every day.|Lei si alza presto ogni giorno.|او هر روز زود بیدار می‌شود.|Ella se levanta temprano todos los días.|Elle se lève tôt tous les jours.
+I'm not watching TV.|Non sto guardando la TV.|من تلویزیون نگاه نمی‌کنم.|No estoy viendo la tele.|Je ne suis pas en train de regarder la télé.
+We aren't working today.|Oggi non lavoriamo.|ما امروز کار نمی‌کنیم.|Hoy no trabajamos.|Nous ne travaillons pas aujourd'hui.
+He isn't wearing a coat.|Lui non indossa il cappotto.|او پالتو نپوشیده است.|Él no lleva abrigo.|Il ne porte pas de manteau.
+Is she sleeping?|Lei sta dormendo?|او خواب است؟|¿Ella está durmiendo?|Est-ce qu'elle dort ?
+What are you doing?|Cosa stai facendo?|داری چه کار می‌کنی؟|¿Qué estás haciendo?|Qu'est-ce que tu fais ?
+Yes, they are.|Sì (loro).|بله (آن‌ها).|Sí (ellos).|Oui (ils / elles).
+No, she isn't.|No (lei).|نه (او).|No (ella).|Non (elle).
+She usually drinks tea.|Di solito lei beve tè.|او معمولاً چای می‌نوشد.|Ella normalmente bebe té.|D'habitude, elle boit du thé.
+Now she is drinking coffee.|Adesso lei sta bevendo un caffè.|او الان دارد قهوه می‌نوشد.|Ahora ella está bebiendo café.|Maintenant, elle boit du café.
+I want a coffee now.|Adesso voglio un caffè.|الان یک قهوه می‌خواهم.|Ahora quiero un café.|Je veux un café maintenant.
+I have a few friends.|Ho alcuni amici.|من چند دوست دارم.|Tengo algunos amigos.|J'ai quelques amis.
+I don't have much time.|Non ho molto tempo.|وقت زیادی ندارم.|No tengo mucho tiempo.|Je n'ai pas beaucoup de temps.
+How much milk do you want?|Quanto latte vuoi?|چقدر شیر می‌خواهی؟|¿Cuánta leche quieres?|Combien de lait veux-tu ?
+She has a lot of money.|Lei ha molti soldi.|او پول زیادی دارد.|Ella tiene mucho dinero.|Elle a beaucoup d'argent.
+They weren't at school.|Loro non erano a scuola.|آن‌ها مدرسه نبودند.|Ellos no estaban en la escuela.|Ils n'étaient pas à l'école.
+Were you at the party?|Eri alla festa?|در مهمانی بودی؟|¿Estabas en la fiesta?|Étais-tu à la fête ?
+Yes, she was.|Sì (lei, al passato).|بله، بود.|Sí (ella, en pasado).|Oui (elle, au passé).
+No, we weren't.|No (noi, al passato).|نه، نبودیم.|No (nosotros, en pasado).|Non (nous, au passé).
+We went to Spain last year.|L'anno scorso siamo andati in Spagna.|پارسال به اسپانیا رفتیم.|El año pasado fuimos a España.|L'année dernière, nous sommes allés en Espagne.
+She made a cake yesterday.|Ieri lei ha fatto una torta.|او دیروز کیک درست کرد.|Ayer ella hizo una tarta.|Hier, elle a fait un gâteau.
+He gave me his number.|Lui mi ha dato il suo numero.|او شماره‌اش را به من داد.|Él me dio su número.|Il m'a donné son numéro.
+I bought a new shirt.|Ho comprato una camicia nuova.|یک پیراهن نو خریدم.|Compré una camisa nueva.|J'ai acheté une nouvelle chemise.
+They left at nine.|Sono partiti alle nove.|آن‌ها ساعت نه رفتند.|Se fueron a las nueve.|Ils sont partis à neuf heures.
+She didn't travel last year.|L'anno scorso lei non ha viaggiato.|او پارسال سفر نکرد.|Ella no viajó el año pasado.|Elle n'a pas voyagé l'année dernière.
+We didn't go by plane.|Non siamo andati in aereo.|با هواپیما نرفتیم.|No fuimos en avión.|Nous n'y sommes pas allés en avion.
+The hotel wasn't cheap.|L'hotel non era economico.|هتل ارزان نبود.|El hotel no era barato.|L'hôtel n'était pas bon marché.
+Did you like the city?|Ti è piaciuta la città?|از شهر خوشت آمد؟|¿Te gustó la ciudad?|As-tu aimé la ville ?
+Where did they go?|Dove sono andati?|آن‌ها کجا رفتند؟|¿Adónde fueron?|Où sont-ils allés ?
+Yes, she did.|Sì (lei, al passato).|بله (او، در گذشته).|Sí (ella, en pasado).|Oui (elle, au passé).
+No, they didn't.|No (loro, al passato).|نه (آن‌ها، در گذشته).|No (ellos, en pasado).|Non (ils / elles, au passé).
+I was happy when I saw you.|Ero felice quando ti ho visto.|وقتی تو را دیدم خوشحال شدم.|Me alegré cuando te vi.|J'étais heureux quand je t'ai vu.
+She had a coffee before she left.|Lei ha preso un caffè prima di andare via.|او قبل از رفتن یک قهوه خورد.|Ella se tomó un café antes de irse.|Elle a pris un café avant de partir.
+I listen to music while I cook.|Ascolto la musica mentre cucino.|وقتی آشپزی می‌کنم موسیقی گوش می‌دهم.|Escucho música mientras cocino.|J'écoute de la musique pendant que je cuisine.
+We waited until the bus arrived.|Abbiamo aspettato finché non è arrivato l'autobus.|صبر کردیم تا اتوبوس رسید.|Esperamos hasta que llegó el autobús.|Nous avons attendu jusqu'à ce que le bus arrive.
+We drove from Rome to Milan.|Siamo andati in macchina da Roma a Milano.|با ماشین از رم به میلان رفتیم.|Fuimos en coche de Roma a Milán.|Nous sommes allés en voiture de Rome à Milan.
+Walk across the bridge.|Attraversa il ponte a piedi.|پیاده از روی پل رد شو.|Cruza el puente a pie.|Traverse le pont à pied.
+They walked along the river.|Hanno camminato lungo il fiume.|آن‌ها در امتداد رودخانه قدم زدند.|Caminaron a lo largo del río.|Ils ont marché le long de la rivière.
+We ran through the forest.|Abbiamo corso attraverso la foresta.|از میان جنگل دویدیم.|Corrimos por el bosque.|Nous avons couru à travers la forêt.
+We aren't going to stay here.|Non resteremo qui.|ما قرار نیست اینجا بمانیم.|No vamos a quedarnos aquí.|Nous n'allons pas rester ici.
+Are you going to learn Spanish?|Imparerai lo spagnolo?|می‌خواهی اسپانیایی یاد بگیری؟|¿Vas a aprender español?|Vas-tu apprendre l'espagnol ?
+What are you going to do tonight?|Cosa farai stasera?|امشب می‌خواهی چه کار کنی؟|¿Qué vas a hacer esta noche?|Que vas-tu faire ce soir ?
+What's the weather like today?|Che tempo fa oggi?|امروز هوا چطور است؟|¿Qué tiempo hace hoy?|Quel temps fait-il aujourd'hui ?
+What was the hotel like?|Com'era l'hotel?|هتل چطور بود؟|¿Cómo era el hotel?|Comment était l'hôtel ?
+It snowed last night.|Ieri notte ha nevicato.|دیشب برف بارید.|Anoche nevó.|Il a neigé la nuit dernière.
+French is more difficult than Spanish.|Il francese è più difficile dello spagnolo.|فرانسوی از اسپانیایی سخت‌تر است.|El francés es más difícil que el español.|Le français est plus difficile que l'espagnol.
+This film is better than that one.|Questo film è migliore di quello.|این فیلم از آن یکی بهتر است.|Esta película es mejor que aquella.|Ce film est meilleur que celui-là.
+This road is less dangerous.|Questa strada è meno pericolosa.|این جاده کم‌خطرتر است.|Esta carretera es menos peligrosa.|Cette route est moins dangereuse.
+It is the oldest house in the street.|È la casa più vecchia della strada.|این قدیمی‌ترین خانه‌ی خیابان است.|Es la casa más antigua de la calle.|C'est la plus vieille maison de la rue.
+She is the most important person here.|Lei è la persona più importante qui.|او مهم‌ترین فرد اینجاست.|Ella es la persona más importante aquí.|C'est la personne la plus importante ici.
+This is the best pizza in town.|Questa è la pizza migliore della città.|این بهترین پیتزای شهر است.|Esta es la mejor pizza de la ciudad.|C'est la meilleure pizza de la ville.
+I'm tired because I worked a lot.|Sono stanco perché ho lavorato molto.|خسته‌ام چون زیاد کار کردم.|Estoy cansado porque trabajé mucho.|Je suis fatigué parce que j'ai beaucoup travaillé.
+It was late, so we went home.|Era tardi, quindi siamo andati a casa.|دیر بود، برای همین رفتیم خانه.|Era tarde, así que nos fuimos a casa.|Il était tard, alors nous sommes rentrés à la maison.
+I like tea, but I don't like coffee.|Mi piace il tè, ma non mi piace il caffè.|چای دوست دارم ولی قهوه دوست ندارم.|Me gusta el té, pero no me gusta el café.|J'aime le thé, mais je n'aime pas le café.
+Call me if you need help.|Chiamami se hai bisogno di aiuto.|اگر کمک خواستی به من زنگ بزن.|Llámame si necesitas ayuda.|Appelle-moi si tu as besoin d'aide.
+She will be a good manager.|Lei sarà una brava manager.|او مدیر خوبی خواهد شد.|Ella será una buena gerente.|Elle sera une bonne responsable.
+I'll call you later.|Ti chiamo più tardi.|بعداً به تو زنگ می‌زنم.|Te llamo más tarde.|Je t'appellerai plus tard.
+I think it'll rain tomorrow.|Penso che domani pioverà.|فکر می‌کنم فردا باران ببارد.|Creo que mañana lloverá.|Je pense qu'il pleuvra demain.
+I won't forget your birthday.|Non dimenticherò il tuo compleanno.|تولدت را فراموش نمی‌کنم.|No olvidaré tu cumpleaños.|Je n'oublierai pas ton anniversaire.
+Will they win?|Vinceranno?|آن‌ها برنده می‌شوند؟|¿Ganarán?|Vont-ils gagner ?
+When will you be at home?|Quando sarai a casa?|کی خانه خواهی بود؟|¿Cuándo estarás en casa?|Quand seras-tu à la maison ?
+No, she won't.|No (lei, al futuro).|نه (او، در آینده).|No (ella, en futuro).|Non (elle, au futur).
+Everyone is here.|Sono tutti qui.|همه اینجا هستند.|Todos están aquí.|Tout le monde est là.
+Someone is at the door.|C'è qualcuno alla porta.|کسی دم در است.|Hay alguien en la puerta.|Il y a quelqu'un à la porte.
+I don't know anyone here.|Non conosco nessuno qui.|اینجا کسی را نمی‌شناسم.|No conozco a nadie aquí.|Je ne connais personne ici.
+Nobody knows her name.|Nessuno sa il nome di lei.|هیچ‌کس اسم او را نمی‌داند.|Nadie sabe el nombre de ella.|Personne ne connaît son nom (à elle).
+Yesterday I worked at home.|Ieri ho lavorato a casa.|دیروز در خانه کار کردم.|Ayer trabajé en casa.|Hier, j'ai travaillé à la maison.
+I work in an office.|Lavoro in un ufficio.|من در یک دفتر کار می‌کنم.|Trabajo en una oficina.|Je travaille dans un bureau.
+I'm going to work tomorrow.|Domani lavorerò.|فردا می‌خواهم کار کنم.|Mañana voy a trabajar.|Je vais travailler demain.
+I've just finished.|Ho appena finito.|همین الان تمام کردم.|Acabo de terminar.|Je viens de finir.
+She has already eaten.|Lei ha già mangiato.|او قبلاً غذا خورده است.|Ella ya ha comido.|Elle a déjà mangé.
+We haven't decided yet.|Non abbiamo ancora deciso.|هنوز تصمیم نگرفته‌ایم.|Todavía no hemos decidido.|Nous n'avons pas encore décidé.
+Have you eaten yet?|Hai già mangiato?|غذا خورده‌ای؟|¿Ya has comido?|As-tu déjà mangé ?
+I saw that film last week.|Ho visto quel film la settimana scorsa.|آن فیلم را هفته‌ی پیش دیدم.|Vi esa película la semana pasada.|J'ai vu ce film la semaine dernière.
+I've seen that film.|Quel film l'ho visto.|آن فیلم را دیده‌ام.|He visto esa película.|J'ai déjà vu ce film.
+When did you buy it?|Quando l'hai comprato?|کی آن را خریدی؟|¿Cuándo lo compraste?|Quand l'as-tu acheté ?
+I was sleeping when you called.|Stavo dormendo quando hai chiamato.|وقتی زنگ زدی خواب بودم.|Estaba durmiendo cuando llamaste.|Je dormais quand tu as appelé.
+While I was cooking, he arrived.|Mentre cucinavo, lui è arrivato.|وقتی داشتم آشپزی می‌کردم، او رسید.|Mientras yo cocinaba, él llegó.|Pendant que je cuisinais, il est arrivé.
+I was reading while he was cooking.|Io leggevo mentre lui cucinava.|من می‌خواندم و او آشپزی می‌کرد.|Yo leía mientras él cocinaba.|Je lisais pendant qu'il cuisinait.
+You should see a doctor.|Dovresti andare dal medico.|بهتر است پیش دکتر بروی.|Deberías ir al médico.|Tu devrais voir un médecin.
+You shouldn't smoke.|Non dovresti fumare.|بهتر است سیگار نکشی.|No deberías fumar.|Tu ne devrais pas fumer.
+What should I do?|Cosa dovrei fare?|چه کار باید بکنم؟|¿Qué debería hacer?|Que devrais-je faire ?
+The bridge was built in 1900.|Il ponte è stato costruito nel 1900.|پل در سال ۱۹۰۰ ساخته شد.|El puente se construyó en 1900.|Le pont a été construit en 1900.
+We weren't invited.|Non siamo stati invitati.|ما دعوت نشدیم.|No nos invitaron.|Nous n'avons pas été invités.
+When was it built?|Quando è stato costruito?|کی ساخته شد؟|¿Cuándo se construyó?|Quand a-t-il été construit ?
+My bike was stolen last night.|Ieri notte mi hanno rubato la bici.|دیشب دوچرخه‌ام دزدیده شد.|Anoche me robaron la bici.|On m'a volé mon vélo la nuit dernière.
+Swimming is good for you.|Nuotare ti fa bene.|شنا برایت خوب است.|Nadar es bueno para la salud.|Nager est bon pour la santé.
+I enjoy reading in bed.|Mi piace leggere a letto.|از کتاب خواندن در تخت لذت می‌برم.|Me gusta leer en la cama.|J'aime lire au lit.
+She is good at singing.|Lei è brava a cantare.|او در آواز خواندن خوب است.|A ella se le da bien cantar.|Elle est douée pour le chant.
+She might be at home.|Forse lei è a casa.|شاید او خانه باشد.|Puede que ella esté en casa.|Elle est peut-être à la maison.
+We might not go out tonight.|Forse stasera non usciamo.|شاید امشب بیرون نرویم.|Puede que no salgamos esta noche.|Nous ne sortirons peut-être pas ce soir.
+I might call you later.|Forse ti chiamo più tardi.|شاید بعداً به تو زنگ بزنم.|Puede que te llame más tarde.|Je t'appellerai peut-être plus tard.
+That's the restaurant where we met.|Quello è il ristorante dove ci siamo conosciuti.|آن رستورانی است که در آن آشنا شدیم.|Ese es el restaurante donde nos conocimos.|C'est le restaurant où nous nous sommes rencontrés.
+She's the girl whose car is red.|È la ragazza con la macchina rossa.|او دختری است که ماشینش قرمز است.|Es la chica cuyo coche es rojo.|C'est la fille dont la voiture est rouge.
+This is the man who helped me.|Questo è l'uomo che mi ha aiutato.|این مردی است که به من کمک کرد.|Este es el hombre que me ayudó.|C'est l'homme qui m'a aidé.
+I met her in 2015.|L'ho conosciuta nel 2015.|در سال ۲۰۱۵ با او آشنا شدم.|La conocí en 2015.|Je l'ai rencontrée en 2015.
+I was working when she called.|Stavo lavorando quando lei ha chiamato.|وقتی او زنگ زد داشتم کار می‌کردم.|Estaba trabajando cuando ella llamó.|Je travaillais quand elle a appelé.
+I've known her for years.|La conosco da anni.|سال‌هاست که او را می‌شناسم.|La conozco desde hace años.|Je la connais depuis des années.
+If I see her, I'll tell her.|Se la vedo, glielo dico.|اگر او را ببینم، به او می‌گویم.|Si la veo, se lo diré.|Si je la vois, je le lui dirai.
+The house was built in 1920.|La casa è stata costruita nel 1920.|خانه در سال ۱۹۲۰ ساخته شد.|La casa se construyó en 1920.|La maison a été construite en 1920.
+She is a girl.|Lei è una ragazza.|او یک دختر است.|Ella es una chica.|C'est une fille.
+He is a good man.|Lui è un brav'uomo.|او مرد خوبی است.|Él es un buen hombre.|C'est un homme bien.
+It's an apple.|È una mela.|این یک سیب است.|Es una manzana.|C'est une pomme.
+He is a man.|Lui è un uomo.|او یک مرد است.|Él es un hombre.|C'est un homme.
+The man is happy.|L'uomo è felice.|آن مرد خوشحال است.|El hombre está feliz.|L'homme est heureux.
+The people are nice.|Le persone sono simpatiche.|آن آدم‌ها مهربان‌اند.|La gente es simpática.|Les gens sont sympathiques.
+I like cats.|Mi piacciono i gatti.|من گربه دوست دارم.|Me gustan los gatos.|J'aime les chats.
+I love music.|Amo la musica.|من عاشق موسیقی‌ام.|Me encanta la música.|J'adore la musique.
+The cats in the garden are black.|I gatti in giardino sono neri.|گربه‌های توی باغ سیاه‌اند.|Los gatos del jardín son negros.|Les chats dans le jardin sont noirs.
+I go to school by bus.|Vado a scuola in autobus.|من با اتوبوس به مدرسه می‌روم.|Voy a la escuela en autobús.|Je vais à l'école en bus.
+This book is boring.|Questo libro è noioso.|این کتاب خسته‌کننده است.|Este libro es aburrido.|Ce livre est ennuyeux.
+I'm interested in that interesting story.|Mi interessa quella storia interessante.|من به آن داستان جالب علاقه دارم.|Me interesa esa historia interesante.|Je m'intéresse à cette histoire intéressante.
+I'll call you when I arrive.|Ti chiamo quando arrivo.|وقتی برسم به تو زنگ می‌زنم.|Te llamaré cuando llegue.|Je t'appellerai quand j'arriverai.
+I'll tell you as soon as I know.|Te lo dico appena lo so.|به محض اینکه بدانم به تو می‌گویم.|Te lo diré en cuanto lo sepa.|Je te le dirai dès que je le saurai.
+We'll wait until the rain stops.|Aspetteremo finché non smette di piovere.|صبر می‌کنیم تا باران بند بیاید.|Esperaremos hasta que deje de llover.|Nous attendrons que la pluie s'arrête.
+I'll eat before I go out.|Mangerò prima di uscire.|قبل از بیرون رفتن غذا می‌خورم.|Comeré antes de salir.|Je mangerai avant de sortir.
+She's able to walk again.|Lei riesce di nuovo a camminare.|او دوباره می‌تواند راه برود.|Ella puede volver a caminar.|Elle peut de nouveau marcher.
+I'll be able to come on Friday.|Potrò venire venerdì.|جمعه می‌توانم بیایم.|Podré venir el viernes.|Je pourrai venir vendredi.
+We were able to find a taxi.|Siamo riusciti a trovare un taxi.|توانستیم یک تاکسی پیدا کنیم.|Pudimos encontrar un taxi.|Nous avons réussi à trouver un taxi.
+I haven't been able to sleep.|Non sono riuscito a dormire.|نتوانسته‌ام بخوابم.|No he podido dormir.|Je n'ai pas réussi à dormir.
+She's saving money to buy a car.|Lei risparmia per comprare una macchina.|او پول پس‌انداز می‌کند تا ماشین بخرد.|Ella está ahorrando para comprar un coche.|Elle économise pour acheter une voiture.
+We met in order to discuss the plan.|Ci siamo incontrati per discutere il progetto.|دیدار کردیم تا درباره‌ی برنامه صحبت کنیم.|Nos reunimos para hablar del plan.|Nous nous sommes réunis pour discuter du projet.
+Speak slowly so that I can understand.|Parla lentamente, così posso capire.|آهسته صحبت کن تا بتوانم بفهمم.|Habla despacio para que pueda entender.|Parle lentement pour que je puisse comprendre.
+I went to the shop for some bread.|Sono andato al negozio a prendere del pane.|برای خرید نان به مغازه رفتم.|Fui a la tienda a por pan.|Je suis allé au magasin chercher du pain.
+Do you know where the station is?|Sai dov'è la stazione?|می‌دانی ایستگاه کجاست؟|¿Sabes dónde está la estación?|Sais-tu où est la gare ?
+Could you tell me when it opens?|Potresti dirmi quando apre?|می‌شود به من بگویی کی باز می‌شود؟|¿Podrías decirme cuándo abre?|Pourrais-tu me dire quand ça ouvre ?
+Do you know if she's at home?|Sai se lei è a casa?|می‌دانی او خانه است یا نه؟|¿Sabes si ella está en casa?|Sais-tu si elle est à la maison ?
+I used to live in Naples.|Una volta abitavo a Napoli.|قبلاً در ناپل زندگی می‌کردم.|Antes vivía en Nápoles.|Avant, j'habitais à Naples.
+She didn't use to like coffee.|Una volta a lei non piaceva il caffè.|او قبلاً قهوه دوست نداشت.|Antes a ella no le gustaba el café.|Avant, elle n'aimait pas le café.
+Did you use to play football?|Una volta giocavi a calcio?|قبلاً فوتبال بازی می‌کردی؟|¿Antes jugabas al fútbol?|Est-ce que tu jouais au football avant ?
+There used to be a park here.|Una volta qui c'era un parco.|قبلاً اینجا یک پارک بود.|Antes aquí había un parque.|Avant, il y avait un parc ici.
+I'm used to driving in the snow.|Sono abituato a guidare con la neve.|به رانندگی در برف عادت دارم.|Estoy acostumbrado a conducir con nieve.|J'ai l'habitude de conduire sur la neige.
+She's getting used to living alone.|Lei si sta abituando a vivere da sola.|او دارد به تنها زندگی کردن عادت می‌کند.|Ella se está acostumbrando a vivir sola.|Elle s'habitue à vivre seule.
+I'm not used to the cold.|Non sono abituato al freddo.|به سرما عادت ندارم.|No estoy acostumbrado al frío.|Je ne suis pas habitué au froid.
+When he came in, I stood up.|Quando lui è entrato, mi sono alzato in piedi.|وقتی او وارد شد، بلند شدم.|Cuando él entró, me puse de pie.|Quand il est entré, je me suis levé.
+When he came in, I had finished.|Quando lui è entrato, avevo finito.|وقتی او وارد شد، کارم تمام شده بود.|Cuando él entró, yo había terminado.|Quand il est entré, j'avais fini.
+I was tired because I had slept badly.|Ero stanco perché avevo dormito male.|خسته بودم چون بد خوابیده بودم.|Estaba cansado porque había dormido mal.|J'étais fatigué parce que j'avais mal dormi.
+This song makes me cry.|Questa canzone mi fa piangere.|این آهنگ مرا به گریه می‌اندازد.|Esta canción me hace llorar.|Cette chanson me fait pleurer.
+My parents let me go out.|I miei genitori mi lasciano uscire.|پدر و مادرم اجازه می‌دهند بیرون بروم.|Mis padres me dejan salir.|Mes parents me laissent sortir.
+I want you to listen.|Voglio che tu ascolti.|می‌خواهم گوش کنی.|Quiero que escuches.|Je veux que tu écoutes.
+She asked me to help her.|Lei mi ha chiesto di aiutarla.|او از من خواست کمکش کنم.|Ella me pidió que la ayudara.|Elle m'a demandé de l'aider.
+You're so kind!|Sei così gentile!|تو خیلی مهربانی!|¡Eres tan amable!|Tu es si gentil !
+It's such a nice house!|È una casa così bella!|چه خانه‌ی قشنگی است!|¡Es una casa tan bonita!|C'est une si jolie maison !
+They're such nice people!|Sono persone così simpatiche!|چه آدم‌های خوبی هستند!|¡Son gente tan simpática!|Ce sont des gens si sympathiques !
+It was so hot that we swam.|Faceva così caldo che abbiamo fatto il bagno.|آن‌قدر گرم بود که شنا کردیم.|Hacía tanto calor que nos bañamos.|Il faisait si chaud que nous nous sommes baignés.
+If it rains, we'll stay in.|Se piove, resteremo in casa.|اگر باران ببارد، خانه می‌مانیم.|Si llueve, nos quedaremos en casa.|S'il pleut, nous resterons à la maison.
+If I were rich, I'd travel.|Se fossi ricco, viaggerei.|اگر پولدار بودم، سفر می‌کردم.|Si fuera rico, viajaría.|Si j'étais riche, je voyagerais.
+If I were you, I'd wait.|Se fossi in te, aspetterei.|اگر جای تو بودم، صبر می‌کردم.|Yo en tu lugar esperaría.|À ta place, j'attendrais.
+Although it was late, we went out.|Anche se era tardi, siamo usciti.|با اینکه دیر بود، بیرون رفتیم.|Aunque era tarde, salimos.|Bien qu'il soit tard, nous sommes sortis.
+Despite the rain, we went out.|Nonostante la pioggia, siamo usciti.|با وجود باران، بیرون رفتیم.|A pesar de la lluvia, salimos.|Malgré la pluie, nous sommes sortis.
+It's small. However, it's nice.|È piccolo. Però è carino.|کوچک است. با این حال قشنگ است.|Es pequeño. Sin embargo, es bonito.|C'est petit. Cependant, c'est joli.
+My car has been stolen.|Mi hanno rubato la macchina.|ماشینم دزدیده شده است.|Me han robado el coche.|On m'a volé ma voiture.
+The winner will be announced tomorrow.|Il vincitore sarà annunciato domani.|برنده فردا اعلام خواهد شد.|El ganador se anunciará mañana.|Le gagnant sera annoncé demain.
+This can be recycled.|Questo si può riciclare.|این را می‌توان بازیافت کرد.|Esto se puede reciclar.|Ceci peut être recyclé.
+The form must be signed.|Il modulo deve essere firmato.|فرم باید امضا شود.|El formulario debe firmarse.|Le formulaire doit être signé.
+I have a few friends here.|Ho qualche amico qui.|من اینجا چند دوست دارم.|Tengo algunos amigos aquí.|J'ai quelques amis ici.
+Few people know this.|Poche persone lo sanno.|افراد کمی این را می‌دانند.|Poca gente lo sabe.|Peu de gens le savent.
+There's a little milk.|C'è un po' di latte.|کمی شیر هست.|Hay un poco de leche.|Il y a un peu de lait.
+We have little time.|Abbiamo poco tempo.|وقت کمی داریم.|Tenemos poco tiempo.|Nous avons peu de temps.
+He said he was busy.|Lui ha detto che era occupato.|او گفت که سرش شلوغ است.|Él dijo que estaba ocupado.|Il a dit qu'il était occupé.
+She said she worked there.|Lei ha detto che lavorava lì.|او گفت که آنجا کار می‌کند.|Ella dijo que trabajaba allí.|Elle a dit qu'elle travaillait là-bas.
+He said he would call.|Lui ha detto che avrebbe chiamato.|او گفت که زنگ خواهد زد.|Él dijo que llamaría.|Il a dit qu'il appellerait.
+She said she had lost her keys.|Lei ha detto che aveva perso le chiavi.|او گفت که کلیدهایش را گم کرده است.|Ella dijo que había perdido las llaves.|Elle a dit qu'elle avait perdu ses clés.
+He asked where the bank was.|Lui ha chiesto dov'era la banca.|او پرسید بانک کجاست.|Él preguntó dónde estaba el banco.|Il a demandé où était la banque.
+She asked where I worked.|Lei ha chiesto dove lavoravo.|او پرسید کجا کار می‌کنم.|Ella preguntó dónde trabajaba yo.|Elle a demandé où je travaillais.
+They asked if I smoked.|Hanno chiesto se fumavo.|آن‌ها پرسیدند سیگار می‌کشم یا نه.|Preguntaron si yo fumaba.|Ils ont demandé si je fumais.
+She told me to wait.|Lei mi ha detto di aspettare.|او به من گفت صبر کنم.|Ella me dijo que esperara.|Elle m'a dit d'attendre.
+I used to live here.|Una volta abitavo qui.|قبلاً اینجا زندگی می‌کردم.|Antes vivía aquí.|Avant, j'habitais ici.
+She had already left.|Lei era già andata via.|او قبلاً رفته بود.|Ella ya se había ido.|Elle était déjà partie.
+If I had wings, I'd fly.|Se avessi le ali, volerei.|اگر بال داشتم، پرواز می‌کردم.|Si tuviera alas, volaría.|Si j'avais des ailes, je volerais.
+The car has been sold.|La macchina è stata venduta.|ماشین فروخته شده است.|El coche se ha vendido.|La voiture a été vendue.
+`;
+{
+  const m = new Map(TB_TX_SRC.trim().split('\n').map(l => { const [en, it, fa, es, fr] = l.trim().split('|'); return [en, { it, fa, es, fr }]; }));
+  GRAMMAR.forEach(g => g.tb.forEach(r => { if (m.has(r[2])) TB_TX.set(r, m.get(r[2])); }));
+}
